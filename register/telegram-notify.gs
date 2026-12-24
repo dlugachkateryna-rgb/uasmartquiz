@@ -62,6 +62,24 @@ function quizTitle(q) {
   return [q.name, Utilities.formatDate(q.date, TZ, 'dd.MM.yyyy'), q.time, q.place].filter(Boolean).join(' · ');
 }
 
+/* ---------- підрахунок людей ---------- */
+function playersOf(headers, row) { // скільки людей у команді (з поля «Кількість гравців»)
+  const i = headers.findIndex(h => /гравц/i.test(String(h)));
+  const v = String(i >= 0 ? row[i] : '').trim();
+  if (/менше/i.test(v)) return { n: 3, approx: true };
+  if (/більше/i.test(v)) return { n: (parseInt(v.replace(/\D/g, ''), 10) || 10) + 1, approx: true };
+  const n = parseInt(v.replace(/\D/g, ''), 10);
+  return n ? { n, approx: false } : { n: 0, approx: true };
+}
+function quizStats(q, quizzes) {
+  const t = readRaw(RAW_TEAMS), s = readRaw(RAW_SOLO), k = quizKey(q);
+  const teams = t.rows.filter(r => quizKey(quizFor(r[0], quizzes)) === k);
+  const solo = s.rows.filter(r => quizKey(quizFor(r[0], quizzes)) === k);
+  let people = solo.length, approx = false;
+  teams.forEach(r => { const p = playersOf(t.headers, r); people += p.n; approx = approx || p.approx; });
+  return { teams: teams.length, solo: solo.length, people, approx };
+}
+
 /* ---------- зведена таблиця ---------- */
 function readRaw(name) {
   const sh = SpreadsheetApp.getActive().getSheetByName(name);
@@ -86,7 +104,8 @@ function rebuildSummary() {
   const push = (row, style) => { values.push(pad(row.map(fmt))); styles.push(style); };
   order.forEach((g, i) => {
     push([quizTitle(g.q)], 'title');
-    push([`👥 Команди — ${g.teams.length}`], 'sub');
+    const ppl = g.teams.reduce((a, r) => a + playersOf(teams.headers, r).n, 0) + g.solo.length;
+    push([`👥 Команди — ${g.teams.length} · разом людей ≈ ${ppl}`], 'sub');
     if (g.teams.length) { push(teams.headers, 'head'); g.teams.forEach(r => push(r, 'row')); } else push(['Поки немає заявок'], 'empty');
     push([`🙋 Шукають команду — ${g.solo.length}`], 'sub');
     if (g.solo.length) { push(solo.headers, 'head'); g.solo.forEach(r => push(r, 'row')); } else push(['Поки немає заявок'], 'empty');
@@ -129,7 +148,6 @@ function onFormSubmitTg(e) {
   const chats = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
   if (!token || !chats.length) return;
   const quizzes = getQuizzes(), q = quizFor(row[0], quizzes);
-  const count = name => readRaw(name).rows.filter(r => quizKey(quizFor(r[0], quizzes)) === quizKey(q)).length;
 
   const lines = [isTeam ? '🦆 <b>Нова команда на квіз!</b>' : '🙋 <b>Новий гравець шукає команду!</b>', '🗓 ' + esc(quizTitle(q)), ''];
   headers.forEach((h, i) => {
@@ -137,7 +155,11 @@ function onFormSubmitTg(e) {
     const v = String(row[i] == null ? '' : row[i]).trim();
     if (v) lines.push('<b>' + esc(h) + ':</b> ' + esc(v));
   });
-  lines.push('', `📋 На цей квіз: команд — ${count(RAW_TEAMS)}, шукають команду — ${count(RAW_SOLO)}`);
+  const st = quizStats(q, quizzes);
+  lines.push('', '📊 <b>Зараз на цей квіз:</b>',
+    `👥 Людей: ${st.approx ? '≈ ' : ''}${st.people}`,
+    `🏆 Команд: ${st.teams}`,
+    `🙋 Одинаків без команди: ${st.solo}`);
   const ss = SpreadsheetApp.getActive();
   const url = ss.getUrl() + (sheetSummary ? '#gid=' + sheetSummary.getSheetId() : '');
   lines.push(`🔗 <a href="${url}">Таблиця реєстрацій</a>`);
