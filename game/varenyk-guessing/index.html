@@ -156,11 +156,12 @@ a{color:inherit}
 @media (max-height:700px){.duckbig{display:none}.rules{margin:8px 0}.rule{padding:6px 4px 7px;font-size:10.5px}.rule .ic{height:20px;margin-bottom:3px}}
 @media (min-width:900px){.app{max-width:560px}}
 .mlinks{margin-top:12px;font-size:13px;color:var(--muted)}.mlinks a{color:var(--purple2);text-decoration:none;font-weight:500}
-.wtop{display:flex;justify-content:center;margin:4px 0 8px}
+.wtop{display:flex;justify-content:center;margin:4px 0 6px}
+.whint{display:none;text-align:center;font-size:13px;color:#e9e3f7;margin:0 auto 8px;background:rgba(255,209,0,.12);border:1px solid rgba(255,209,0,.35);border-radius:999px;padding:5px 14px;width:max-content;max-width:100%}.whint b{color:var(--yellow);font-family:Unbounded}
 .tl{display:flex;gap:5px;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .tl span{width:12px;height:12px;border-radius:50%;background:linear-gradient(160deg,#ffe066,#ff9d2e);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .tl span.off{background:rgba(255,255,255,.14);box-shadow:none}
-.wgrid{display:grid;gap:6px;width:min(100%,calc((100svh - 400px)*.84),330px);margin:0 auto;aspect-ratio:5/var(--rows,6)}
+.wgrid{display:grid;gap:6px;width:min(100%,calc((100svh - 450px)*5/var(--rows,6)),330px);margin:0 auto;aspect-ratio:5/var(--rows,6)}
 .wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .wrow.shake{animation:shake .4s}
 .tile{position:relative;border-radius:22%;display:grid;place-items:center;font:800 clamp(18px,6vw,28px) Unbounded,sans-serif;text-transform:uppercase;color:#fff;
@@ -182,6 +183,7 @@ a{color:inherit}
 .key.wide{flex:1.5 1 0;max-width:62px;font-size:18px;background:linear-gradient(180deg,#8b5cf6,#6d3fd8)}
 .key.correct{background:linear-gradient(180deg,#5ee39a,#16a34a)}.key.present{background:linear-gradient(180deg,#ffe066,#f2a900);color:#1b1424}.key.absent{background:#2a2338;color:#7d7396}
 #scrPlay .tip{font-size:11.5px;margin:10px 0 0;line-height:1.45}
+@media (max-height:720px){#scrPlay .tip{display:none}.wgrid{width:min(100%,calc((100svh - 360px)*5/var(--rows,6)),330px)!important}.whint{margin-bottom:6px;padding:4px 12px;font-size:12.5px}}
 .key{position:relative}.key[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-4px;background:#ff5ea8;color:#fff;font:800 9.5px Rubik,sans-serif;border-radius:999px;padding:2px 4px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 
 </style>
@@ -224,6 +226,7 @@ a{color:inherit}
   <section class="scr" id="scrPlay">
     <div class="bar"><button class="pill" id="plBack">← Рівні</button><div class="ptitle" id="plTitle">Рівень 1<small>5×5 · розминка</small></div><button class="pill" id="plRestart" aria-label="Заново">↻</button></div>
     <div class="wtop"><div class="tl" id="triesLeft"></div></div>
+    <div class="whint" id="whint"></div>
     <div class="wgrid" id="wgrid"></div>
     <div class="wmsg" id="wmsg"></div>
     <div class="kb" id="kb"></div>
@@ -252,9 +255,10 @@ a{color:inherit}
 <script src="../shared.js"></script>
 <script>
 const GAME_ID='varenyk-guessing';
-const LEVELS=["качка", "зірка", "свято", "санки", "шапка", "сонце", "школа", "книга", "груша", "вишня", "мороз", "весна", "казка", "пісня", "маска", "ложка", "чашка", "лампа", "вікно", "двері", "ліжко", "кухня", "місто", "поїзд", "літак", "човен", "карта", "слово", "буква", "ручка", "зошит", "парта", "дошка", "сумка", "пенал", "фарба", "папір", "екран", "мишка", "ранок", "вечір", "серце", "осінь", "трава", "річка", "озеро", "берег", "вітер", "хмара", "білка", "заєць", "гуска", "курка", "рибка", "ворон", "олень", "шишка", "салют", "дзвін", "друзі", "сусід", "бабця", "онука", "герой", "козак", "пірат", "кухар", "лікар", "лицар", "какао", "вафля", "цукор", "масло", "пиріг", "горіх", "тісто", "слива", "кавун", "листя", "стіна", "миска", "площа", "думка", "фраза", "брови", "светр", "сукня", "хокей", "гонка", "фішка", "балон", "бокал", "келих", "дідух", "бубон", "кобза", "гопак", "вінок", "хутір", "нитка", "голка", "казан", "сокіл", "павук", "панда", "вовна", "паска"];
-function tries(i){return i<60?6:5}
-function label(i){return `5 літер · ${tries(i)} спроб`}
+const LEVELS=["зірка", "свято", "сонце", "школа", "книга", "груша", "вишня", "весна", "пісня", "вікно", "двері", "ліжко", "кухня", "місто", "поїзд", "літак", "човен", "буква", "ручка", "зошит", "дошка", "сумка", "пенал", "екран", "мишка", "ранок", "вечір", "осінь", "річка", "вітер", "білка", "заєць", "гуска", "рибка", "олень", "салют", "дзвін", "друзі", "онука", "герой", "пірат", "кухар", "лікар", "лицар", "вафля", "цукор", "масло", "пиріг", "горіх", "слива", "кавун", "листя", "стіна", "шапка", "миска", "площа", "думка", "брови", "светр", "мороз", "сукня", "хокей", "гонка", "фішка", "балон", "казка", "бокал", "келих", "кобза", "гопак", "вінок", "маска", "хутір", "нитка", "голка", "сокіл", "павук", "лампа", "ложка", "санки", "карта", "слово", "парта", "фарба", "папір", "серце", "трава", "озеро", "берег", "хмара", "курка", "ворон", "шишка", "сусід", "бабця", "козак", "тісто", "фраза", "дідух", "бубон", "казан", "панда", "вовна", "паска", "качка", "чашка", "какао"];
+function tries(i){return i<20?7:i<70?6:5}
+function hintFirst(i){return i<30}
+function label(i){return `5 літер · ${tries(i)} спроб${hintFirst(i)?' · підказка':''}`}
 const COLORS=['#ffd65c','#bba2ff','#ff9cc9','#73e2c4','#8ccfff','#ffb07a','#b2e58a','#efa3ff','#9da9ff','#ffd2ad'];
 const PAW='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 94 C44 86 30 62 13 30 Q11 25 16 27 Q31 37 39 33 L46 9 Q50 3 54 9 L61 33 Q69 37 84 27 Q89 25 87 30 C70 62 56 86 50 94Z" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/><path d="M50 84 L50 22 M50 84 L22 34 M50 84 L78 34" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity=".08"/></svg>');
 const DUCK='../../photos/duck.png';
@@ -315,6 +319,8 @@ function startLevel(i){
   for(let r=0;r<cur.max;r++){const row=document.createElement('div');row.className='wrow';for(let c=0;c<5;c++){const t=document.createElement('div');t.className='tile';row.appendChild(t)}g.appendChild(row)}
   $('kb').innerHTML=KB.map(row=>`<div class="krow">${row.map(k=>`<button class="key${k.length>1?' wide':''}" data-k="${k}">${k==='enter'?'✓':k==='back'?'⌫':k}</button>`).join('')}</div>`).join('');
   $('wmsg').textContent='';renderTries();screen('scrPlay');
+  const h=$('whint');if(hintFirst(i)){const ch=cur.word[0];h.innerHTML=`💡 Підказка: слово починається на <b>${ch.toUpperCase()}</b>`;h.style.display='block';
+    cur.keys[ch]='correct';const kb=document.querySelector(`#kb .key[data-k="${ch}"]`);if(kb)kb.classList.add('correct');}else{h.style.display='none'}
 }
 function renderTries(){const left=cur.max-cur.rows.length;$('triesLeft').innerHTML=Array.from({length:cur.max},(_,i)=>`<span class="${i<left?'':'off'}"></span>`).join('')}
 function rowEl(r){return $('wgrid').children[r]}
