@@ -365,8 +365,8 @@ function bg(){
   cx.fillStyle='rgba(255,255,255,.55)';
   for(let i=0;i<40;i++){const sx=(i*97)%W, sy=((i*173+camY*.05)%(H+20))-10;cx.fillRect(sx,sy,1.4,1.4)}
   // moon
-  cx.fillStyle='rgba(255,240,190,.9)';cx.beginPath();cx.arc(W-58,70+((camY*.02)%40),24,0,7);cx.fill();
-  cx.fillStyle=`hsl(${262-h*30},55%,${12-h*4}%)`;cx.beginPath();cx.arc(W-48,64+((camY*.02)%40),22,0,7);cx.fill();
+  cx.fillStyle='rgba(255,240,190,.9)';cx.beginPath();cx.arc(W-58,70,24,0,7);cx.fill();
+  cx.fillStyle=`hsl(${262-h*30},55%,${12-h*4}%)`;cx.beginPath();cx.arc(W-48,64,22,0,7);cx.fill();
   // far trees parallax
   cx.fillStyle='rgba(20,12,40,.75)';
   const off=(camY*.25)%120;
