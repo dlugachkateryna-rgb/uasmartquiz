@@ -886,9 +886,9 @@ nav .btn-reg{background:var(--yellow);color:#131313}
       <figure><img src="photos/ny-7.jpg" alt="Гравці на новорічному квізі" loading="lazy"><figcaption>наші люди ❤️</figcaption></figure>
       <figure><img src="photos/ny-3.jpg" alt="Бенгальські вогні в залі" loading="lazy"><figcaption>бенгальські вогні</figcaption></figure>
       <figure><img src="photos/ny-5.jpg" alt="Переможці з сертифікатом" loading="lazy"><figcaption>переможці!</figcaption></figure>
-      <figure><img src="photos/host-fireworks.jpg" alt="Ведучий з мікрофоном" loading="lazy"><figcaption>наш ведучий</figcaption></figure>
+      <figure><img src="photos/moto-fun.jpg" alt="Гравці позують на мотоциклі" loading="lazy"><figcaption>драйв!</figcaption></figure>
       <figure><img src="photos/santa-group.jpg" alt="Фото з Сантою" loading="lazy"><figcaption>і Санта прийшов</figcaption></figure>
-      <figure><img src="photos/duck-wall-host.jpg" alt="Фотозона з качечками" loading="lazy"><figcaption>кря-фотозона</figcaption></figure>
+      <figure><img src="photos/hands-up.jpg" alt="Команда радіє правильній відповіді" loading="lazy"><figcaption>коли знаєш відповідь</figcaption></figure>
     </div>
     <p style="color:var(--muted);margin:40px 0 20px">Тягни стрічку мишкою або свайпни. Клікни на фото, щоб роздивитися</p>
   </div>
@@ -1244,8 +1244,8 @@ document.getElementById('againBtn').onclick=()=>{qi=0;score=0;qres.style.display
 renderQ();
 
 // ---------- gallery ----------
-const photos=['crowd-cheer','ducks-table','cheers','team-thinking','selfie-wall','gold-zone','moto-fun'];
-const photos2=['game2-lights','prize-ducks','hands-up','sparklers-2','group-fun','cheers-2','team-table','toast','host-gift','singer','photozone','happy-winners','ducks-closeup'];
+const photos=['crowd-cheer','ducks-table','cheers','team-thinking','selfie-wall','gold-zone'];
+const photos2=['game2-lights','prize-ducks','sparklers-2','group-fun','cheers-2','team-table','toast','host-gift','singer','photozone','happy-winners','ducks-closeup'];
 function fillRow(el,list){
   const html=list.map(p=>`<img src="photos/${p}.jpg" loading="lazy" alt="Фото з квізу UA Smart Quiz">`).join('');
   el.innerHTML=html+html;
