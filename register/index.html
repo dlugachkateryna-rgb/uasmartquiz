@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Реєстрація на квіз - UA Smart Quiz</title>
+<meta name="description" content="Новорічний квіз UA Smart Quiz · 29.12.2026 · Тель-Авів. Зареєструй команду або знайди її в нас.">
+<meta property="og:title" content="Новорічний квіз UA Smart Quiz · 29.12">
+<meta property="og:description" content="Зареєструй команду або приходь сам — ми знайдемо тобі команду!">
+<meta property="og:image" content="../photos/ny-7.jpg">
+<link rel="icon" href="../photos/logo-yellow.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Rubik:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a10;--bg2:#14111c;--card:#1a1624;--line:rgba(255,255,255,.1);
+  --yellow:#ffd100;--purple:#8b5cf6;--purple2:#a78bfa;--pink:#ff5ea8;
+  --white:#f5f2ff;--muted:#a89fc0;--err:#ff6b6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--white);font-family:Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+
+/* glow background */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(600px 400px at 85% -5%,rgba(139,92,246,.35),transparent 70%),
+   radial-gradient(500px 380px at -10% 40%,rgba(255,94,168,.18),transparent 70%),
+   radial-gradient(700px 500px at 50% 110%,rgba(255,209,0,.12),transparent 70%)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 48px}
+
+/* ---------- home ---------- */
+.logo{display:block;width:132px;margin:0 auto;filter:drop-shadow(0 6px 24px rgba(255,209,0,.25));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+
+.strip{position:relative;height:150px;margin:22px -18px 8px;display:flex;justify-content:center;align-items:center}
+.strip figure{position:absolute;width:118px;padding:6px 6px 22px;background:#fff;border-radius:4px;
+  box-shadow:0 10px 28px rgba(0,0,0,.55);transition:transform .35s}
+.strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.strip figure:nth-child(1){transform:translateX(-170px) rotate(-11deg)}
+.strip figure:nth-child(2){transform:translateX(-85px) translateY(10px) rotate(-4deg);z-index:2}
+.strip figure:nth-child(3){transform:translateY(-6px) rotate(3deg);z-index:3}
+.strip figure:nth-child(4){transform:translateX(85px) translateY(8px) rotate(8deg);z-index:2}
+.strip figure:nth-child(5){transform:translateX(170px) rotate(13deg)}
+.strip figure:hover{z-index:9}
+
+.kicker{text-align:center;font-family:Caveat,cursive;font-size:30px;color:var(--yellow);transform:rotate(-2deg);margin-top:14px}
+h1{font-family:Unbounded,sans-serif;font-weight:900;text-align:center;font-size:clamp(34px,9.5vw,50px);line-height:1.02;letter-spacing:-.02em;margin-top:2px}
+h1 span{color:var(--yellow)}
+
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 6px}
+.facts div{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14.5px;font-weight:500}
+.facts b{color:var(--yellow);font-weight:700}
+.note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:6px}
+
+.choose{display:grid;gap:14px;margin-top:30px}
+.bubble{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:20px 22px;border:none;border-radius:28px;cursor:pointer;
+  transition:transform .2s,box-shadow .2s}
+.bubble:active{transform:scale(.98)}
+.bubble .ic{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:28px}
+.bubble strong{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;line-height:1.15}
+.bubble small{display:block;font-size:14px;margin-top:4px;opacity:.8}
+.bubble .arr{margin-left:auto;font-size:24px;font-weight:700;transition:transform .2s}
+.bubble:hover .arr{transform:translateX(4px)}
+.b-team{background:var(--yellow);color:#141019;box-shadow:0 12px 34px rgba(255,209,0,.28);transform:rotate(-1deg)}
+.b-team .ic{background:#141019;color:var(--yellow)}
+.b-solo{background:var(--purple);color:#fff;box-shadow:0 12px 34px rgba(139,92,246,.35);transform:rotate(.8deg)}
+.b-solo .ic{background:#fff;color:var(--purple)}
+.b-team:hover{transform:rotate(-1deg) translateY(-3px)}.b-solo:hover{transform:rotate(.8deg) translateY(-3px)}
+
+.foot{margin-top:34px;text-align:center;color:var(--muted);font-size:13px}
+.foot a{color:var(--purple2);text-decoration:none}
+
+/* ---------- forms ---------- */
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:6px 0;margin-bottom:10px}
+.back:hover{color:var(--white)}
+.fhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.fhead img{width:58px}
+.fhead h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.fsub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
+.field{margin-bottom:20px}
+label.l{display:block;font-weight:500;font-size:15px;margin-bottom:8px}
+label.l em{color:var(--pink);font-style:normal}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);font-size:16px;outline:none;transition:border-color .2s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg2);font-size:14.5px;transition:all .15s;user-select:none}
+.chips input:checked+span{background:var(--yellow);border-color:var(--yellow);color:#141019;font-weight:700}
+.solo .chips input:checked+span{background:var(--purple);border-color:var(--purple);color:#fff}
+.solo input:focus,.solo textarea:focus{border-color:var(--purple2)}
+.field.bad input,.field.bad textarea{border-color:var(--err)}
+.field .msg{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.field.bad .msg{display:block}
+.submit{width:100%;padding:17px;border:none;border-radius:999px;cursor:pointer;font-family:Unbounded,sans-serif;font-weight:800;font-size:17px;background:var(--yellow);color:#141019;box-shadow:0 10px 28px rgba(255,209,0,.25);transition:transform .15s,opacity .2s}
+.solo .submit{background:var(--purple);color:#fff;box-shadow:0 10px 28px rgba(139,92,246,.3)}
+.submit:active{transform:scale(.98)}
+.submit[disabled]{opacity:.6;cursor:wait}
+.ferr{display:none;color:var(--err);text-align:center;font-size:14px;margin-top:12px}
+
+/* ---------- done ---------- */
+.done{text-align:center;padding-top:30px}
+.done img.duck{width:150px;animation:bob 3s ease-in-out infinite}
+.done h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:30px;margin:16px 0 10px}
+.done p{color:var(--muted);font-size:16px;line-height:1.5;max-width:400px;margin:0 auto}
+.done .again{margin-top:26px;display:inline-block;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:15px}
+
+@media (max-width:420px){
+  .strip{height:128px}
+  .strip figure{width:96px;padding:5px 5px 18px}
+  .strip figure:nth-child(1){transform:translateX(-136px) rotate(-11deg)}
+  .strip figure:nth-child(2){transform:translateX(-68px) translateY(10px) rotate(-4deg)}
+  .strip figure:nth-child(4){transform:translateX(68px) translateY(8px) rotate(8deg)}
+  .strip figure:nth-child(5){transform:translateX(136px) rotate(13deg)}
+  .bubble{padding:18px}.bubble strong{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="snow" id="snow"></div>
+
+<main>
+<!-- ===== HOME ===== -->
+<section class="view on" id="home">
+  <img class="logo" src="../photos/logo-white.png" alt="UA Smart Quiz">
+  <div class="strip" aria-hidden="true">
+    <figure><img src="../photos/ny-2.jpg" alt=""></figure>
+    <figure><img src="../photos/ny-5.jpg" alt=""></figure>
+    <figure><img src="../photos/ny-1.jpg" alt=""></figure>
+    <figure><img src="../photos/ny-3.jpg" alt=""></figure>
+    <figure><img src="../photos/ny-4.jpg" alt=""></figure>
+  </div>
+  <div class="kicker">ho-ho-ho, час квізу!</div>
+  <h1>Новорічний<br><span>квіз</span></h1>
+  <div class="facts">
+    <div>📅 <b>29.12</b> · вівторок</div>
+    <div>🕢 збір 19:00 · старт <b>19:30</b></div>
+    <div>📍 Тель-Авів, Karlebach 3 · «Sho?»</div>
+    <div>🎟 <b>80 ₪</b> з людини</div>
+  </div>
+  <p class="note">Мінімальне замовлення в ресторані — 60 ₪</p>
+
+  <div class="choose">
+    <button class="bubble b-team" data-go="team">
+      <span class="ic">🏆</span>
+      <span><strong>Зареєструвати команду</strong><small>У нас вже є команда</small></span>
+      <span class="arr">→</span>
+    </button>
+    <button class="bubble b-solo" data-go="solo">
+      <span class="ic">🙋</span>
+      <span><strong>Шукаю команду</strong><small>Приходжу сам(а), долучіть мене</small></span>
+      <span class="arr">→</span>
+    </button>
+  </div>
+  <p class="foot">UA Smart Quiz · <a href="../">наш сайт</a> · <a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">@uasmartquiz</a></p>
+</section>
+
+<!-- ===== TEAM FORM ===== -->
+<section class="view" id="team">
+  <button class="back" data-go="home">← Назад</button>
+  <div class="fhead"><img src="../photos/logo-yellow.png" alt=""><h2>Реєстрація команди</h2></div>
+  <p class="fsub">Новорічний квіз · 29.12 · Тель-Авів</p>
+  <form id="f-team" novalidate>
+    <input type="hidden" name="type" value="team">
+    <div class="field">
+      <label class="l" for="t1">Назва команди <em>*</em></label>
+      <input type="text" id="t1" name="team_name" required autocomplete="off">
+      <div class="msg">Як називається ваша команда?</div>
+    </div>
+    <div class="field">
+      <label class="l" for="t2">Ім'я капітана <em>*</em></label>
+      <input type="text" id="t2" name="captain" required autocomplete="name">
+      <div class="msg">Вкажіть ім'я капітана</div>
+    </div>
+    <div class="field">
+      <label class="l" for="t3">Як зв'язатися з капітаном <em>*</em></label>
+      <p class="hint">Телефон, Telegram, Instagram, мейл — як вам зручно</p>
+      <input type="text" id="t3" name="contact" required>
+      <div class="msg">Залиште контакт, щоб ми могли підтвердити реєстрацію</div>
+    </div>
+    <div class="field" data-group="players">
+      <label class="l">Кількість гравців <em>*</em></label>
+      <div class="chips">
+        <label><input type="radio" name="players" value="Менше ніж 4"><span>&lt; 4</span></label>
+        <label><input type="radio" name="players" value="4"><span>4</span></label>
+        <label><input type="radio" name="players" value="5"><span>5</span></label>
+        <label><input type="radio" name="players" value="6"><span>6</span></label>
+        <label><input type="radio" name="players" value="7"><span>7</span></label>
+        <label><input type="radio" name="players" value="8"><span>8</span></label>
+        <label><input type="radio" name="players" value="9"><span>9</span></label>
+        <label><input type="radio" name="players" value="10"><span>10</span></label>
+        <label><input type="radio" name="players" value="Більше ніж 10"><span>10+</span></label>
+      </div>
+      <div class="msg">Оберіть кількість гравців</div>
+    </div>
+    <div class="field" data-group="source">
+      <label class="l">Звідки дізналися про гру? <em>*</em></label>
+      <div class="chips">
+        <label><input type="checkbox" name="source" value="Соцмережі"><span>Соцмережі</span></label>
+        <label><input type="checkbox" name="source" value="Від друзів"><span>Від друзів</span></label>
+        <label><input type="checkbox" name="source" value="Вже грали з нами"><span>Вже грали з нами</span></label>
+        <label><input type="checkbox" name="source" value="Радіо"><span>Радіо</span></label>
+        <label><input type="checkbox" name="source" value="Телебачення"><span>Телебачення</span></label>
+        <label><input type="checkbox" name="source" value="Друковані видання"><span>Друковані видання</span></label>
+        <label><input type="checkbox" name="source" value="Інше"><span>Інше</span></label>
+      </div>
+      <div class="msg">Оберіть хоча б один варіант</div>
+    </div>
+    <div class="field">
+      <label class="l" for="t6">Ваші очікування від гри</label>
+      <textarea id="t6" name="expectations" placeholder="Необов'язково, але нам цікаво 🙂"></textarea>
+    </div>
+    <button class="submit" type="submit">Зареєструвати команду</button>
+    <p class="ferr">Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.</p>
+  </form>
+</section>
+
+<!-- ===== SOLO FORM ===== -->
+<section class="view solo" id="solo">
+  <button class="back" data-go="home">← Назад</button>
+  <div class="fhead"><img src="../photos/logo-white.png" alt=""><h2>Шукаю команду</h2></div>
+  <p class="fsub">Заповни анкету — ми додамо тебе до команди, якій бракує гравців</p>
+  <form id="f-solo" novalidate>
+    <input type="hidden" name="type" value="solo">
+    <div class="field">
+      <label class="l" for="s1">Ім'я та прізвище <em>*</em></label>
+      <input type="text" id="s1" name="name" required autocomplete="name">
+      <div class="msg">Як тебе звати?</div>
+    </div>
+    <div class="field">
+      <label class="l" for="s2">Мейл <em>*</em></label>
+      <input type="email" id="s2" name="email" required autocomplete="email" inputmode="email">
+      <div class="msg">Перевір, будь ласка, мейл</div>
+    </div>
+    <div class="field">
+      <label class="l" for="s3">Телефон <em>*</em></label>
+      <input type="tel" id="s3" name="phone" required autocomplete="tel" inputmode="tel">
+      <div class="msg">Залиш номер телефону</div>
+    </div>
+    <div class="field">
+      <label class="l" for="s4">Чого очікуєш від гри?</label>
+      <textarea id="s4" name="expectations" placeholder="Необов'язково"></textarea>
+    </div>
+    <div class="field" data-group="source" data-optional>
+      <label class="l">Звідки дізнався(-лась) про UA Smart Quiz?</label>
+      <div class="chips">
+        <label><input type="checkbox" name="source" value="Пости в соцмережах"><span>Пости в соцмережах</span></label>
+        <label><input type="checkbox" name="source" value="Сторіс у соцмережах"><span>Сторіс</span></label>
+        <label><input type="checkbox" name="source" value="Від друзів"><span>Від друзів</span></label>
+        <label><input type="checkbox" name="source" value="Від інших спільнот"><span>Від інших спільнот</span></label>
+        <label><input type="checkbox" name="source" value="Радіо"><span>Радіо</span></label>
+        <label><input type="checkbox" name="source" value="Телебачення"><span>Телебачення</span></label>
+        <label><input type="checkbox" name="source" value="Газети"><span>Газети</span></label>
+        <label><input type="checkbox" name="source" value="Інше"><span>Інше</span></label>
+      </div>
+    </div>
+    <button class="submit" type="submit">Знайдіть мені команду</button>
+    <p class="ferr">Не вдалося надіслати. Перевір інтернет і спробуй ще раз.</p>
+  </form>
+</section>
+
+<!-- ===== DONE ===== -->
+<section class="view done" id="done">
+  <img class="duck" src="../photos/duck.png" alt="">
+  <h2 id="done-t">Готово!</h2>
+  <p id="done-p"></p>
+  <button class="again" data-go="home">На головну</button>
+</section>
+</main>
+
+<script>
+/* ===== Налаштування =====
+   Анкети надсилаються у Google-форми на dlugachkateryna@gmail.com,
+   відповіді — у таблицю «UA Smart Quiz — реєстрації на квіз».
+   Якщо змінюєте питання у формі — оновіть entry-номери нижче. */
+const SCRIPT_URL = "";   // не використовується (залишено для Apps Script, якщо знадобиться)
+const FALLBACK = {};
+const GFORMS = {
+  team: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfOr8OBAMJTgXrIN7hgp9CMp8PKtRzpto8OT9VrAyD8DmrQBw/formResponse",
+    map: { team_name: 307366909, captain: 110600837, contact: 2132835075, players: 390629394, source: 510577610, expectations: 1398754411 }
+  },
+  solo: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSd50pMYnbjSax2ORurCBAABWrFx20l8Idi9Y1beCIV8qgNg_A/formResponse",
+    map: { name: 1562895143, email: 566104193, phone: 1550674649, expectations: 1699593608, source: 818150840 }
+  }
+};
+
+/* snow */
+(() => {
+  const s = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('i');
+    const z = Math.random() * 3 + 2;
+    d.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.5+.2};` +
+      `animation-duration:${Math.random()*10+9}s;animation-delay:-${Math.random()*18}s;--dx:${Math.random()*60-30}px`;
+    s.appendChild(d);
+  }
+})();
+
+/* navigation */
+function show(id, push = true) {
+  if (!SCRIPT_URL && FALLBACK[id]) { location.href = FALLBACK[id]; return; }
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (push) history.pushState({ v: id }, '', id === 'home' ? location.pathname : '#' + id);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) { e.preventDefault(); show(b.dataset.go); }
+});
+window.addEventListener('popstate', e => show((e.state && e.state.v) || 'home', false));
+if (['#team', '#solo'].includes(location.hash)) show(location.hash.slice(1), false);
+
+/* validation + submit */
+function validate(form) {
+  let ok = true, first = null;
+  form.querySelectorAll('.field').forEach(f => {
+    let bad = false;
+    const inp = f.querySelector('input[required],textarea[required]');
+    if (inp) {
+      const v = inp.value.trim();
+      bad = !v || (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(v));
+    }
+    if (f.dataset.group && !('optional' in f.dataset)) {
+      bad = !f.querySelector('input:checked');
+    }
+    f.classList.toggle('bad', bad);
+    if (bad) { ok = false; first = first || f; }
+  });
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return ok;
+}
+document.querySelectorAll('form').forEach(form => {
+  form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('bad'));
+  form.addEventListener('change', e => e.target.closest('.field')?.classList.remove('bad'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validate(form)) return;
+    const btn = form.querySelector('.submit'), err = form.querySelector('.ferr');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Надсилаємо…'; err.style.display = 'none';
+    const fd = new FormData(form), body = new URLSearchParams();
+    const g = GFORMS[fd.get('type')];
+    for (const [k, id] of Object.entries(g.map)) {
+      fd.getAll(k).forEach(v => { v = String(v).trim(); if (v) body.append('entry.' + id, v); });
+    }
+    body.append('fvv', '1'); body.append('pageHistory', '0');
+    try {
+      await fetch(g.url, { method: 'POST', mode: 'no-cors', body });
+      const team = fd.get('type') === 'team';
+      document.getElementById('done-t').textContent = team ? 'Команду зареєстровано! 🎉' : 'Анкету отримали! 🎉';
+      document.getElementById('done-p').textContent = team
+        ? `«${fd.get('team_name')}», чекаємо вас 29.12 о 19:00! Ми напишемо капітану, щоб підтвердити реєстрацію.`
+        : `Дякуємо, ${String(fd.get('name')).split(' ')[0]}! Ми підберемо тобі команду й напишемо найближчим часом.`;
+      form.reset();
+      show('done');
+    } catch (_) {
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+});
+</script>
+</body>
+</html>
