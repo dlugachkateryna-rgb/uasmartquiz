@@ -203,3 +203,23 @@ function send(token, chat, text) {
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+
+/* ---------- Ідеї ігор з сайту → Telegram (веб-додаток, без запису в таблицю) ---------- */
+function doPost(e) {
+  const p = (e && e.parameter) || {};
+  const out = ContentService.createTextOutput('ok');
+  if (p.kind !== 'idea') return out;
+  const text = String(p.text || '').trim().slice(0, 700);
+  if (text.length < 3) return out;
+  const cache = CacheService.getScriptCache(); // захист від спаму: не більше 30 ідей на годину
+  const n = Number(cache.get('ideas') || 0); if (n >= 30) return out; cache.put('ideas', String(n + 1), 3600);
+  const token = PROPS.getProperty('TELEGRAM_TOKEN');
+  const chats = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
+  if (!token || !chats.length) return out;
+  const who = String(p.name || '').trim().slice(0, 40), from = String(p.from || '').trim().slice(0, 60);
+  const lines = ['💡 <b>Ідея для нової гри!</b>', '', esc(text), ''];
+  if (who) lines.push('👤 Нік: ' + esc(who));
+  if (from) lines.push('📍 Звідки: ' + esc(from));
+  chats.forEach(chat => send(token, chat, lines.join('\n')));
+  return out;
+}
