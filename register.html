@@ -196,15 +196,15 @@ input:focus,textarea:focus{border-color:var(--yellow)}
     <div class="field" data-group="players">
       <label class="l">Кількість гравців <em>*</em></label>
       <div class="chips">
-        <label><input type="radio" name="players" value="Менше ніж 4"><span>&lt; 4</span></label>
-        <label><input type="radio" name="players" value="4"><span>4</span></label>
-        <label><input type="radio" name="players" value="5"><span>5</span></label>
-        <label><input type="radio" name="players" value="6"><span>6</span></label>
-        <label><input type="radio" name="players" value="7"><span>7</span></label>
-        <label><input type="radio" name="players" value="8"><span>8</span></label>
-        <label><input type="radio" name="players" value="9"><span>9</span></label>
-        <label><input type="radio" name="players" value="10"><span>10</span></label>
-        <label><input type="radio" name="players" value="Більше ніж 10"><span>10+</span></label>
+        <label><input type="radio" name="players" value="Менше ніж 4 гравця"><span>&lt; 4</span></label>
+        <label><input type="radio" name="players" value="4 гравця"><span>4</span></label>
+        <label><input type="radio" name="players" value="5 гравців"><span>5</span></label>
+        <label><input type="radio" name="players" value="6 гравців"><span>6</span></label>
+        <label><input type="radio" name="players" value="7 гравців"><span>7</span></label>
+        <label><input type="radio" name="players" value="8 гравців"><span>8</span></label>
+        <label><input type="radio" name="players" value="9 гравців"><span>9</span></label>
+        <label><input type="radio" name="players" value="10 гравців"><span>10</span></label>
+        <label><input type="radio" name="players" value="Більше ніж 10 гравців"><span>10+</span></label>
       </div>
       <div class="msg">Оберіть кількість гравців</div>
     </div>
@@ -213,7 +213,6 @@ input:focus,textarea:focus{border-color:var(--yellow)}
       <div class="chips">
         <label><input type="checkbox" name="source" value="Соцмережі"><span>Соцмережі</span></label>
         <label><input type="checkbox" name="source" value="Від друзів"><span>Від друзів</span></label>
-        <label><input type="checkbox" name="source" value="Вже грали з нами"><span>Вже грали з нами</span></label>
         <label><input type="checkbox" name="source" value="Радіо"><span>Радіо</span></label>
         <label><input type="checkbox" name="source" value="Телебачення"><span>Телебачення</span></label>
         <label><input type="checkbox" name="source" value="Друковані видання"><span>Друковані видання</span></label>
@@ -259,14 +258,14 @@ input:focus,textarea:focus{border-color:var(--yellow)}
     <div class="field" data-group="source" data-optional>
       <label class="l">Звідки дізнався(-лась) про UA Smart Quiz?</label>
       <div class="chips">
-        <label><input type="checkbox" name="source" value="Пости в соцмережах"><span>Пости в соцмережах</span></label>
-        <label><input type="checkbox" name="source" value="Сторіс у соцмережах"><span>Сторіс</span></label>
-        <label><input type="checkbox" name="source" value="Від друзів"><span>Від друзів</span></label>
-        <label><input type="checkbox" name="source" value="Від інших спільнот"><span>Від інших спільнот</span></label>
-        <label><input type="checkbox" name="source" value="Радіо"><span>Радіо</span></label>
-        <label><input type="checkbox" name="source" value="Телебачення"><span>Телебачення</span></label>
-        <label><input type="checkbox" name="source" value="Газети"><span>Газети</span></label>
-        <label><input type="checkbox" name="source" value="Інше"><span>Інше</span></label>
+        <label><input type="radio" name="source" value="Пости в соцмережах"><span>Пости в соцмережах</span></label>
+        <label><input type="radio" name="source" value="Сторіс в соцмережах"><span>Сторіс</span></label>
+        <label><input type="radio" name="source" value="Від друзів"><span>Від друзів</span></label>
+        <label><input type="radio" name="source" value="Від інших спільнот"><span>Від інших спільнот</span></label>
+        <label><input type="radio" name="source" value="Радіо"><span>Радіо</span></label>
+        <label><input type="radio" name="source" value="Телебачення"><span>Телебачення</span></label>
+        <label><input type="radio" name="source" value="Газети"><span>Газети</span></label>
+        <label><input type="radio" name="source" value="Інше"><span>Інше</span></label>
       </div>
     </div>
     <button class="submit" type="submit">Знайдіть мені команду</button>
@@ -285,12 +284,19 @@ input:focus,textarea:focus{border-color:var(--yellow)}
 
 <script>
 /* ===== Налаштування =====
-   Вставте сюди адресу веб-додатку Google Apps Script (див. README-registration.md).
-   Поки адреса порожня, кнопки відкривають ваші старі Google-форми. */
-const SCRIPT_URL = "";
-const FALLBACK = {
-  team: "https://docs.google.com/forms/d/e/1FAIpQLSfEtp4zTpUQRG8ng9pmI77xEf1CiLE6iWy0gKRGzn7w8eMUgg/viewform",
-  solo: "https://docs.google.com/forms/d/e/1FAIpQLSdTtti64cMFmMmDGVuq1gaVyQzF-t8_IsNJvHq-RVqKW69DWQ/viewform"
+   Анкети надсилаються у ваші Google-форми (відповіді потрапляють туди ж, куди й раніше).
+   Якщо змінюєте питання у формі — оновіть entry-номери нижче. */
+const SCRIPT_URL = "";   // не використовується (залишено для Apps Script, якщо знадобиться)
+const FALLBACK = {};
+const GFORMS = {
+  team: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfEtp4zTpUQRG8ng9pmI77xEf1CiLE6iWy0gKRGzn7w8eMUgg/formResponse",
+    map: { team_name: 932863270, captain: 421906371, contact: 1619022445, players: 1342032837, source: 2017043166, expectations: 1377167856 }
+  },
+  solo: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdTtti64cMFmMmDGVuq1gaVyQzF-t8_IsNJvHq-RVqKW69DWQ/formResponse",
+    map: { name: 1634951364, email: 1648702597, phone: 1648002021, expectations: 185951994, source: 600137814 }
+  }
 };
 
 /* snow */
@@ -348,13 +354,13 @@ document.querySelectorAll('form').forEach(form => {
     const label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Надсилаємо…'; err.style.display = 'none';
     const fd = new FormData(form), body = new URLSearchParams();
-    const seen = new Set();
-    for (const [k] of fd) {
-      if (seen.has(k)) continue; seen.add(k);
-      body.append(k, fd.getAll(k).map(v => String(v).trim()).join(', '));
+    const g = GFORMS[fd.get('type')];
+    for (const [k, id] of Object.entries(g.map)) {
+      fd.getAll(k).forEach(v => { v = String(v).trim(); if (v) body.append('entry.' + id, v); });
     }
+    body.append('fvv', '1'); body.append('pageHistory', '0');
     try {
-      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body });
+      await fetch(g.url, { method: 'POST', mode: 'no-cors', body });
       const team = fd.get('type') === 'team';
       document.getElementById('done-t').textContent = team ? 'Команду зареєстровано! 🎉' : 'Анкету отримали! 🎉';
       document.getElementById('done-p').textContent = team
