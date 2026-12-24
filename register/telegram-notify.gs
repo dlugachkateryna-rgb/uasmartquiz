@@ -95,6 +95,7 @@ function rebuildSummary() {
   const add = (kind, r) => { const q = quizFor(r[0], quizzes), k = quizKey(q); (groups[k] = groups[k] || { q, teams: [], solo: [] })[kind].push(r); };
   teams.rows.forEach(r => add('teams', r)); solo.rows.forEach(r => add('solo', r));
   quizzes.forEach(q => { const k = quizKey(q); groups[k] = groups[k] || { q, teams: [], solo: [] }; });
+  Object.values(groups).forEach(g => { const t = r => r[0] instanceof Date ? r[0].getTime() : 0; g.teams.sort((a, b) => t(a) - t(b)); g.solo.sort((a, b) => t(a) - t(b)); });
   const order = Object.values(groups).sort((a, b) => (b.q ? b.q.date : Infinity) - (a.q ? a.q.date : Infinity));
 
   const W = Math.max(2, teams.headers.length, solo.headers.length);
@@ -117,7 +118,7 @@ function rebuildSummary() {
   sh.clear(); sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).breakApart();
   if (!values.length) return sh;
   if (sh.getMaxColumns() < W) sh.insertColumnsAfter(sh.getMaxColumns(), W - sh.getMaxColumns());
-  sh.getRange(1, 1, values.length, W).setValues(values).setVerticalAlignment('middle').setWrap(true).setFontFamily('Arial').setFontSize(10);
+  sh.getRange(1, 1, values.length, W).setNumberFormat('@').setValues(values.map(r => r.map(c => c === '' || c == null ? '' : String(c)))).setVerticalAlignment('middle').setWrap(true).setFontFamily('Arial').setFontSize(10);
   styles.forEach((st, i) => {
     const r = sh.getRange(i + 1, 1, 1, W);
     if (st === 'title') { r.merge().setBackground('#2a1650').setFontColor('#ffffff').setFontWeight('bold').setFontSize(13); sh.setRowHeight(i + 1, 34); }
