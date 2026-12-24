@@ -116,7 +116,7 @@ body.touch.playing .ctl{display:flex}
 <div id="wrap">
 <aside class="side" id="sideL">
   <div class="promo" data-promo><div class="pi"><img src="../../photos/ny-4.jpg" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">Новорічний квіз</div><div class="pd">29.12 · 19:30 · Тель-Авів, «Sho?»</div></div></div><a class="pb" href="../../register/">Зареєструватися →</a></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">⛄</span><span>стрибни зверху: +100, збоку — кінець гри</span></div></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">⛄</span><span>стрибни зверху: +100, збоку — кінець гри</span><span style="font-size:20px;text-align:center">🧊</span><span>лід ламається — на нього не встати</span><span style="font-size:15px;text-align:center;color:#ffb800;font-weight:700">1×</span><span>золота хмаринка — лише один стрибок</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -145,7 +145,7 @@ body.touch.playing .ctl{display:flex}
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">Грати <img class="yd" src="../../photos/duck.png" alt=""></button></div>
     <div class="promo" data-promo><div class="pi"><img src="../../photos/ny-4.jpg" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">Новорічний квіз</div><div class="pd">29.12 · 19:30 · Тель-Авів, «Sho?»</div></div></div><a class="pb" href="../../register/">Зареєструватися →</a></div>
     <div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top1"><li class="empty">Завантажуємо…</li></ol></div>
-    <div class="how"><span>← → або A/D</span><span>📱 торкайся країв екрана</span><span>🍊 мандаринки +50</span><span>🎁 подарунок = супер-стрибок</span></div>
+    <div class="how"><span>← → або A/D</span><span>📱 торкайся країв екрана</span><span>🍊 мандаринки +50</span><span>🎁 подарунок = супер-стрибок</span><span>1× хмаринка — один стрибок</span></div>
   </div>
 
   <!-- GAME OVER -->
@@ -257,13 +257,17 @@ const G=.36, JUMP=-11.6, SPRING=-21, MAXV=6.2;
 let state='menu', player, plats, items, foes, parts, snow, camY, score, bonus, maxH, keys={}, touchDir=0, last=0, shake=0;
 
 function rnd(a,b){return a+Math.random()*(b-a)}
-function makePlat(y, diff){
+// Max jump height = JUMP^2/(2G) ≈ 187px. Keep every gap between platforms you can stand on ≤ SAFE_GAP.
+const SAFE_GAP=140;
+let lastSolidY=0;
+function makePlat(y, diff, forceSolid){
   const r=Math.random(); let type='norm';
   if(diff>.15 && r<.12+diff*.15) type='move';
-  else if(diff>.25 && r<.22+diff*.18) type='break';
+  else if(diff>.08 && r<.24+diff*.12) type='once';
+  if(forceSolid==='break') type='break';
   const w = type==='move'?62:rnd(64,78)-diff*10;
   const p={x:rnd(4,W-w-4),y,w,h:14,type,vx:type==='move'?rnd(.8,1.6+diff*1.6)*(Math.random()<.5?-1:1):0,broken:false,spring:false};
-  if(type!=='break' && Math.random()<.07) p.spring=true;
+  if(type!=='break' && type!=='once' && Math.random()<.07) p.spring=true;
   return p;
 }
 function reset(){
@@ -271,7 +275,7 @@ function reset(){
   player={x:W/2-22,y:H-140,w:44,h:40,vx:0,vy:JUMP,face:1,squash:0,dead:false};
   plats=[{x:W/2-40,y:H-60,w:80,h:14,type:'norm',vx:0}];
   items=[];foes=[];parts=[];camY=0;score=0;bonus=0;maxH=0;
-  let y=H-60; while(y>-H){y-=rnd(52,78);plats.push(makePlat(y,0));}
+  let y=H-60; while(y>-H){y-=rnd(52,78);plats.push(makePlat(y,0));} lastSolidY=Math.min(...plats.map(p=>p.y));
   if(!snow){snow=[];for(let i=0;i<70;i++)snow.push({x:rnd(0,W),y:rnd(0,1000),r:rnd(.6,2.4),s:rnd(.3,1)});}
 }
 function start(){reset();state='play';show(null);$('hud').style.display='flex';$('hbest').textContent=me?me.best||0:0;last=performance.now();}
@@ -301,11 +305,12 @@ function update(dt){
   // platforms
   for(const p of plats){
     if(p.type==='move'){p.x+=p.vx*dt;if(p.x<2||p.x+p.w>W-2)p.vx*=-1}
-    if(p.broken){p.y+=4*dt;continue}
+    if(p.broken){if(p.type==='once'){p.fade=Math.max(0,(p.fade||0)-.06*dt)}else p.y+=4*dt;continue}
     if(player.vy>0){
       const fx=player.x+player.w*.25, fx2=player.x+player.w*.75, fy=player.y+player.h;
       if(fx2>p.x && fx<p.x+p.w && fy>p.y && fy<p.y+p.h+player.vy*dt+2){
         if(p.type==='break'){p.broken=true;burst(p.x+p.w/2,p.y,'#cfe9ff',14);continue}
+        if(p.type==='once'){p.broken=true;p.fade=1;burst(p.x+p.w/2,p.y+4,'#ffe27a',16);}
         if(p.spring && Math.abs((player.x+player.w/2)-(p.x+p.w/2))<22){player.vy=SPRING;burst(p.x+p.w/2,p.y,'#ff5ea8',18);shake=6}
         else player.vy=JUMP;
         player.y=p.y-player.h; player.squash=1;
@@ -326,12 +331,20 @@ function update(dt){
   // camera
   const lim=H*.42;
   if(player.y<lim){const d=lim-player.y;player.y=lim;camY+=d;maxH+=d;
-    plats.forEach(p=>p.y+=d);items.forEach(i=>i.y+=d);foes.forEach(f=>f.y+=d);parts.forEach(p=>p.y+=d);}
+    lastSolidY+=d;plats.forEach(p=>p.y+=d);items.forEach(i=>i.y+=d);foes.forEach(f=>f.y+=d);parts.forEach(p=>p.y+=d);}
   // recycle
   plats=plats.filter(p=>p.y<H+40); items=items.filter(i=>i.y<H+40&&!i.got); foes=foes.filter(f=>f.y<H+80);
   let top=Math.min(...plats.map(p=>p.y));
   while(top>-60){
-    const gap=rnd(50,70)+diff*42; top-=gap; const p=makePlat(top,diff); plats.push(p);
+    const gap=rnd(50,70)+diff*42; top-=gap;
+    // the chain of standable platforms always has gaps ≤ 112px (max jump ≈ 187px), so the way up never breaks.
+    const p=makePlat(top,diff); plats.push(p); lastSolidY=top;
+    // ice platforms are extra traps placed between standable ones — they never replace a step
+    if(diff>.2 && Math.random()<.18+diff*.22){
+      const ice=makePlat(top+gap*rnd(.35,.65),diff,'break');
+      if(Math.abs((ice.x+ice.w/2)-(p.x+p.w/2))<70) ice.x=(p.x+W/2+rnd(-30,30))%(W-ice.w);
+      plats.push(ice);
+    }
     if(Math.random()<.16 && !p.spring) items.push({x:p.x+p.w/2,y:p.y-26,got:false,t:Math.random()*6});
     if(diff>.12 && Math.random()<.025+diff*.04 && !foes.some(f=>f.y<120)) foes.push({x:rnd(10,W-50),y:top-90,w:40,h:50,vx:rnd(.4,1.2)*(Math.random()<.5?-1:1),dead:false});
   }
@@ -364,7 +377,15 @@ function tree(x,y,h){cx.beginPath();cx.moveTo(x,y-h);cx.lineTo(x+h*.42,y);cx.lin
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 function drawPlat(p){
   cx.save();
-  if(p.type==='break'){
+  if(p.type==='once'){
+    if(p.broken){cx.globalAlpha=p.fade||0;cx.translate(0,(1-(p.fade||0))*-6)}
+    // fluffy golden snow-cloud: one jump only
+    cx.fillStyle='#fff4c2';
+    cx.beginPath();cx.arc(p.x+12,p.y+8,9,0,7);cx.arc(p.x+p.w*.4,p.y+4,11,0,7);cx.arc(p.x+p.w*.68,p.y+6,10,0,7);cx.arc(p.x+p.w-11,p.y+9,8,0,7);cx.fill();
+    rr(p.x+4,p.y+6,p.w-8,10,5);cx.fill();
+    cx.strokeStyle='rgba(255,209,0,.9)';cx.lineWidth=1.5;cx.setLineDash([3,3]);rr(p.x+3,p.y+1,p.w-6,15,7);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#ffb800';cx.font='bold 11px Rubik,sans-serif';cx.textAlign='center';cx.fillText('1×',p.x+p.w/2,p.y+14);
+  }else if(p.type==='break'){
     cx.globalAlpha=p.broken?.5:1;cx.fillStyle='#9fd3ff';rr(p.x,p.y,p.w,p.h,6);cx.fill();
     cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p.x+p.w*.3,p.y);cx.lineTo(p.x+p.w*.42,p.y+p.h*.6);cx.lineTo(p.x+p.w*.36,p.y+p.h);
     cx.moveTo(p.x+p.w*.7,p.y);cx.lineTo(p.x+p.w*.6,p.y+p.h*.5);cx.stroke();
