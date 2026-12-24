@@ -1,34 +1,141 @@
 /**
- * UA Smart Quiz — сповіщення в Telegram про кожну нову реєстрацію.
+ * UA Smart Quiz — таблиця реєстрацій по квізах + сповіщення в Telegram.
  * Працює в Apps Script таблиці «UA Smart Quiz — реєстрації на квіз».
  *
- * Налаштування (один раз):
- * 1. У Telegram відкрийте @BotFather → /newbot → отримайте токен бота.
- * 2. Тут: ⚙️ Налаштування проєкту → Властивості скрипта → додайте
- *    TELEGRAM_TOKEN = <токен від BotFather>.
- * 3. Напишіть своєму боту в Telegram /start.
- * 4. Тут: оберіть функцію connectTelegram і натисніть «Виконати» (дозвольте доступ).
- *    Бот напише «✅ Готово!» — і далі кожна нова заявка приходитиме вам.
+ * Як це влаштовано:
+ * • Форми записують заявки у вкладки «Команди» і «Шукають команду» (сирі дані, їх не чіпаємо).
+ * • Вкладка «Квізи» — список квізів (назва, дата, час, місце). Новий квіз = новий рядок.
+ *   Кожна заявка автоматично належить найближчому квізу, дата якого ще не минула на момент реєстрації.
+ * • Вкладка «Реєстрації» — гарна зведена таблиця: найновіший квіз зверху, старіші нижче,
+ *   у кожному квізі — команди і ті, хто шукає команду.
+ * • На кожну нову заявку бот пише в Telegram усі дані + посилання на таблицю.
+ *
+ * Налаштування Telegram (один раз):
+ * 1. ⚙️ Налаштування проєкту → Властивості скрипта → TELEGRAM_TOKEN = токен від @BotFather.
+ * 2. Напишіть боту /start (або додайте бота в групу і напишіть там /start@ім'я_бота).
+ * 3. Запустіть функцію connectTelegram — бот напише «✅ Готово!».
  */
 const PROPS = PropertiesService.getScriptProperties();
+const RAW_TEAMS = 'Команди', RAW_SOLO = 'Шукають команду', SUMMARY = 'Реєстрації', QUIZZES = 'Квізи';
+const TZ = 'Asia/Jerusalem';
 
+/* ---------- меню і автооновлення ---------- */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('🦆 UA Smart Quiz')
+    .addItem('Оновити таблицю реєстрацій', 'rebuildSummary')
+    .addItem('Надіслати тестове сповіщення', 'testMessage')
+    .addToUi();
+}
+function onEdit(e) { if (e && e.range && e.range.getSheet().getName() === QUIZZES) rebuildSummary(); }
+
+/* ---------- квізи ---------- */
+function ensureQuizzes() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(QUIZZES);
+  if (!sh) {
+    sh = ss.insertSheet(QUIZZES);
+    sh.getRange(1, 1, 1, 4).setValues([['Назва квізу', 'Дата', 'Час', 'Місце']]).setFontWeight('bold').setBackground('#ffd100');
+    sh.getRange(2, 1, 1, 4).setValues([['🎄 Новорічний квіз', new Date(2026, 11, 29), '19:00', 'SHO?, Carlebach 3, Tel Aviv']]);
+    sh.getRange('B:B').setNumberFormat('dd.MM.yyyy');
+    sh.getRange('C:C').setNumberFormat('@');
+    sh.setColumnWidth(1, 260); sh.setColumnWidth(2, 110); sh.setColumnWidth(3, 80); sh.setColumnWidth(4, 260);
+    sh.setFrozenRows(1);
+    sh.getRange(4, 1).setValue('Новий квіз — додайте новим рядком (назва, дата, час, місце). Заявки самі розподіляться за датами.').setFontColor('#888888').setFontStyle('italic');
+  }
+  return sh;
+}
+function getQuizzes() {
+  const rows = ensureQuizzes().getDataRange().getValues().slice(1);
+  return rows.filter(r => r[0] && r[1] instanceof Date)
+    .map(r => ({ name: String(r[0]).trim(), date: r[1], time: r[2] instanceof Date ? Utilities.formatDate(r[2], TZ, 'HH:mm') : String(r[2] || '').trim(), place: String(r[3] || '').trim() }))
+    .sort((a, b) => a.date - b.date);
+}
+function quizKey(q) { return q ? q.name + '|' + q.date.getTime() : 'none'; }
+function quizFor(ts, quizzes) { // найближчий квіз, який ще не минув на момент реєстрації
+  if (!(ts instanceof Date)) return null;
+  for (const q of quizzes) { const end = new Date(q.date); end.setHours(23, 59, 59); if (end >= ts) return q; }
+  return null;
+}
+function quizTitle(q) {
+  if (!q) return '❔ Заявки без квізу — додайте квіз у вкладку «Квізи»';
+  return [q.name, Utilities.formatDate(q.date, TZ, 'dd.MM.yyyy'), q.time, q.place].filter(Boolean).join(' · ');
+}
+
+/* ---------- зведена таблиця ---------- */
+function readRaw(name) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  if (!sh || sh.getLastRow() < 1) return { headers: [], rows: [] };
+  const v = sh.getDataRange().getValues();
+  return { headers: v[0], rows: v.slice(1).filter(r => r.some(c => c !== '' && c !== null)) };
+}
+function rebuildSummary() {
+  const ss = SpreadsheetApp.getActive();
+  const quizzes = getQuizzes();
+  const teams = readRaw(RAW_TEAMS), solo = readRaw(RAW_SOLO);
+  const groups = {};
+  const add = (kind, r) => { const q = quizFor(r[0], quizzes), k = quizKey(q); (groups[k] = groups[k] || { q, teams: [], solo: [] })[kind].push(r); };
+  teams.rows.forEach(r => add('teams', r)); solo.rows.forEach(r => add('solo', r));
+  quizzes.forEach(q => { const k = quizKey(q); groups[k] = groups[k] || { q, teams: [], solo: [] }; });
+  const order = Object.values(groups).sort((a, b) => (b.q ? b.q.date : Infinity) - (a.q ? a.q.date : Infinity));
+
+  const W = Math.max(2, teams.headers.length, solo.headers.length);
+  const pad = r => { const a = r.slice(0, W); while (a.length < W) a.push(''); return a; };
+  const fmt = c => c instanceof Date ? Utilities.formatDate(c, TZ, 'dd.MM.yyyy HH:mm') : c;
+  const values = [], styles = [];
+  const push = (row, style) => { values.push(pad(row.map(fmt))); styles.push(style); };
+  order.forEach((g, i) => {
+    push([quizTitle(g.q)], 'title');
+    push([`👥 Команди — ${g.teams.length}`], 'sub');
+    if (g.teams.length) { push(teams.headers, 'head'); g.teams.forEach(r => push(r, 'row')); } else push(['Поки немає заявок'], 'empty');
+    push([`🙋 Шукають команду — ${g.solo.length}`], 'sub');
+    if (g.solo.length) { push(solo.headers, 'head'); g.solo.forEach(r => push(r, 'row')); } else push(['Поки немає заявок'], 'empty');
+    if (i < order.length - 1) push([''], 'gap');
+  });
+
+  let sh = ss.getSheetByName(SUMMARY);
+  if (!sh) { sh = ss.insertSheet(SUMMARY, 0); }
+  sh.clear(); sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).breakApart();
+  if (!values.length) return sh;
+  if (sh.getMaxColumns() < W) sh.insertColumnsAfter(sh.getMaxColumns(), W - sh.getMaxColumns());
+  sh.getRange(1, 1, values.length, W).setValues(values).setVerticalAlignment('middle').setWrap(true).setFontFamily('Arial').setFontSize(10);
+  styles.forEach((st, i) => {
+    const r = sh.getRange(i + 1, 1, 1, W);
+    if (st === 'title') { r.merge().setBackground('#2a1650').setFontColor('#ffffff').setFontWeight('bold').setFontSize(13); sh.setRowHeight(i + 1, 34); }
+    else if (st === 'sub') { r.merge().setBackground('#ffd100').setFontColor('#1b1424').setFontWeight('bold'); }
+    else if (st === 'head') { r.setBackground('#ece4ff').setFontWeight('bold').setFontColor('#3b2a6e'); }
+    else if (st === 'empty') { r.merge().setFontStyle('italic').setFontColor('#999999'); }
+    else if (st === 'row') { r.setBorder(null, null, true, null, null, null, '#e6e0f2', SpreadsheetApp.BorderStyle.SOLID); }
+  });
+  for (let c = 1; c <= W; c++) sh.setColumnWidth(c, c === 1 ? 140 : 190);
+  sh.setFrozenRows(0);
+  ss.setActiveSheet(sh); ss.moveActiveSheet(1);
+  return sh;
+}
+
+/* ---------- Telegram ---------- */
 function onFormSubmitTg(e) {
+  let sheetSummary;
+  try { sheetSummary = rebuildSummary(); } catch (err) { console.error(err); }
   const token = PROPS.getProperty('TELEGRAM_TOKEN');
   const chats = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
   if (!token || !chats.length || !e || !e.range) return;
-  const sheet = e.range.getSheet();
-  const isTeam = /команд/i.test(sheet.getName()) && !/шука/i.test(sheet.getName());
-  const head = isTeam ? '🦆 <b>Нова команда на квіз!</b>' : '🙋 <b>Новий гравець шукає команду!</b>';
-  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  const row = sheet.getRange(e.range.getRow(), 1, 1, sheet.getLastColumn()).getValues()[0];
-  const lines = [head, ''];
+  const sheet = e.range.getSheet(), isTeam = sheet.getName() === RAW_TEAMS;
+  const lastCol = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const row = sheet.getRange(e.range.getRow(), 1, 1, lastCol).getValues()[0];
+  const quizzes = getQuizzes(), q = quizFor(row[0], quizzes);
+  const count = name => readRaw(name).rows.filter(r => quizKey(quizFor(r[0], quizzes)) === quizKey(q)).length;
+
+  const lines = [isTeam ? '🦆 <b>Нова команда на квіз!</b>' : '🙋 <b>Новий гравець шукає команду!</b>', '🗓 ' + esc(quizTitle(q)), ''];
   headers.forEach((h, i) => {
+    if (i === 0) return; // позначка часу
     const v = String(row[i] == null ? '' : row[i]).trim();
-    if (!v || /позначка часу|timestamp/i.test(h)) return;
-    lines.push('<b>' + esc(h) + ':</b> ' + esc(v));
+    if (v) lines.push('<b>' + esc(h) + ':</b> ' + esc(v));
   });
-  const total = sheet.getLastRow() - 1;
-  lines.push('', isTeam ? '📋 Усього команд: ' + total : '📋 Усього заявок: ' + total);
+  lines.push('', `📋 На цей квіз: команд — ${count(RAW_TEAMS)}, шукають команду — ${count(RAW_SOLO)}`);
+  const ss = SpreadsheetApp.getActive();
+  const url = ss.getUrl() + (sheetSummary ? '#gid=' + sheetSummary.getSheetId() : '');
+  lines.push(`🔗 <a href="${url}">Таблиця реєстрацій</a>`);
   chats.forEach(chat => send(token, chat, lines.join('\n')));
 }
 
@@ -36,27 +143,26 @@ function connectTelegram() {
   const token = PROPS.getProperty('TELEGRAM_TOKEN');
   if (!token) throw new Error('Спершу додайте TELEGRAM_TOKEN у властивості скрипта (⚙️ Налаштування проєкту).');
   const r = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates').getContentText());
-  const upd = (r.result || []).filter(u => u.message && u.message.chat).pop();
-  if (!upd) throw new Error('Напишіть своєму боту в Telegram /start і запустіть connectTelegram ще раз.');
-  const chat = String(upd.message.chat.id);
+  const upd = (r.result || []).filter(u => (u.message || u.my_chat_member)).pop();
+  const chatObj = upd && ((upd.message && upd.message.chat) || (upd.my_chat_member && upd.my_chat_member.chat));
+  if (!chatObj) throw new Error('Напишіть боту в Telegram /start (або в групі /start@ім\'я_бота) і запустіть connectTelegram ще раз.');
+  const chat = String(chatObj.id);
   const list = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
   if (list.indexOf(chat) < 0) list.push(chat);
   PROPS.setProperty('TELEGRAM_CHAT_ID', list.join(','));
   installTrigger();
-  send(token, chat, '✅ Готово! Сюди приходитимуть нові реєстрації на квіз UA Smart Quiz.');
+  rebuildSummary();
+  send(token, chat, '✅ Готово! Сюди приходитимуть нові реєстрації на квізи UA Smart Quiz.\n🔗 <a href="' + SpreadsheetApp.getActive().getUrl() + '">Таблиця реєстрацій</a>');
 }
-
 function installTrigger() {
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'onFormSubmitTg') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onFormSubmitTg').forSpreadsheet(SpreadsheetApp.getActive()).onFormSubmit().create();
 }
-
 function testMessage() {
   const token = PROPS.getProperty('TELEGRAM_TOKEN');
   (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean)
-    .forEach(chat => send(token, chat, '🔔 Тест: сповіщення працюють!'));
+    .forEach(chat => send(token, chat, '🔔 Тест: сповіщення працюють!\n🔗 <a href="' + SpreadsheetApp.getActive().getUrl() + '">Таблиця реєстрацій</a>'));
 }
-
 function send(token, chat, text) {
   UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
     method: 'post', muteHttpExceptions: true,
