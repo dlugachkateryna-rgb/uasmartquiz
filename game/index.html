@@ -111,7 +111,7 @@ h1 em{font-style:normal;color:var(--yellow)}
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js"></script>
+<script src="shared.js?v=20261225"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -172,8 +172,10 @@ addEventListener('resize',fitBacks);if(document.fonts&&document.fonts.ready)docu
 document.addEventListener('submit',async e=>{const f=e.target.closest('.iform');if(!f)return;e.preventDefault();const ta=f.querySelector('textarea'),b=f.querySelector('button');const t=ta.value.trim();
   if(t.length<3){ta.focus();ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');return}
   b.disabled=true;b.textContent='…';try{await UASQ.sendIdea(t,'','Сторінка ігор');f.closest('.ideaf').classList.add('sent');ta.value=''}catch(_){b.textContent='Ще раз'}finally{b.disabled=false;if(b.textContent==='…')b.textContent='Надіслати'}});
-document.addEventListener('click',e=>{if(e.target.closest('.g.idea .bub')||e.target.closest('.g.idea .name'))UASQ.openIdea&&UASQ.openIdea('Сторінка ігор')});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.iform'))UASQ.openIdea&&UASQ.openIdea('Сторінка ігор')});
+function openIdeaSafe(){if(window.UASQ&&UASQ.openIdea){UASQ.openIdea('Сторінка ігор');return}
+  const sc=document.createElement('script');sc.src='shared.js?v='+Date.now();sc.onload=()=>{UASQ.mountIdea&&UASQ.mountIdea();UASQ.openIdea&&UASQ.openIdea('Сторінка ігор')};document.head.appendChild(sc)}
+document.addEventListener('click',e=>{if(e.target.closest('.g.idea .bub')||e.target.closest('.g.idea .name'))openIdeaSafe()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.iform'))openIdeaSafe()});
 render();UASQ.refresh().then(render);
 </script>
 </body>
