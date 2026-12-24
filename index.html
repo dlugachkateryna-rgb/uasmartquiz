@@ -737,7 +737,7 @@ nav .btn-reg{background:var(--yellow);color:#131313}
       <h2 id="ngTitle">Новорічний <em>квіз</em></h2>
       <span class="ng-sub" id="ngSub">магія, ілюзії та святковий вайб</span>
       <div class="ng-facts">
-        <div class="ng-fact"><span class="e">📅</span><div><b id="ngDate">29 грудня, вівторок</b><span>збір 19:00 · старт 19:30</span></div></div>
+        <div class="ng-fact"><span class="e">📅</span><div><b id="ngDate">29 грудня, вівторок</b><span>початок о 19:00</span></div></div>
         <div class="ng-fact"><span class="e">📍</span><div><b id="ngPlace">Ресторан «Sho?»</b><span id="ngAddr">Karlebach 3, Тель-Авів</span></div></div>
         <div class="ng-fact"><span class="e">🎟</span><div><b id="ngPrice">80 ₪ з людини</b><span>мін. замовлення в ресторані 60 ₪</span></div></div>
         <div class="ng-fact"><span class="e">🏆</span><div><b>Призи переможцям</b><span>і пляшка «П'яної вишні» за найбільший донат</span></div></div>
@@ -1365,7 +1365,7 @@ mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.class
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // ---------- next game countdown (Israel time) ----------
-const NEXT_GAME=new Date('2026-12-29T19:30:00+02:00');
+const NEXT_GAME=new Date('2026-12-29T19:00:00+02:00');
 {
   const pad=n=>String(n).padStart(2,'0');
   const tick=()=>{
