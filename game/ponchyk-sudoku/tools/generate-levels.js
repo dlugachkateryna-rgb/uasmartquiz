@@ -55,15 +55,18 @@ function make(n,seed){
     return {n,reg,sol:col,nodes:s.nodes,easy:d.solved,steps:d.steps};
   }
 }
-const plan=[[5,6],[6,10],[7,14],[8,20],[9,25],[10,25]]; // size, count → 100 levels
-const levels=[];let seed=20261224;
-for(const [n,cnt] of plan){
-  const pool=[];for(let i=0;i<cnt*4;i++){const p=make(n,seed++);if(p)pool.push(p)}
-  // difficulty score: not solvable by simple logic = harder; then by search nodes
-  pool.forEach(p=>p.score=(p.easy?0:1e6)+p.nodes+p.steps*3);
-  pool.sort((a,b)=>a.score-b.score);
-  // pick spread from easy to hard
-  for(let i=0;i<cnt;i++){const p=pool[Math.floor(i*(pool.length-1)/Math.max(1,cnt-1))];levels.push({n:p.n,r:p.reg.map(row=>row.join('')).join(''),s:p.sol.join(''),e:p.easy?1:0})}
+// плавна складність: довше на малих полях, перші рівні кожного розміру — найпростіші,
+// «хитрі» (не розв'язуються простою логікою) — лише в кінці розмірів 8×8 і більше
+const plan=[[5,15,0],[6,20,0],[7,20,0],[8,20,.25],[9,16,.35],[10,9,.4]]; // size, count, частка хитрих
+const levels=[];let seed=20261225;
+for(const [n,cnt,hardShare] of plan){
+  const pool=[];for(let i=0;i<cnt*(n>=10?12:6);i++){const p=make(n,seed++);if(p)pool.push(p)}
+  pool.forEach(p=>p.score=p.nodes+p.steps*3);
+  const easy=pool.filter(p=>p.easy).sort((a,b)=>a.score-b.score), hard=pool.filter(p=>!p.easy).sort((a,b)=>a.score-b.score);
+  let nh=Math.min(hard.length,Math.round(cnt*hardShare)), ne=Math.min(easy.length,cnt-nh); nh=Math.min(hard.length,cnt-ne);
+  const pickSpread=(arr,k,upto)=>{const used=new Set(),out=[];const m=Math.max(k,Math.floor(arr.length*upto));for(let i=0;i<k&&used.size<arr.length;i++){let j=Math.min(arr.length-1,Math.floor(i*(m-1)/Math.max(1,k-1)));while(used.has(j)&&j<arr.length-1)j++;while(used.has(j)&&j>0)j--;used.add(j);out.push(arr[j])}return out.sort((a,b)=>arr.indexOf(a)-arr.indexOf(b))};
+  const chosen=[...pickSpread(easy,ne,n<=6?.6:.85),...pickSpread(hard,nh,.5)];
+  chosen.forEach(p=>levels.push({n:p.n,r:p.reg.map(row=>row.join('')).join(''),s:p.sol.join(''),e:p.easy?1:0}));
 }
 const fs=require('fs');fs.writeFileSync(process.argv[2],JSON.stringify(levels));
 console.log(levels.length, levels.map(l=>l.n+(l.e?'':'*')).join(' '));
