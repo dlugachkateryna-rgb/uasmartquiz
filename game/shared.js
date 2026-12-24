@@ -90,6 +90,54 @@
       document.querySelectorAll("[data-promo]").forEach(el => { el.innerHTML = html; el.classList.toggle("hidden", !!expired); });
     }
   };
+  /* ---------- «Запропонувати гру» → Telegram (без таблиці) ---------- */
+  const IDEA_URL = "https://script.google.com/macros/s/AKfycbyxvjZ2u5FEvzPCYRjn5u_5o72HMUj8G6-b-SV4Jp1aCQfnl2iz79FDGiApUeUugvkoxA/exec";
+  UASQ.mountIdea = function () {
+    const slots = document.querySelectorAll("[data-idea]");
+    if (!slots.length) return;
+    if (!document.getElementById("uasq-idea-css")) {
+      const st = document.createElement("style"); st.id = "uasq-idea-css";
+      st.textContent = `.idea-btn{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;padding:10px 18px;border-radius:999px;border:1.5px dashed rgba(255,209,0,.6);background:rgba(255,209,0,.08);color:#ffe27a;font:600 14px Rubik,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.idea-btn:hover{background:rgba(255,209,0,.16)}
+.idea-ov{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,6,14,.72);backdrop-filter:blur(4px)}
+.idea-ov.on{display:flex}
+.idea-box{width:100%;max-width:380px;background:linear-gradient(160deg,#2a1a4a,#160f24);border:1.5px solid rgba(255,209,0,.45);border-radius:24px;padding:20px 18px;color:#f5f2ff;font-family:Rubik,system-ui,sans-serif;text-align:left}
+.idea-box h3{font:800 18px Unbounded,system-ui,sans-serif;margin:0 0 4px}.idea-box p{color:#a89fc0;font-size:13.5px;margin:0 0 12px;line-height:1.4}
+.idea-box textarea,.idea-box input{width:100%;box-sizing:border-box;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);background:#120f19;color:#fff;font:15px Rubik,system-ui,sans-serif;padding:11px 13px;outline:none;margin-bottom:10px}
+.idea-box textarea{min-height:110px;resize:vertical}.idea-box textarea:focus,.idea-box input:focus{border-color:#ffd100}
+.idea-row{display:flex;gap:8px}.idea-row button{flex:1;border:0;border-radius:999px;padding:12px;font:800 14px Unbounded,system-ui,sans-serif;cursor:pointer}
+.idea-send{background:#ffd100;color:#141019}.idea-cancel{background:rgba(255,255,255,.08);color:#f5f2ff}
+.idea-ok{text-align:center;padding:10px 0}.idea-ok img{width:70px}.idea-err{color:#ff8a8a;font-size:13px;min-height:16px;margin:-4px 0 8px}`;
+      document.head.appendChild(st);
+    }
+    slots.forEach(s => { if (!s.dataset.ready) { s.dataset.ready = 1; s.innerHTML = '<button type="button" class="idea-btn">💡 Запропонувати гру</button>'; s.querySelector("button").onclick = open; } });
+    let ov = document.getElementById("uasq-idea");
+    function open() {
+      if (!ov) {
+        ov = document.createElement("div"); ov.id = "uasq-idea"; ov.className = "idea-ov";
+        ov.innerHTML = `<div class="idea-box" role="dialog" aria-label="Запропонувати гру"><div class="idea-form"><h3>Яку гру додати? 🎮</h3><p>Опиши ідею — ми прочитаємо кожну. Можливо, наступна качка буде твоєю!</p>
+<textarea maxlength="700" placeholder="Наприклад: качка ловить сніжинки, вікторина про Україну, гонки на санчатах…"></textarea>
+<input maxlength="40" placeholder="Твій нік або ім'я (необов'язково)"><div class="idea-err"></div>
+<div class="idea-row"><button type="button" class="idea-cancel">Скасувати</button><button type="button" class="idea-send">Надіслати</button></div></div></div>`;
+        document.body.appendChild(ov);
+        ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("on"); });
+        ov.querySelector(".idea-cancel").onclick = () => ov.classList.remove("on");
+        ov.querySelector(".idea-send").onclick = async () => {
+          const ta = ov.querySelector("textarea"), nm = ov.querySelector("input"), er = ov.querySelector(".idea-err"), btn = ov.querySelector(".idea-send");
+          const text = ta.value.trim(); if (text.length < 3) { er.textContent = "Напиши хоча б кілька слів 🙂"; ta.focus(); return; }
+          btn.disabled = true; btn.textContent = "Надсилаємо…"; er.textContent = "";
+          try {
+            const body = new URLSearchParams({ kind: "idea", text, name: nm.value.trim() || ((UASQ.account() || {}).username || ""), from: document.title.split(" - ")[0] });
+            await fetch(IDEA_URL, { method: "POST", mode: "no-cors", body });
+            ov.querySelector(".idea-box").innerHTML = `<div class="idea-ok"><img src="${ROOT}photos/duck.png" alt=""><h3>Дякуємо! 💛</h3><p>Ідею отримали — команда UA Smart Quiz обовʼязково прочитає.</p><div class="idea-row"><button type="button" class="idea-send">Закрити</button></div></div>`;
+            ov.querySelector(".idea-send").onclick = () => { ov.classList.remove("on"); ov.remove(); ov = null; };
+          } catch (e) { er.textContent = "Не вдалося надіслати. Перевір інтернет і спробуй ще раз."; btn.disabled = false; btn.textContent = "Надіслати"; }
+        };
+      }
+      ov.classList.add("on"); setTimeout(() => ov.querySelector("textarea") && ov.querySelector("textarea").focus(), 50);
+    }
+  };
+
   window.UASQ = UASQ;
-  document.addEventListener("DOMContentLoaded", () => UASQ.renderPromo());
+  document.addEventListener("DOMContentLoaded", () => { UASQ.renderPromo(); UASQ.mountIdea(); });
 })();
