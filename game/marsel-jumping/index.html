@@ -115,8 +115,8 @@ body.touch.playing .ctl{display:flex}
 <body>
 <div id="wrap">
 <aside class="side" id="sideL">
-  <div class="promo" data-promo><div class="pi"><img src="../../photos/ny-4.jpg" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">Новорічний квіз</div><div class="pd">29.12 · 19:30 · Тель-Авів, «Sho?»</div></div></div><a class="pb" href="../../register/">Зареєструватися →</a></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">⛄</span><span>стрибни зверху: +100, збоку — кінець гри</span><span style="font-size:20px;text-align:center">🧊</span><span>лід ламається — на нього не встати</span><span style="font-size:15px;text-align:center;color:#ffb800;font-weight:700">1×</span><span>золота хмаринка — лише один стрибок</span></div></div>
+  <div class="promo" data-promo></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">🦝</span><span>єнот-крадій подарунків: стрибни зверху +100, збоку — кінець гри</span><span style="font-size:20px;text-align:center">🧊</span><span>лід ламається — на нього не встати</span><span style="font-size:15px;text-align:center;color:#ffb800;font-weight:700">1×</span><span>золота хмаринка — лише один стрибок</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -134,7 +134,7 @@ body.touch.playing .ctl{display:flex}
     <img class="duckbig" src="../../photos/duck.png" alt="Качка Марсель">
     <div id="authBox" class="panel">
       <div class="row2">
-        <div><label for="uName">Юзернейм</label><input id="uName" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="krya_master"></div>
+        <div><label for="uName">Нік (англійською)</label><input id="uName" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="krya_master"></div>
         <div><label for="uPin">PIN (4 цифри)</label><input id="uPin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" type="password" placeholder="••••"></div>
       </div>
       <div class="err" id="authErr"></div>
@@ -143,7 +143,7 @@ body.touch.playing .ctl{display:flex}
     </div>
     <div id="meBox" class="me" style="display:none"><span>👤 <b id="meName"></b> · рекорд <b id="meBest">0</b></span><button id="logoutBtn">вийти</button></div>
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">Грати <img class="yd" src="../../photos/duck.png" alt=""></button></div>
-    <div class="promo" data-promo><div class="pi"><img src="../../photos/ny-4.jpg" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">Новорічний квіз</div><div class="pd">29.12 · 19:30 · Тель-Авів, «Sho?»</div></div></div><a class="pb" href="../../register/">Зареєструватися →</a></div>
+    <div class="promo" data-promo></div>
     <div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top1"><li class="empty">Завантажуємо…</li></ol></div>
     <div class="how"><span>← → або A/D</span><span>📱 торкайся країв екрана</span><span>🍊 мандаринки +50</span><span>🎁 подарунок = супер-стрибок</span><span>1× хмаринка — один стрибок</span></div>
   </div>
@@ -158,7 +158,7 @@ body.touch.playing .ctl{display:flex}
     <div style="width:100%;max-width:330px;display:grid;gap:8px">
       <button class="btn" id="againBtn">Ще раз!</button>
     </div>
-    <div class="promo" data-promo><div class="pi"><img src="../../photos/ny-4.jpg" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">Новорічний квіз</div><div class="pd">29.12 · 19:30 · Тель-Авів, «Sho?»</div></div></div><a class="pb" href="../../register/">Зареєструватися →</a></div>
+    <div class="promo" data-promo></div>
     <div class="top"><h3>Топ-10 <span id="rankLine"></span></h3><ol id="top2"></ol></div>
   </div>
 
@@ -171,24 +171,15 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top3"><li class="empty">Завантажуємо…</li></ol></div></aside>
 </div>
 
+<script src="../shared.js"></script>
 <script>
-/* ===== Налаштування бази (Supabase) ===== */
-const SB_URL = "https://wfpiihtcifwghdkulmpo.supabase.co";
-const SB_KEY = "sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp"; // публічний ключ (безпечно для браузера)
-const online = !!(SB_URL && SB_KEY);
-
-async function rpc(fn, args){
-  if(!online) throw new Error('offline');
-  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:'POST',
-    headers:{'Content-Type':'application/json',apikey:SB_KEY}, body:JSON.stringify(args||{})});
-  if(!r.ok) throw new Error('http '+r.status);
-  return r.json();
-}
-const LS = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}, del(k){try{localStorage.removeItem(k)}catch(_){}}};
-let me = LS.get('marsel_me');           // {username, token, best}
+/* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const GAME_ID = 'marsel-jumping';
+const online = true;
 const $ = id => document.getElementById(id);
-
-/* ===== UI: auth & leaderboard ===== */
+let me = null;
+function syncMe(){const a=UASQ.account();me=a?{username:a.username,token:a.token,best:UASQ.best(GAME_ID)}:null;}
+syncMe();
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderMe(){
   const logged = !!me;
@@ -198,50 +189,47 @@ function renderMe(){
   if(logged){$('meName').textContent=me.username;$('meBest').textContent=me.best||0;$('hbest').textContent=me.best||0;}
 }
 async function loadTop(ol){
-  if(!online){ol.innerHTML='<li class="empty">Рейтинг скоро запрацює</li>';return;}
+  if(!ol)return;
   try{
-    const rows = await rpc('jump_top');
+    const rows = await UASQ.top(GAME_ID);
     ol.innerHTML = rows.length ? rows.map(r=>`<li class="${me&&r.username===me.username?'mine':''}"><span class="n">${esc(r.username)}</span><span class="p">${r.best}</span></li>`).join('')
       : '<li class="empty">Поки порожньо — стань першим!</li>';
   }catch(e){ol.innerHTML='<li class="empty">Не вдалося завантажити рейтинг</li>';}
 }
-const ERR = {bad_name:'Юзернейм: 3–16 символів — літери, цифри, _ або .',bad_pin:'PIN — рівно 4 цифри',wrong_pin:'Цей юзернейм уже зайнятий, а PIN не підходить',locked:'Забагато спроб. Спробуй через 15 хвилин'};
+const ERR = {bad_name:'Нік англійською: 3–16 символів — латинські літери, цифри, _ або .',bad_pin:'PIN — рівно 4 цифри',wrong_pin:'Цей юзернейм уже зайнятий, а PIN не підходить',locked:'Забагато спроб. Спробуй через 15 хвилин'};
+const PLAY_LABEL = $('loginBtn').innerHTML;
 $('loginBtn').onclick = async ()=>{
   const u=$('uName').value.trim(), p=$('uPin').value.trim(); $('authErr').textContent='';
-  if(!/^[A-Za-zА-ЯҐЄІЇа-яґєії0-9_.]{3,16}$/.test(u)){$('authErr').textContent=ERR.bad_name;return}
+  if(!/^[A-Za-z0-9_.]{3,16}$/.test(u)){$('authErr').textContent=ERR.bad_name;return}
   if(!/^\d{4}$/.test(p)){$('authErr').textContent=ERR.bad_pin;return}
-  if(!online){me={username:u,token:null,best:LS.get('marsel_local_best')||0};LS.set('marsel_me',me);renderMe();start();return}
   $('loginBtn').disabled=true;$('loginBtn').textContent='Хвилинку…';
   try{
-    const r = await rpc('jump_login',{p_username:u,p_pin:p});
+    const r = await UASQ.login(u,p);
     if(!r.ok){$('authErr').textContent=ERR[r.err]||'Щось пішло не так';return}
-    me={username:r.username,token:r.token,best:r.best}; LS.set('marsel_me',me); renderMe(); start();
+    syncMe(); renderMe(); start();
   }catch(e){$('authErr').textContent='Немає звʼязку з сервером. Перевір інтернет.'}
-  finally{$('loginBtn').disabled=false;$('loginBtn').innerHTML='Грати <img class=\"yd\" src=\"../../photos/duck.png\" alt=\"\">';}
+  finally{$('loginBtn').disabled=false;$('loginBtn').innerHTML=PLAY_LABEL;}
 };
 $('uPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
-$('logoutBtn').onclick=()=>{me=null;LS.del('marsel_me');renderMe();loadTop($('top1'));};
+$('logoutBtn').onclick=()=>{UASQ.logout();syncMe();renderMe();loadTop($('top1'));};
 $('playBtn').onclick=()=>start();
 $('againBtn').onclick=()=>start();
 $('pauseBtn').onclick=()=>pause(true);
 $('resumeBtn').onclick=()=>pause(false);
 $('quitBtn').onclick=()=>{state='menu';show('ovStart');$('hud').style.display='none';loadTop($('top1'));};
 function show(id){['ovStart','ovOver','ovPause'].forEach(o=>$(o).classList.toggle('on',o===id));}
+UASQ.refresh().then(()=>{syncMe();renderMe();});
 
 async function submitScore(score){
   $('finalScore').textContent=score;
   const prev = me.best||0, isBest = score>prev;
-  if(isBest){me.best=score;LS.set('marsel_me',me);}
-  $('finalSub').textContent='твій рекорд: '+me.best;
+  $('finalSub').textContent='твій рекорд: '+Math.max(prev,score);
   $('newBest').innerHTML = isBest&&score>0 ? '<span class="nb">🎉 Новий рекорд!</span>' : '';
   $('rankLine').textContent='';
   $('top2').innerHTML='<li class="empty">Зберігаємо…</li>';
-  if(!online){LS.set('marsel_local_best',me.best);loadTop($('top2'));return}
-  try{
-    const r = await rpc('jump_submit',{p_token:me.token,p_score:score});
-    if(r.ok){me.best=r.best;LS.set('marsel_me',me);$('finalSub').textContent='твій рекорд: '+r.best;$('rankLine').textContent='ти #'+r.rank;}
-    else if(r.err==='bad_token'){me=null;LS.del('marsel_me');}
-  }catch(e){}
+  const r = await UASQ.submit(GAME_ID, score);
+  if(r.ok){$('finalSub').textContent='твій рекорд: '+r.best;$('rankLine').textContent='ти #'+r.rank;}
+  syncMe();
   loadTop($('top2'));loadTop($('top3'));
 }
 
@@ -295,6 +283,14 @@ function burst(x,y,col,n=10){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2.5,2.5
 
 function update(dt){
   const diff=Math.min(1,maxH/9000);
+  // caught by the gift thief: Marsel burns out in sparks and disappears (no more jumping)
+  if(player.dead){
+    player.dying=(player.dying||0)+dt;
+    if(Math.random()<.9)burst(player.x+player.w/2+rnd(-14,14),player.y+player.h/2+rnd(-14,14),Math.random()<.5?'#ffd100':'#ff7a1a',2);
+    parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.08*dt;p.life-=dt});parts=parts.filter(p=>p.life>0);
+    if(player.dying>55&&state==='play'){state='over';$('hud').style.display='none';show('ovOver');submitScore(score);}
+    return;
+  }
   // input
   let dir=(keys.ArrowLeft||keys.a||keys.A||keys['ф']?-1:0)+(keys.ArrowRight||keys.d||keys.D||keys['в']?1:0)||touchDir;
   if(dir){player.vx+=dir*.62*dt;player.face=dir}else player.vx*=Math.pow(.86,dt);
@@ -325,7 +321,7 @@ function update(dt){
     if(f.dead){f.y+=6*dt;continue}
     if(player.x+player.w-8>f.x && player.x+8<f.x+f.w && player.y+player.h>f.y+4 && player.y<f.y+f.h-4){
       if(player.vy>0 && player.y+player.h<f.y+20){f.dead=true;player.vy=JUMP*1.15;bonus+=100;burst(f.x+f.w/2,f.y,'#fff',20);shake=5}
-      else if(!player.dead){player.dead=true;player.vy=-6;shake=10}
+      else if(!player.dead){player.dead=true;player.vx=0;player.vy=0;player.dying=0;shake=8}
     }
   }
   // camera
@@ -417,25 +413,40 @@ function drawItem(it){ // mandarin
   cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(it.x-3,y-3,3,0,7);cx.fill();
   cx.fillStyle='#2fa866';cx.beginPath();cx.ellipse(it.x+4,y-9,5,2.5,-.6,0,7);cx.fill();
 }
-function drawFoe(f){ // snowman
-  cx.save();cx.translate(f.x+f.w/2,f.y);if(f.dead)cx.rotate(.6);
-  cx.fillStyle='#f4f7ff';cx.beginPath();cx.arc(0,36,15,0,7);cx.fill();cx.beginPath();cx.arc(0,15,11,0,7);cx.fill();
-  cx.fillStyle='#141019';cx.fillRect(-9,-2,18,4);cx.fillRect(-6,-12,12,11);
-  cx.beginPath();cx.arc(-4,13,1.6,0,7);cx.arc(4,13,1.6,0,7);cx.fill();
-  cx.fillStyle='#ff9d2e';cx.beginPath();cx.moveTo(0,16);cx.lineTo(-9,18);cx.lineTo(0,19);cx.fill();
-  cx.fillStyle='#e83a4a';cx.fillRect(-11,23,22,4);
+function drawFoe(f){ // raccoon gift thief (original character)
+  cx.save();cx.translate(f.x+f.w/2,f.y+f.h);if(f.dead){cx.rotate(.7);cx.globalAlpha=.7}
+  const bob=Math.sin(performance.now()/180+f.x)*1.5;
+  // sack of stolen gifts
+  cx.fillStyle='#8a5a2b';cx.beginPath();cx.ellipse(13,-14+bob,11,13,.3,0,7);cx.fill();cx.fillStyle='#ff5ea8';cx.fillRect(9,-30+bob,8,7);cx.fillStyle='#ffd100';cx.fillRect(12,-30+bob,2,7);
+  // body
+  cx.fillStyle='#6f6a80';cx.beginPath();cx.ellipse(-2,-14,13,15,0,0,7);cx.fill();
+  cx.fillStyle='#cfcbe0';cx.beginPath();cx.ellipse(-2,-11,7,9,0,0,7);cx.fill();
+  // striped tail
+  cx.strokeStyle='#6f6a80';cx.lineWidth=6;cx.lineCap='round';cx.beginPath();cx.moveTo(-12,-8);cx.quadraticCurveTo(-24,-14,-20,-28);cx.stroke();
+  cx.strokeStyle='#2b2838';cx.lineWidth=6;cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(-12,-8);cx.quadraticCurveTo(-24,-14,-20,-28);cx.stroke();cx.setLineDash([]);cx.lineCap='butt';
+  // head
+  cx.fillStyle='#8c879c';cx.beginPath();cx.arc(-2,-36+bob,12,0,7);cx.fill();
+  cx.beginPath();cx.moveTo(-12,-42+bob);cx.lineTo(-10,-52+bob);cx.lineTo(-5,-45+bob);cx.fill();cx.beginPath();cx.moveTo(8,-42+bob);cx.lineTo(6,-52+bob);cx.lineTo(1,-45+bob);cx.fill();
+  // bandit mask + angry eyes
+  cx.fillStyle='#1e1b29';cx.beginPath();cx.ellipse(-2,-37+bob,11,4.5,0,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(-6,-37+bob,2.4,0,7);cx.arc(2,-37+bob,2.4,0,7);cx.fill();
+  cx.fillStyle='#e83a4a';cx.beginPath();cx.arc(-6,-37+bob,1.1,0,7);cx.arc(2,-37+bob,1.1,0,7);cx.fill();
+  cx.strokeStyle='#1e1b29';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(-10,-42+bob);cx.lineTo(-4,-40+bob);cx.moveTo(6,-42+bob);cx.lineTo(0,-40+bob);cx.stroke();
+  cx.fillStyle='#1e1b29';cx.beginPath();cx.arc(-2,-31+bob,1.8,0,7);cx.fill();
+  // santa hat (stolen!)
+  cx.fillStyle='#e83a4a';cx.beginPath();cx.moveTo(-10,-46+bob);cx.quadraticCurveTo(2,-62+bob,12,-50+bob);cx.lineTo(6,-44+bob);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(12,-50+bob,3,0,7);cx.fill();
   cx.restore();
 }
 function drawPlayer(){
   const p=player, s=p.squash, sx=1+s*.18, sy=1-s*.18;
   cx.save();cx.translate(p.x+p.w/2,p.y+p.h);cx.scale(sx*p.face,sy);
-  if(p.dead)cx.rotate(Math.PI*.5*Math.sign(p.face));
+  if(p.dead){const k=Math.min(1,(p.dying||0)/55);cx.globalAlpha=Math.max(0,1-k)*(0.7+0.3*Math.sin((p.dying||0)*.9));cx.scale(1-k*.5,1-k*.5);cx.filter=`brightness(${1+k*1.5}) sepia(${k}) saturate(${1+k*3})`;}
   if(duckImg.complete&&duckImg.naturalWidth){const iw=50,ih=iw*duckImg.naturalHeight/duckImg.naturalWidth;cx.drawImage(duckImg,-iw/2,-ih,iw,ih)}
   else{cx.fillStyle='#ffd100';cx.beginPath();cx.arc(0,-20,18,0,7);cx.fill()}
   // santa hat
   cx.fillStyle='#e83a4a';cx.beginPath();cx.moveTo(-2,-46);cx.quadraticCurveTo(10,-62,22,-50);cx.lineTo(14,-42);cx.closePath();cx.fill();
   cx.fillStyle='#fff';rr(-4,-48,20,6,3);cx.fill();cx.beginPath();cx.arc(22,-50,3.5,0,7);cx.fill();
-  cx.restore();
+  cx.filter='none';cx.restore();
 }
 function draw(){
   cx.save(); if(shake>0){cx.translate(rnd(-shake,shake),rnd(-shake,shake));shake*=.85;if(shake<.3)shake=0}
@@ -453,7 +464,6 @@ function loop(t){
   draw();
   requestAnimationFrame(loop);
 }
-if(Date.now()>new Date('2026-12-29T22:30:00+02:00'))document.querySelectorAll('[data-promo]').forEach(e=>e.classList.add('hidden'));
 if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 setInterval(()=>document.body.classList.toggle('playing',state==='play'),300);
 resize();reset();renderMe();loadTop($('top1'));loadTop($('top3'));requestAnimationFrame(loop);
