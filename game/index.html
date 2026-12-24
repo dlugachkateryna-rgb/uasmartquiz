@@ -83,6 +83,16 @@ h1 em{font-style:normal;color:var(--yellow)}
 .promo a.pb{display:block;margin:0 12px 12px;text-align:center;text-decoration:none;background:var(--yellow);color:#141019;border-radius:999px;padding:10px;font-weight:800;font-family:Unbounded;font-size:14px}
 .promo.hidden{display:none}
 .note{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+.idea .ring{background:repeating-conic-gradient(#ffd100 0 8deg,rgba(255,209,0,.25) 8deg 16deg)}
+.idea .float{animation:none!important}
+.ideaf{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a2566,#1c1230 70%)!important}
+.iform{width:74%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.iform b{font:800 clamp(10.5px,2.9vw,13px) Unbounded;color:var(--yellow)}
+.iform textarea{width:100%;height:clamp(44px,12vw,70px);resize:none;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(12,10,16,.75);color:#fff;font:16px Rubik;line-height:1.25;padding:6px 8px;outline:none}
+.iform textarea:focus{border-color:var(--yellow)}.iform textarea.shake{animation:shk .3s}@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.iform button{border:0;border-radius:999px;background:var(--yellow);color:#141019;font:800 clamp(10px,2.7vw,12px) Unbounded;padding:6px 12px;cursor:pointer}
+.idone{display:none;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer}.idone img{width:34%}.idone b{font:800 13px Unbounded;color:var(--yellow)}.idone span{font-size:11.5px;color:#d9d0ee}
+.ideaf.sent .iform{display:none}.ideaf.sent .idone{display:flex}
 </style>
 </head>
 <body>
@@ -96,8 +106,7 @@ h1 em{font-style:normal;color:var(--yellow)}
   <div class="hint">Торкнись кружечка — побачиш опис. <b>Двічі</b> або на назву — гра відкриється</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
-  <div data-idea style="text-align:center;margin-top:18px"></div>
-  <p class="note">Напиши, яку гру хочеш побачити наступною — ідеї приходять прямо нам 🦆</p>
+    
 </div>
 <script src="shared.js"></script>
 <script>
@@ -132,21 +141,24 @@ function render(){
       </div>
       <a class="name" href="${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title.replace(g.duck,"").trim())}</div></a>
       <div class="best">${b?`твій рекорд: <b>${b}${g.unit}</b>`:''}</div>
-    </div>`}).join('')+`<div class="g soon"><div class="bub" aria-hidden="true"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face">🥚</div></div></div></div></div><div class="name"><div class="nm">хто ж це?</div><div class="tt">Скоро нова гра</div></div><div class="best">стежте в Instagram</div></div>`;
+    </div>`}).join('')+`<div class="g idea"><div class="bub"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face ideaf">
+        <form class="iform" onsubmit="return false"><b>Яку гру додати?</b><textarea maxlength="500" placeholder="Опиши свою ідею…"></textarea><button type="submit">Надіслати</button></form>
+        <div class="idone"><img src="../photos/duck.png" alt=""><b>Дякуємо! 💛</b><span>Ідея вже в нас</span></div>
+      </div></div></div></div></div><div class="name"><div class="nm">твоя ідея</div><div class="tt">Запропонуй гру</div></div><div class="best">прийде просто нам</div></div>`+`<div class="g soon"><div class="bub" aria-hidden="true"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face">🥚</div></div></div></div></div><div class="name"><div class="nm">хто ж це?</div><div class="tt">Скоро нова гра</div></div><div class="best">стежте в Instagram</div></div>`;
 }
 /* Тап — перевернути (опис ↔ картинка); подвійний тап — відкрити гру; тап деінде — перевернути назад */
 let last={el:null,t:0};
 const unflipAll=except=>document.querySelectorAll('.g.flip').forEach(g=>{if(g!==except)g.classList.remove('flip')});
 document.addEventListener('click',e=>{
   if(e.target.closest('a'))return;                       // "Грати" / назва — звичайне посилання
-  const bub=e.target.closest('.g:not(.soon) .bub');
+  const bub=e.target.closest('.g:not(.soon):not(.idea) .bub');
   if(!bub){unflipAll();return}
   const g=bub.closest('.g'),now=Date.now();
   if(last.el===g&&now-last.t<380){last={el:null,t:0};location.href=g.dataset.href;return}
   last={el:g,t:now};unflipAll(g);g.classList.toggle('flip');
 });
-document.addEventListener('dblclick',e=>{const g=e.target.closest('.g:not(.soon)');if(g&&e.target.closest('.bub'))location.href=g.dataset.href});
-document.addEventListener('keydown',e=>{const bub=e.target.closest&&e.target.closest('.bub');if(!bub)return;const g=bub.closest('.g');
+document.addEventListener('dblclick',e=>{const g=e.target.closest('.g:not(.soon):not(.idea)');if(g&&e.target.closest('.bub'))location.href=g.dataset.href});
+document.addEventListener('keydown',e=>{const bub=e.target.closest&&e.target.closest('.g:not(.idea) .bub');if(!bub)return;const g=bub.closest('.g');
   if(e.key==='Enter'){location.href=g.dataset.href}else if(e.key===' '){e.preventDefault();unflipAll(g);g.classList.toggle('flip')}
   else if(e.key==='Escape')unflipAll()});
 function fitBacks(){document.querySelectorAll('.face.back').forEach(f=>{const fit=f.querySelector('.fit');if(!fit)return;
@@ -154,6 +166,10 @@ function fitBacks(){document.querySelectorAll('.face.back').forEach(f=>{const fi
   while(fit.scrollHeight>box&&fs>8){fs-=.5;fit.style.fontSize=fs+'px'}})}
 const _render=render;render=function(){_render();requestAnimationFrame(fitBacks)};
 addEventListener('resize',fitBacks);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBacks);
+document.addEventListener('submit',async e=>{const f=e.target.closest('.iform');if(!f)return;e.preventDefault();const ta=f.querySelector('textarea'),b=f.querySelector('button');const t=ta.value.trim();
+  if(t.length<3){ta.focus();ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');return}
+  b.disabled=true;b.textContent='…';try{await UASQ.sendIdea(t,'','Сторінка ігор');f.closest('.ideaf').classList.add('sent');ta.value=''}catch(_){b.textContent='Ще раз'}finally{b.disabled=false;if(b.textContent==='…')b.textContent='Надіслати'}});
+document.addEventListener('click',e=>{const d=e.target.closest('.ideaf.sent .idone');if(d)d.closest('.ideaf').classList.remove('sent')});
 render();UASQ.refresh().then(render);
 </script>
 </body>

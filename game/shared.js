@@ -92,6 +92,10 @@
   };
   /* ---------- «Запропонувати гру» → Telegram (без таблиці) ---------- */
   const IDEA_URL = "https://script.google.com/macros/s/AKfycbyxvjZ2u5FEvzPCYRjn5u_5o72HMUj8G6-b-SV4Jp1aCQfnl2iz79FDGiApUeUugvkoxA/exec";
+  UASQ.sendIdea = function (text, name, from) {
+    const body = new URLSearchParams({ kind: "idea", text, name: name || ((UASQ.account() || {}).username || ""), from: from || document.title.split(" - ")[0] });
+    return fetch(IDEA_URL, { method: "POST", mode: "no-cors", body });
+  };
   UASQ.mountIdea = function () {
     const slots = document.querySelectorAll("[data-idea]");
     if (!slots.length) return;
