@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ігри - UA Smart Quiz</title>
-<meta name="description" content="Ігри від UA Smart Quiz з нашими качками: стрибай, біжи, думай — і потрапляй у топ-10!">
+<meta name="description" content="Ігри від UA Smart Quiz з нашими качками: стрибай, біжи, розвʼязуй судоку — і потрапляй у топ-10!">
 <meta property="og:title" content="Ігри UA Smart Quiz">
-<meta property="og:description" content="Стрибай з Марселем, біжи з Кузею, думай з Пончиком — один нік на всі ігри!">
+<meta property="og:description" content="Стрибай з Марселем, біжи з Кузею, розв'язуй судоку з Пончиком — один нік на всі ігри!">
 <meta property="og:image" content="https://uasmartquiz.com/game/marsel-jumping/cover.jpg">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="../photos/logo-yellow.png">
@@ -88,7 +88,7 @@ h1 em{font-style:normal;color:var(--yellow)}
 const GAMES=[
   {slug:'marsel-jumping',  duck:'Марсель', title:'Марсель Стрибає', desc:'Стрибай угору по засніжених гілках, збирай мандаринки й тікай від єнота-крадія подарунків.', unit:'',      isNew:false},
   {slug:'kuzya-running',   duck:'Кузя',    title:'Кузя Біжить',     desc:'Біжи нічним святковим містом і перестрибуй подарунки, ялинки та єнотів. Що далі — то швидше!', unit:'',      isNew:true},
-  {slug:'ponchyk-thinking',duck:'Пончик',  title:'Пончик Думає',    desc:'Головоломка: знайди всіх захованих качок — по одній у кожному кольорі, рядку й стовпчику. 100 рівнів.', unit:' рів.', isNew:true}
+  {slug:'ponchyk-sudoku',  duck:'Пончик',  title:'Пончик Судоку',   desc:'Качине судоку: знайди всіх захованих качок — по одній у кожному кольорі, рядку й стовпчику. 100 рівнів.', unit:' рів.', isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
