@@ -110,6 +110,11 @@ body.touch.playing .ctl{display:flex}
 .back img{height:20px;width:auto;vertical-align:middle;margin-right:6px}
 .igl{left:auto!important;right:12px}
 .back{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:6;font-size:13px;color:var(--muted);text-decoration:none;background:rgba(12,10,16,.55);border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:flex;align-items:center}
+#ovOver{padding-top:calc(54px + env(safe-area-inset-top))!important}
+.gnav{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:6;display:flex;justify-content:space-between;gap:6px}
+.gnav a{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;background:rgba(12,10,16,.6);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.gnav a:first-child{color:var(--white)}
+.gnav img{height:18px;width:auto}
 </style>
 </head>
 <body>
@@ -128,7 +133,7 @@ body.touch.playing .ctl{display:flex}
   <div class="ctl l">◀</div><div class="ctl r">▶</div>
   <!-- START -->
   <div class="ov on" id="ovStart">
-    <a class="back" href="../../"><img src="../../photos/logo-yellow.png" alt="">UA Smart Quiz</a><a class="back igl" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a>
+    <nav class="gnav"><a href="../">← Ігри</a><a href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a><a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></nav>
     <div class="kick">новорічна гра</div>
     <div class="ttl">Марсель<br><em>Стрибає</em></div>
     <img class="duckbig" src="../../photos/duck.png" alt="Качка Марсель">
@@ -150,7 +155,8 @@ body.touch.playing .ctl{display:flex}
 
   <!-- GAME OVER -->
   <div class="ov" id="ovOver">
-    <div class="kick">кря! Марсель впав</div>
+    <nav class="gnav slim"><a href="../">← Ігри</a><a href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a><a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></nav>
+    <div class="kick">кря! Марсель зник</div>
     <div class="big" id="finalScore">0</div>
     <div class="sub" id="finalSub">твій рекорд: 0</div>
     <div id="newBest"></div>

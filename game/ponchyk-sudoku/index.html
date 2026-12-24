@@ -113,9 +113,13 @@ a{color:inherit}
 .rule .ic .no{width:56px}.rule .ic .no b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#7a1240;color:#fff;font-size:9px;line-height:14px;font-weight:900}
 .status{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
 .ducks{display:flex;gap:3px;flex-wrap:wrap;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
-.ducks{flex-wrap:nowrap}.ducks img{height:20px;width:20px;object-fit:contain;opacity:.25;filter:grayscale(1);transition:all .3s}
-.ducks img.on{opacity:1;filter:none;transform:scale(1.1)}
-.hearts{background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:16px;letter-spacing:2px;white-space:nowrap}
+.ducks{flex-wrap:nowrap;align-items:center;gap:5px}.ducks .slot{position:relative;width:var(--sz,22px);height:var(--sz,22px);border-radius:50%;flex:none;opacity:.35;transition:opacity .3s,transform .3s;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.ducks .slot img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;opacity:0;transform:scale(0);transition:all .35s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.ducks .slot.on{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.18)}.ducks .slot.on img{opacity:1;transform:scale(1)}
+.ducks img.legacy{opacity:.25;transition:all .3s}
+
+.hearts{flex:none;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.ducks{min-width:0}
 .hearts .off{filter:grayscale(1);opacity:.3}
 .boardwrap{position:relative;width:min(100%,calc(100svh - 330px),520px);margin:0 auto;padding:5px;border-radius:26px;background:linear-gradient(145deg,#ffe066,#ff5ea8 45%,#8b5cf6);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .board{display:grid;gap:var(--gap,5px);width:100%;aspect-ratio:1;padding:var(--gap,5px);border-radius:21px;background:#2b2140;
@@ -151,6 +155,7 @@ a{color:inherit}
 @keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-height:700px){.duckbig{display:none}.rules{margin:8px 0}.rule{padding:6px 4px 7px;font-size:10.5px}.rule .ic{height:20px;margin-bottom:3px}}
 @media (min-width:900px){.app{max-width:560px}}
+.mlinks{margin-top:12px;font-size:13px;color:var(--muted)}.mlinks a{color:var(--purple2);text-decoration:none;font-weight:500}
 </style>
 </head>
 <body>
@@ -158,7 +163,7 @@ a{color:inherit}
 <div class="app">
   <!-- START -->
   <section class="scr on" id="scrStart">
-    <div class="bar"><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">UA Smart Quiz</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="bar"><a class="pill" href="../" style="color:var(--white)">← Ігри</a><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></div>
     <div class="center">
       <div class="kick" id="seasonKick">новорічне судоку</div>
       <div class="ttl">Пончик<br><em>Судоку</em></div>
@@ -181,7 +186,7 @@ a{color:inherit}
 
   <!-- LEVELS -->
   <section class="scr" id="scrLevels">
-    <div class="bar"><button class="pill" id="lvBack">← Назад</button><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">UA Smart Quiz</a></div>
+    <div class="bar"><button class="pill" id="lvBack">← Назад</button><span style="display:flex;gap:6px"><a class="pill" href="../">Ігри</a><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a></span></div>
     <div class="lvhead"><h2>Рівні</h2><span id="lvCount">0 з 100</span></div>
     <div class="prog"><i id="lvProg" style="width:0"></i></div>
     <div class="lvgrid" id="lvGrid"></div>
@@ -207,6 +212,7 @@ a{color:inherit}
   <p id="winText">Пончик пишається тобою 🦆</p>
   <button class="btn" id="winNext">Наступний рівень →</button><div class="gap"></div>
   <button class="btn ghost" id="winLevels">До рівнів</button>
+  <div class="mlinks"><a href="../">Меню ігор</a> · <a href="../../">Сайт</a></div>
   <div class="promo" data-promo style="margin:12px auto 0"></div>
 </div></div>
 <div class="modal" id="mLose"><div class="mbox">
@@ -215,6 +221,7 @@ a{color:inherit}
   <p>Нічого страшного — спробуй ще раз, цього разу точно вийде!</p>
   <button class="btn" id="loseRetry">Спробувати ще</button><div class="gap"></div>
   <button class="btn ghost" id="loseLevels">До рівнів</button>
+  <div class="mlinks"><a href="../">Меню ігор</a> · <a href="../../">Сайт</a></div>
 </div></div>
 
 <script src="../shared.js"></script>
@@ -288,8 +295,10 @@ function startLevel(i){
 function renderCell(k){const el=$('board').children[k],v=cur.st[k];el.classList.toggle('auto',v===2);
   el.innerHTML=v===3?`<div class="badge"><img src="${DUCK}" alt="качка"></div>`:(v===1||v===2)?`<img class="paw" src="${PAW}" alt="" style="rotate:${(k*37%5-2)*7}deg">`:''}
 function renderStatus(){
-  const dr=$('duckRow');if(dr.children.length!==cur.n)dr.innerHTML=Array.from({length:cur.n},()=>`<img src="${DUCK}" alt="">`).join('');
-  [...dr.children].forEach((im,i)=>im.classList.toggle('on',i<cur.placed));
+  const dr=$('duckRow');if(dr.dataset.lvl!==String(cur.i)){dr.dataset.lvl=cur.i;dr.style.setProperty('--sz',(cur.n>8?17:cur.n>6?19:22)+'px');dr.style.gap=(cur.n>8?'3px':'5px');
+    dr.innerHTML=Array.from({length:cur.n},(_,g)=>`<span class="slot" style="background:${COLORS[g%COLORS.length]}"><img src="${DUCK}" alt=""></span>`).join('')}
+  const done=new Set();cur.st.forEach((v,k)=>{if(v===3)done.add(cur.reg[k])});
+  [...dr.children].forEach((sl,g)=>sl.classList.toggle('on',done.has(g)));
   const h=$('hearts');if(!h.children.length)h.innerHTML='<span>❤️</span><span>❤️</span><span>❤️</span>';
   [...h.children].forEach((sp,i)=>sp.classList.toggle('off',i>=cur.hearts));
 }
