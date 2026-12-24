@@ -107,6 +107,7 @@
 .idea-box{width:100%;max-width:380px;background:linear-gradient(160deg,#2a1a4a,#160f24);border:1.5px solid rgba(255,209,0,.45);border-radius:24px;padding:20px 18px;color:#f5f2ff;font-family:Rubik,system-ui,sans-serif;text-align:left}
 .idea-box h3{font:800 18px Unbounded,system-ui,sans-serif;margin:0 0 4px}.idea-box p{color:#a89fc0;font-size:13.5px;margin:0 0 12px;line-height:1.4}
 .idea-box textarea,.idea-box input{width:100%;box-sizing:border-box;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);background:#120f19;color:#fff;font:15px Rubik,system-ui,sans-serif;padding:11px 13px;outline:none;margin-bottom:10px}
+.idea-box textarea,.idea-box input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto;pointer-events:auto}
 .idea-box textarea{min-height:110px;max-height:min(42vh,320px);resize:none;overflow-y:auto;line-height:1.4;font-size:16px}
 .idea-box{max-height:calc(100% - 24px);overflow-y:auto}.idea-box textarea:focus,.idea-box input:focus{border-color:#ffd100}
 .idea-row{display:flex;gap:8px}.idea-row button{flex:1;border:0;border-radius:999px;padding:12px;font:800 14px Unbounded,system-ui,sans-serif;cursor:pointer}
@@ -144,7 +145,7 @@
           } catch (e) { er.textContent = "Не вдалося надіслати. Перевір інтернет і спробуй ще раз."; btn.disabled = false; btn.textContent = "Надіслати"; }
         };
       }
-      ov.classList.add("on"); setTimeout(() => ov.querySelector("textarea") && ov.querySelector("textarea").focus(), 50);
+      ov.classList.add("on"); const t = ov.querySelector("textarea"); if (t) { try { t.focus({ preventScroll: true }); } catch (_) { t.focus(); } }
     }
   };
 
