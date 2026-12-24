@@ -197,7 +197,7 @@ a{color:inherit}
     </div>
     <div class="status"><div class="ducks" id="duckRow"></div><div class="hearts" id="hearts"></div></div>
     <div class="boardwrap"><div class="board" id="board"></div></div>
-    <p class="tip">Тап: <b>лапка</b> (тут качки нема), ще тап: <b>качка</b>. Проведи пальцем, щоб поставити лапки на кілька клітинок. Неправильна качка забирає ❤️</p>
+    <p class="tip">Тап: <b>лапка</b> (тут качки нема), ще тап — прибрати. <b>Подвійний тап</b> — качка. Проведи пальцем, щоб поставити лапки на кілька клітинок. Неправильна качка забирає ❤️</p>
   </section>
 </div>
 
@@ -313,13 +313,16 @@ window.addEventListener('pointerup',endDrag);
 ['touchstart','touchend','dblclick','gesturestart'].forEach(t=>bd.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<350&&e.cancelable&&!e.target.closest('input'))e.preventDefault();lastTouchEnd=now},{passive:false});window.addEventListener('pointercancel',endDrag);
+/* 1 тап — поставити/прибрати лапку; 2 швидкі тапи — поставити качку */
+let lastTap={k:-1,t:0,prev:0};
 function tapCell(el){
-  if(!el||!cur||cur.over)return;const k=+el.dataset.k,n=cur.n,v=cur.st[k];
-  if(v===3)return; // correct ducks stay
-  if(v===0){cur.st[k]=1;renderCell(k);return}
-  if(v===2){cur.st[k]=0;renderCell(k);return} // allow clearing auto X
-  // v===1 → try duck
-  const r=Math.floor(k/n),c=k%n;
+  if(!el||!cur||cur.over)return;const k=+el.dataset.k,n=cur.n,now=Date.now();
+  if(cur.st[k]===3)return; // правильна качка лишається
+  if(lastTap.k===k&&now-lastTap.t<320){lastTap={k:-1,t:0,prev:0};tryDuck(el,k);return}
+  lastTap={k,t:now,prev:cur.st[k]};
+  cur.st[k]=cur.st[k]===0?1:0;renderCell(k);
+}
+function tryDuck(el,k){const n=cur.n,r=Math.floor(k/n),c=k%n;
   if(cur.sol[r]===c){cur.st[k]=3;cur.placed++;renderCell(k);autoX(k);renderStatus();
     if(navigator.vibrate)navigator.vibrate(15);
     if(cur.placed===n)win();
@@ -328,7 +331,7 @@ function tapCell(el){
     cur.st[k]=1;renderCell(k);renderStatus();if(navigator.vibrate)navigator.vibrate([30,40,30]);
     if(cur.hearts<=0){cur.over=true;setTimeout(()=>$('mLose').classList.add('on'),500)}
   }
-};
+}
 async function win(){
   cur.over=true;confetti();
   const lvl=cur.i+1;$('winTitle').textContent=`Рівень ${lvl} пройдено!`;
