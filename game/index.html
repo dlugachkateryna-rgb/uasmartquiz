@@ -6,7 +6,7 @@
 <title>Ігри - UA Smart Quiz</title>
 <meta name="description" content="Ігри від UA Smart Quiz з нашими качками: стрибай, біжи, розвʼязуй судоку — і потрапляй у топ-10!">
 <meta property="og:title" content="Ігри UA Smart Quiz">
-<meta property="og:description" content="Стрибай з Марселем, біжи з Кузею, розв'язуй судоку з Пончиком — один нік на всі ігри!">
+<meta property="og:description" content="Сім ігор з нашими качками: стрибай, біжи, вгадуй слова, складай вежу — один нік на всі ігри!">
 <meta property="og:image" content="https://uasmartquiz.com/game/marsel-jumping/cover.jpg">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="../photos/logo-yellow.png">
@@ -102,9 +102,13 @@ h1 em{font-style:normal;color:var(--yellow)}
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
-  {slug:'marsel-jumping',  duck:'Марсель', title:'Марсель Стрибає', desc:'Стрибай угору по гілках, збирай мандаринки й тікай від єнота!', unit:'',      isNew:false},
-  {slug:'kuzya-running',   duck:'Кузя',    title:'Кузя Біжить',     desc:'Біжи містом і перестрибуй подарунки, ялинки та єнотів!', unit:'',      isNew:true},
-  {slug:'ponchyk-sudoku',  duck:'Пончик',  title:'Пончик Судоку',   desc:'Знайди качок: одна в кожному кольорі, рядку й стовпчику.', unit:' рів.', isNew:true}
+  {slug:'marsel-jumping',   duck:'Марсель',  title:'Марсель Стрибає',  desc:'Стрибай угору по гілках, збирай мандаринки й тікай від єнота!', unit:'',      isNew:false},
+  {slug:'kuzya-running',    duck:'Кузя',     title:'Кузя Біжить',      desc:'Біжи містом і перестрибуй подарунки, ялинки та єнотів!', unit:'',      isNew:false},
+  {slug:'ponchyk-sudoku',   duck:'Пончик',   title:'Пончик Судоку',    desc:'Знайди качок: одна в кожному кольорі, рядку й стовпчику.', unit:' рів.', isNew:false},
+  {slug:'varenyk-guessing', duck:'Вареник',  title:'Вареник Вгадує',   desc:'Вгадай українське слово з 5 літер за 6 спроб!', unit:' рів.', isNew:true},
+  {slug:'pampushka-memory', duck:'Пампушка', title:'Пампушка Памʼятає',desc:'Знайди всі пари святкових карток, поки не вийшов час!', unit:' рів.', isNew:true},
+  {slug:'bublyk-stacking',  duck:'Бублик',   title:'Бублик Складає',   desc:'Склади найвищу вежу з подарунків. Тапай вчасно!', unit:'',      isNew:true},
+  {slug:'keksyk-sledding',  duck:'Кексик',   title:'Кексик Котиться',  desc:'Мчи на санчатах з гори, оминай ялинки й збирай зірки!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
