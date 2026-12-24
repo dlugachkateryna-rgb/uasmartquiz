@@ -117,7 +117,7 @@ body.touch.playing .ctl{display:flex}
 <div id="wrap">
 <aside class="side" id="sideL">
   <div class="promo" data-promo></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>Пробіл</kbd><span>стрибок (або ↑ / W)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — тапни по екрану</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +25</span><span style="font-size:20px;text-align:center">⛄</span><span>перестрибуй сніговиків, ялинки й подарунки</span><span style="font-size:20px;text-align:center">⚡</span><span>що далі — то швидше!</span></div></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>Пробіл</kbd><span>стрибок (або ↑ / W)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — тапни по екрану</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +25</span><span style="font-size:20px;text-align:center">🦝</span><span>перестрибуй єнотів-крадіїв, ялинки й подарунки</span><span style="font-size:20px;text-align:center">⚡</span><span>що далі — то швидше!</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -273,7 +273,7 @@ addEventListener('mouseup',()=>holdJump=false);
 function burst(x,y,col,n=10){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2.5,2.5),vy:rnd(-3.5,-.5),life:rnd(22,40),col})}
 
 const TYPES={
-  snowman:{w:34,h:50}, gift:{w:30,h:26}, gift2:{w:30,h:48}, tree:{w:34,h:56}, ice:{w:40,h:24}, cane:{w:18,h:44}
+  snowman:{w:36,h:54}, gift:{w:30,h:26}, gift2:{w:30,h:48}, tree:{w:34,h:56}, ice:{w:40,h:24}, cane:{w:18,h:44}
 };
 function spawnObs(){
   const lvl=Math.min(1,dist/6000);
@@ -341,11 +341,33 @@ function ground(){
   const cols=['#ffd100','#ff5ea8','#8b5cf6','#4fd1ff'];
   for(let x=-(groundOff%24),k=Math.floor(groundOff/24);x<W;x+=24,k++){cx.fillStyle=cols[((k%4)+4)%4];cx.beginPath();cx.arc(x,GY+2,2.6,0,7);cx.fill()}
 }
+function drawRaccoon(f){ // raccoon gift thief (original character)
+  cx.save();cx.translate(f.x+f.w/2,f.y+f.h);if(f.dead){cx.rotate(.7);cx.globalAlpha=.7}
+  const bob=Math.sin(performance.now()/180+f.x)*1.5;
+  // sack of stolen gifts
+  cx.fillStyle='#8a5a2b';cx.beginPath();cx.ellipse(13,-14+bob,11,13,.3,0,7);cx.fill();cx.fillStyle='#ff5ea8';cx.fillRect(9,-30+bob,8,7);cx.fillStyle='#ffd100';cx.fillRect(12,-30+bob,2,7);
+  // body
+  cx.fillStyle='#6f6a80';cx.beginPath();cx.ellipse(-2,-14,13,15,0,0,7);cx.fill();
+  cx.fillStyle='#cfcbe0';cx.beginPath();cx.ellipse(-2,-11,7,9,0,0,7);cx.fill();
+  // striped tail
+  cx.strokeStyle='#6f6a80';cx.lineWidth=6;cx.lineCap='round';cx.beginPath();cx.moveTo(-12,-8);cx.quadraticCurveTo(-24,-14,-20,-28);cx.stroke();
+  cx.strokeStyle='#2b2838';cx.lineWidth=6;cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(-12,-8);cx.quadraticCurveTo(-24,-14,-20,-28);cx.stroke();cx.setLineDash([]);cx.lineCap='butt';
+  // head
+  cx.fillStyle='#8c879c';cx.beginPath();cx.arc(-2,-36+bob,12,0,7);cx.fill();
+  cx.beginPath();cx.moveTo(-12,-42+bob);cx.lineTo(-10,-52+bob);cx.lineTo(-5,-45+bob);cx.fill();cx.beginPath();cx.moveTo(8,-42+bob);cx.lineTo(6,-52+bob);cx.lineTo(1,-45+bob);cx.fill();
+  // bandit mask + angry eyes
+  cx.fillStyle='#1e1b29';cx.beginPath();cx.ellipse(-2,-37+bob,11,4.5,0,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(-6,-37+bob,2.4,0,7);cx.arc(2,-37+bob,2.4,0,7);cx.fill();
+  cx.fillStyle='#e83a4a';cx.beginPath();cx.arc(-6,-37+bob,1.1,0,7);cx.arc(2,-37+bob,1.1,0,7);cx.fill();
+  cx.strokeStyle='#1e1b29';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(-10,-42+bob);cx.lineTo(-4,-40+bob);cx.moveTo(6,-42+bob);cx.lineTo(0,-40+bob);cx.stroke();
+  cx.fillStyle='#1e1b29';cx.beginPath();cx.arc(-2,-31+bob,1.8,0,7);cx.fill();
+  // santa hat (stolen!)
+  cx.fillStyle='#e83a4a';cx.beginPath();cx.moveTo(-10,-46+bob);cx.quadraticCurveTo(2,-62+bob,12,-50+bob);cx.lineTo(6,-44+bob);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(12,-50+bob,3,0,7);cx.fill();
+  cx.restore();
+}
 function drawObs(o){
   const {x,y,w,h}=o;
-  if(o.t==='snowman'){cx.fillStyle='#f6f9ff';cx.beginPath();cx.arc(x+w/2,y+h-15,15,0,7);cx.fill();cx.beginPath();cx.arc(x+w/2,y+h-37,11,0,7);cx.fill();
-    cx.fillStyle='#141019';cx.fillRect(x+w/2-9,y+h-50,18,4);cx.fillRect(x+w/2-6,y+h-60,12,11);cx.beginPath();cx.arc(x+w/2-4,y+h-39,1.6,0,7);cx.arc(x+w/2+4,y+h-39,1.6,0,7);cx.fill();
-    cx.fillStyle='#ff9d2e';cx.beginPath();cx.moveTo(x+w/2,y+h-36);cx.lineTo(x+w/2-10,y+h-34);cx.lineTo(x+w/2,y+h-33);cx.fill();cx.fillStyle='#e83a4a';cx.fillRect(x+w/2-11,y+h-29,22,4);}
+  if(o.t==='snowman'){drawRaccoon({x:o.x,y:o.y,w:o.w,h:o.h,dead:false});}
   else if(o.t==='gift'||o.t==='gift2'){const n=o.t==='gift2'?2:1;for(let i=0;i<n;i++){const gy=y+h-26*(i+1)+(i?2:0),gw=i?w-6:w,gx=x+(w-gw)/2;
     cx.fillStyle=i?'#8b5cf6':'#ff5ea8';rr(gx,gy,gw,24,3);cx.fill();cx.fillStyle='#ffd100';cx.fillRect(gx+gw/2-2,gy,4,24);cx.fillRect(gx,gy+9,gw,4);}
     cx.fillStyle='#ffd100';cx.beginPath();cx.ellipse(x+w/2-5,y+2,5,3,-.5,0,7);cx.ellipse(x+w/2+5,y+2,5,3,.5,0,7);cx.fill();}
