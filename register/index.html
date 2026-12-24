@@ -218,6 +218,11 @@ main:has(#home.on){padding-top:10px;padding-bottom:10px}
       <input type="text" id="t3" name="contact" required>
       <div class="msg">Залиште контакт, щоб ми могли підтвердити реєстрацію</div>
     </div>
+    <div class="field">
+      <label class="l" for="t7">Telegram капітана</label>
+      <p class="hint">Нік або посилання, наприклад @nickname — щоб ми могли написати вам у Telegram</p>
+      <input type="text" id="t7" name="telegram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nickname">
+    </div>
     <div class="field" data-group="players">
       <label class="l">Кількість гравців <em>*</em></label>
       <div class="chips">
@@ -278,6 +283,11 @@ main:has(#home.on){padding-top:10px;padding-bottom:10px}
       <div class="msg">Залиш номер телефону</div>
     </div>
     <div class="field">
+      <label class="l" for="s7">Telegram</label>
+      <p class="hint">Нік або посилання, наприклад @nickname — щоб ми могли написати тобі в Telegram</p>
+      <input type="text" id="s7" name="telegram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@nickname">
+    </div>
+    <div class="field">
       <label class="l" for="s4">Чого очікуєш від гри?</label>
       <textarea id="s4" name="expectations" placeholder="Необов'язково"></textarea>
     </div>
@@ -318,11 +328,11 @@ const FALLBACK = {};
 const GFORMS = {
   team: {
     url: "https://docs.google.com/forms/d/e/1FAIpQLSfOr8OBAMJTgXrIN7hgp9CMp8PKtRzpto8OT9VrAyD8DmrQBw/formResponse",
-    map: { team_name: 307366909, captain: 110600837, contact: 2132835075, players: 390629394, source: 510577610, expectations: 1398754411 }
+    map: { team_name: 307366909, captain: 110600837, contact: 2132835075, telegram: 943349821, players: 390629394, source: 510577610, expectations: 1398754411 }
   },
   solo: {
     url: "https://docs.google.com/forms/d/e/1FAIpQLSd50pMYnbjSax2ORurCBAABWrFx20l8Idi9Y1beCIV8qgNg_A/formResponse",
-    map: { name: 1562895143, email: 566104193, phone: 1550674649, expectations: 1699593608, source: 818150840 }
+    map: { name: 1562895143, email: 566104193, phone: 1550674649, telegram: 1394501406, expectations: 1699593608, source: 818150840 }
   }
 };
 

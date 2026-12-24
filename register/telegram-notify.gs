@@ -77,7 +77,7 @@ function quizStats(q, quizzes) {
   const solo = s.rows.filter(r => quizKey(quizFor(r[0], quizzes)) === k);
   let people = solo.length, approx = false;
   teams.forEach(r => { const p = playersOf(t.headers, r); people += p.n; approx = approx || p.approx; });
-  return { teams: teams.length, solo: solo.length, people, approx };
+  return { teams: teams.length, solo: solo.length, people, approx, list: teams.map(r => ({ name: String(r[1] || '').trim(), n: playersOf(t.headers, r) })) };
 }
 
 /* ---------- зведена таблиця ---------- */
@@ -153,12 +153,15 @@ function onFormSubmitTg(e) {
   headers.forEach((h, i) => {
     if (i === 0) return; // позначка часу
     const v = String(row[i] == null ? '' : row[i]).trim();
-    if (v) lines.push('<b>' + esc(h) + ':</b> ' + esc(v));
+    if (!v) return;
+    const nick = /telegram/i.test(String(h)) ? v.replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '').split(/[\s/?]/)[0] : '';
+    lines.push('<b>' + esc(h) + ':</b> ' + (nick && /^[A-Za-z0-9_]{4,32}$/.test(nick) ? '<a href="https://t.me/' + nick + '">@' + esc(nick) + '</a>' : esc(v)));
   });
   const st = quizStats(q, quizzes);
   lines.push('', '📊 <b>Зараз на цей квіз:</b>',
     `👥 Людей: ${st.approx ? '≈ ' : ''}${st.people}`,
     `🏆 Команд: ${st.teams}`,
+    ...st.list.map((x, i) => `   ${i + 1}. ${esc(x.name)} — ${x.n.approx && x.n.n ? '≈ ' : ''}${x.n.n || '?'} ос.`),
     `🙋 Одинаків без команди: ${st.solo}`);
   const ss = SpreadsheetApp.getActive();
   const url = ss.getUrl() + (sheetSummary ? '#gid=' + sheetSummary.getSheetId() : '');
