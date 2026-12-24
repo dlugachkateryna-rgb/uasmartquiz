@@ -882,15 +882,7 @@ nav .btn-reg{background:var(--yellow);color:#131313}
   <div class="gal-head">
     <span class="sec-label">як це виглядає?</span>
     <h2 class="sec-title">Моменти з наших <em>ігор</em></h2>
-    <div class="mosaic reveal">
-      <figure><img src="photos/ny-7.jpg" alt="Гравці на новорічному квізі" loading="lazy"><figcaption>наші люди ❤️</figcaption></figure>
-      <figure><img src="photos/ny-3.jpg" alt="Бенгальські вогні в залі" loading="lazy"><figcaption>бенгальські вогні</figcaption></figure>
-      <figure><img src="photos/ny-5.jpg" alt="Переможці з сертифікатом" loading="lazy"><figcaption>переможці!</figcaption></figure>
-      <figure><img src="photos/moto-fun.jpg" alt="Гравці позують на мотоциклі" loading="lazy"><figcaption>драйв!</figcaption></figure>
-      <figure><img src="photos/santa-group.jpg" alt="Фото з Сантою" loading="lazy"><figcaption>і Санта прийшов</figcaption></figure>
-      <figure><img src="photos/hands-up.jpg" alt="Команда радіє правильній відповіді" loading="lazy"><figcaption>коли знаєш відповідь</figcaption></figure>
-    </div>
-    <p style="color:var(--muted);margin:40px 0 20px">Тягни стрічку мишкою або свайпни. Клікни на фото, щоб роздивитися</p>
+    <p style="color:var(--muted);margin-bottom:36px">Тягни стрічку мишкою або свайпни. Клікни на фото, щоб роздивитися</p>
   </div>
   <div class="gal-track" data-dir="1"><div class="gal-row" id="galRow1"></div></div>
   <div class="gal-track" data-dir="-1"><div class="gal-row" id="galRow2"></div></div>
@@ -1244,8 +1236,8 @@ document.getElementById('againBtn').onclick=()=>{qi=0;score=0;qres.style.display
 renderQ();
 
 // ---------- gallery ----------
-const photos=['crowd-cheer','ducks-table','cheers','team-thinking','selfie-wall','gold-zone'];
-const photos2=['game2-lights','prize-ducks','sparklers-2','group-fun','cheers-2','team-table','toast','host-gift','singer','photozone','happy-winners','ducks-closeup'];
+const photos=['ny-7','crowd-cheer','ny-3','moto-fun','ducks-table','cheers','team-thinking','selfie-wall','gold-zone','sparklers-2','group-fun','toast'];
+const photos2=['santa-group','game2-lights','ny-5','prize-ducks','hands-up','cheers-2','team-table','host-gift','singer','photozone','happy-winners','ducks-closeup'];
 function fillRow(el,list){
   const html=list.map(p=>`<img src="photos/${p}.jpg" loading="lazy" alt="Фото з квізу UA Smart Quiz">`).join('');
   el.innerHTML=html+html;
@@ -1305,7 +1297,7 @@ document.querySelectorAll('.gal-track').forEach(track=>{
 
 // ---------- lightbox ----------
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
-document.querySelectorAll('.gal-track, .crew-collage, .mosaic, .ng-side').forEach(r=>r.addEventListener('click',e=>{
+document.querySelectorAll('.gal-track, .crew-collage, .ng-side').forEach(r=>r.addEventListener('click',e=>{
   if(e.target.tagName==='IMG'){lbImg.src=e.target.src;lb.classList.add('open');}
 }));
 lb.addEventListener('click',()=>lb.classList.remove('open'));
