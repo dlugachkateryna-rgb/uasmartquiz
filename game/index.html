@@ -53,11 +53,12 @@ h1 em{font-style:normal;color:var(--yellow)}
 .g.flip .card{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#1a1624}
 .face.front img{display:block;width:100%;height:100%;object-fit:cover}
-.face.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14% 15%;text-align:center;
+.face.back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;padding:16%;text-align:center;
   background:radial-gradient(circle at 50% 30%,#3a2566,#1c1230 70%)}
+.face.back .fit{display:flex;flex-direction:column;align-items:center;width:100%;max-height:100%;font-size:13px}
 .face.back b{font-family:Unbounded;font-weight:800;font-size:clamp(11px,3vw,14px);color:var(--yellow);margin-bottom:6px;line-height:1.15}
-.face.back p{font-size:clamp(10.5px,2.9vw,13px);line-height:1.38;color:#e9e3f7}
-.face.back .go{margin-top:9px;background:var(--yellow);color:#141019;border:0;border-radius:999px;padding:6px 13px;font:800 clamp(10px,2.7vw,12px) Unbounded;cursor:pointer;text-decoration:none}
+.face.back p{font-size:1em;line-height:1.38;color:#e9e3f7}
+.face.back .go{margin-top:9px;background:var(--yellow);color:#141019;border:0;border-radius:999px;padding:6px 13px;font:800 .9em Unbounded;cursor:pointer;text-decoration:none}
 .duckbadge{position:absolute;right:-1%;bottom:1%;width:29%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));pointer-events:none;transition:transform .4s,opacity .3s}
 .g.flip .newb{opacity:0}.newb{transition:opacity .25s}
 .g.flip .duckbadge{transform:rotate(-14deg) scale(.9)}
@@ -101,9 +102,9 @@ h1 em{font-style:normal;color:var(--yellow)}
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
-  {slug:'marsel-jumping',  duck:'Марсель', title:'Марсель Стрибає', desc:'Стрибай угору по засніжених гілках, збирай мандаринки й тікай від єнота-крадія подарунків.', unit:'',      isNew:false},
-  {slug:'kuzya-running',   duck:'Кузя',    title:'Кузя Біжить',     desc:'Біжи нічним святковим містом і перестрибуй подарунки, ялинки та єнотів. Що далі — то швидше!', unit:'',      isNew:true},
-  {slug:'ponchyk-sudoku',  duck:'Пончик',  title:'Пончик Судоку',   desc:'Качине судоку: знайди всіх захованих качок — по одній у кожному кольорі, рядку й стовпчику. 100 рівнів.', unit:' рів.', isNew:true}
+  {slug:'marsel-jumping',  duck:'Марсель', title:'Марсель Стрибає', desc:'Стрибай угору по гілках, збирай мандаринки й тікай від єнота!', unit:'',      isNew:false},
+  {slug:'kuzya-running',   duck:'Кузя',    title:'Кузя Біжить',     desc:'Біжи містом і перестрибуй подарунки, ялинки та єнотів!', unit:'',      isNew:true},
+  {slug:'ponchyk-sudoku',  duck:'Пончик',  title:'Пончик Судоку',   desc:'Знайди качок: одна в кожному кольорі, рядку й стовпчику.', unit:' рів.', isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
@@ -118,7 +119,7 @@ function render(){
         <div class="float"><div class="ring"></div>
           <div class="stage"><div class="card">
             <div class="face front"><img src="${g.slug}/cover.jpg" alt="" draggable="false"></div>
-            <div class="face back"><b>${esc(g.title)}</b><p>${esc(g.desc)}</p><a class="go" href="${g.slug}/">Грати →</a></div>
+            <div class="face back"><div class="fit"><p>${esc(g.desc)}</p><a class="go" href="${g.slug}/">Грати →</a></div></div>
           </div></div>
           <img class="duckbadge" src="../photos/duck.png" alt="">
           ${g.isNew?'<span class="newb">нова!</span>':''}
@@ -143,6 +144,11 @@ document.addEventListener('dblclick',e=>{const g=e.target.closest('.g:not(.soon)
 document.addEventListener('keydown',e=>{const bub=e.target.closest&&e.target.closest('.bub');if(!bub)return;const g=bub.closest('.g');
   if(e.key==='Enter'){location.href=g.dataset.href}else if(e.key===' '){e.preventDefault();unflipAll(g);g.classList.toggle('flip')}
   else if(e.key==='Escape')unflipAll()});
+function fitBacks(){document.querySelectorAll('.face.back').forEach(f=>{const fit=f.querySelector('.fit');if(!fit)return;
+  const box=f.clientHeight*.66;let fs=Math.min(15,f.clientWidth*.095);fit.style.fontSize=fs+'px';
+  while(fit.scrollHeight>box&&fs>8){fs-=.5;fit.style.fontSize=fs+'px'}})}
+const _render=render;render=function(){_render();requestAnimationFrame(fitBacks)};
+addEventListener('resize',fitBacks);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBacks);
 render();UASQ.refresh().then(render);
 </script>
 </body>
