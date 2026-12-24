@@ -108,21 +108,25 @@ function rebuildSummary() {
   });
   for (let c = 1; c <= W; c++) sh.setColumnWidth(c, c === 1 ? 140 : 190);
   sh.setFrozenRows(0);
-  ss.setActiveSheet(sh); ss.moveActiveSheet(1);
+  if (sh.getIndex() !== 1) { ss.setActiveSheet(sh); ss.moveActiveSheet(1); }
   return sh;
 }
 
 /* ---------- Telegram ---------- */
 function onFormSubmitTg(e) {
+  if (!e || !e.range) return;
+  // спершу читаємо саму заявку (до перебудови таблиці)
+  const sheet = e.range.getSheet(), sheetName = sheet.getName();
+  if (sheetName !== RAW_TEAMS && sheetName !== RAW_SOLO) return;
+  const isTeam = sheetName === RAW_TEAMS;
+  const lastCol = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const row = sheet.getRange(e.range.getRow(), 1, 1, lastCol).getValues()[0];
   let sheetSummary;
   try { sheetSummary = rebuildSummary(); } catch (err) { console.error(err); }
   const token = PROPS.getProperty('TELEGRAM_TOKEN');
   const chats = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
-  if (!token || !chats.length || !e || !e.range) return;
-  const sheet = e.range.getSheet(), isTeam = sheet.getName() === RAW_TEAMS;
-  const lastCol = sheet.getLastColumn();
-  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
-  const row = sheet.getRange(e.range.getRow(), 1, 1, lastCol).getValues()[0];
+  if (!token || !chats.length) return;
   const quizzes = getQuizzes(), q = quizFor(row[0], quizzes);
   const count = name => readRaw(name).rows.filter(r => quizKey(quizFor(r[0], quizzes)) === quizKey(q)).length;
 
@@ -170,3 +174,5 @@ function send(token, chat, text) {
   });
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function cleanupTests(){const sh=SpreadsheetApp.getActive().getSheetByName(RAW_TEAMS);const v=sh.getDataRange().getValues();for(let i=v.length-1;i>=1;i--){if(/^ТЕСТ/.test(String(v[i][1])))sh.deleteRow(i+1)}rebuildSummary()}
