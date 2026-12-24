@@ -344,7 +344,7 @@ window.addEventListener('pointerup',endDrag);
 /* iOS: без збільшення екрана від подвійного тапу по полю */
 ['touchstart','touchend','dblclick','gesturestart'].forEach(t=>bd.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<350&&e.cancelable&&!e.target.closest('input'))e.preventDefault();lastTouchEnd=now},{passive:false});window.addEventListener('pointercancel',endDrag);
+let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<350&&e.cancelable&&!e.target.closest('input,textarea,button'))e.preventDefault();lastTouchEnd=now},{passive:false});window.addEventListener('pointercancel',endDrag);
 /* 1 тап — поставити/прибрати лапку; 2 швидкі тапи — поставити качку */
 let lastTap={k:-1,t:0,prev:0};
 function tapCell(el){
