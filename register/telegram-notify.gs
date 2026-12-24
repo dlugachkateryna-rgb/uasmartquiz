@@ -18,6 +18,7 @@
 const PROPS = PropertiesService.getScriptProperties();
 const RAW_TEAMS = 'Команди', RAW_SOLO = 'Шукають команду', SUMMARY = 'Реєстрації', QUIZZES = 'Квізи';
 const TZ = 'Asia/Jerusalem';
+const REGISTER_URL = 'https://uasmartquiz.com/register/';
 
 /* ---------- меню і автооновлення ---------- */
 function onOpen() {
@@ -140,6 +141,7 @@ function onFormSubmitTg(e) {
   const ss = SpreadsheetApp.getActive();
   const url = ss.getUrl() + (sheetSummary ? '#gid=' + sheetSummary.getSheetId() : '');
   lines.push(`🔗 <a href="${url}">Таблиця реєстрацій</a>`);
+  lines.push('📝 <a href="' + REGISTER_URL + '">Сторінка реєстрації</a>');
   chats.forEach(chat => send(token, chat, lines.join('\n')));
 }
 
@@ -175,4 +177,3 @@ function send(token, chat, text) {
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-function cleanupTests(){const sh=SpreadsheetApp.getActive().getSheetByName(RAW_TEAMS);const v=sh.getDataRange().getValues();for(let i=v.length-1;i>=1;i--){if(/^ТЕСТ/.test(String(v[i][1])))sh.deleteRow(i+1)}rebuildSummary()}
