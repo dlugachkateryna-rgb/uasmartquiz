@@ -412,5 +412,10 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.
 setInterval(()=>document.body.classList.toggle('playing',state==='play'),300);
 resize();reset();renderMe();loadTop($('top1'));loadTop($('top3'));requestAnimationFrame(loop);
 </script>
+<script>
+/* iOS: без збільшення екрана від подвійного тапу */
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+let _lte=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lte<350&&e.cancelable&&!e.target.closest('input,a'))e.preventDefault();_lte=n},{passive:false});
+</script>
 </body>
 </html>
