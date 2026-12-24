@@ -181,7 +181,8 @@ a{color:inherit}
 .key:active{transform:translateY(1px);filter:brightness(1.15)}
 .key.wide{flex:1.5 1 0;max-width:62px;font-size:18px;background:linear-gradient(180deg,#8b5cf6,#6d3fd8)}
 .key.correct{background:linear-gradient(180deg,#5ee39a,#16a34a)}.key.present{background:linear-gradient(180deg,#ffe066,#f2a900);color:#1b1424}.key.absent{background:#2a2338;color:#7d7396}
-#scrPlay .tip{font-size:11.5px;margin:10px 0 0}
+#scrPlay .tip{font-size:11.5px;margin:10px 0 0;line-height:1.45}
+.key{position:relative}.key[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-4px;background:#ff5ea8;color:#fff;font:800 9.5px Rubik,sans-serif;border-radius:999px;padding:2px 4px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 
 </style>
 </head>
@@ -226,7 +227,7 @@ a{color:inherit}
     <div class="wgrid" id="wgrid"></div>
     <div class="wmsg" id="wmsg"></div>
     <div class="kb" id="kb"></div>
-    <p class="tip">🟩 літера на своєму місці · 🟨 є в слові, але не тут · ⬛ немає в слові</p>
+    <p class="tip">🟩 літера на своєму місці · 🟨 є в слові, але не тут · ⬛ немає в слові<br>Літери можуть повторюватися — тоді на клавіші з'явиться <b>×2</b></p>
   </section>
 </div>
 
@@ -338,7 +339,8 @@ function submitGuess(){
   setTimeout(()=>{
     const rank={absent:1,present:2,correct:3};
     [...g].forEach((ch,i)=>{if((rank[res[i]])>(rank[cur.keys[ch]]||0))cur.keys[ch]=res[i]});
-    document.querySelectorAll('#kb .key').forEach(b=>{const st=cur.keys[b.dataset.k];b.classList.remove('correct','present','absent');if(st)b.classList.add(st)});
+    document.querySelectorAll('#kb .key').forEach(b=>{const st=cur.keys[b.dataset.k];b.classList.remove('correct','present','absent');if(st)b.classList.add(st);
+      const cnt=[...cur.word].filter(x=>x===b.dataset.k).length;if((st==='correct'||st==='present')&&cnt>1)b.dataset.n='×'+cnt;else delete b.dataset.n});
     cur.busy=false;renderTries();
     if(g===cur.word){[...row.children].forEach((t,i)=>setTimeout(()=>{t.classList.add('jump')},i*80));if(navigator.vibrate)navigator.vibrate(15);win();}
     else if(cur.rows.length>=cur.max){cur.over=true;if(navigator.vibrate)navigator.vibrate([30,40,30]);setTimeout(()=>$('mLose').classList.add('on'),500)}
