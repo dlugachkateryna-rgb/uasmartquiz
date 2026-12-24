@@ -26,6 +26,7 @@ a{color:inherit}
 .top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;color:var(--muted);background:rgba(12,10,16,.55);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
 .pill img{height:22px}
+.pill{white-space:nowrap}@media (max-width:480px){.pill .ig{display:none}}
 .pill.brand{font-family:Unbounded;font-weight:800;color:var(--white);font-size:13px}
 .kick{font-family:Caveat;font-size:clamp(24px,5vw,32px);color:var(--yellow);transform:rotate(-2deg);margin-top:34px}
 h1{font-family:Unbounded;font-weight:900;font-size:clamp(34px,8vw,60px);text-align:center;line-height:1.02;letter-spacing:-.02em}
@@ -33,32 +34,45 @@ h1 em{font-style:normal;color:var(--yellow)}
 .sub{color:var(--muted);margin-top:12px;text-align:center;font-size:15px;max-width:520px;line-height:1.5}
 .me{margin-top:16px;font-size:14px;color:var(--muted);background:rgba(26,22,36,.85);border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:none}
 .me b{color:var(--yellow)}
-.menu{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,5vw,56px);margin-top:40px}
-.g{width:clamp(140px,40vw,205px);text-align:center;text-decoration:none;display:block}
-.bub{position:relative;width:100%;aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(from 200deg,var(--yellow),var(--pink),var(--purple),var(--yellow));
-  box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 6px rgba(255,209,0,.06);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-.g:nth-child(odd) .bub{animation:float 4.5s ease-in-out infinite}
-.g:nth-child(even) .bub{animation:float 4.5s ease-in-out -2.2s infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.g:hover .bub{transform:scale(1.06) rotate(-3deg);animation-play-state:paused}
-.inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1a1624}
-.inner img.cov{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
-.desc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16%;text-align:center;
-  background:radial-gradient(circle,rgba(26,16,46,.93),rgba(12,10,16,.97));opacity:0;transition:opacity .35s;font-size:clamp(11.5px,2.6vw,14px);line-height:1.45;color:#e9e3f7}
-.desc b{display:block;font-family:Unbounded;font-size:clamp(12px,2.8vw,15px);color:var(--yellow);margin-bottom:6px}
-.desc span.play{margin-top:10px;background:var(--yellow);color:#141019;border-radius:999px;padding:6px 14px;font-weight:800;font-family:Unbounded;font-size:12px}
-@media (hover:hover){.g:hover .desc{opacity:1}.g:hover img.cov{transform:scale(1.1);filter:blur(2px)}}
-.duckbadge{position:absolute;right:2%;bottom:4%;width:30%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));transition:transform .4s}
-.g:hover .duckbadge{transform:rotate(-12deg) scale(1.12)}
-.newb{position:absolute;left:4%;top:6%;background:var(--pink);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:4px 10px;transform:rotate(-10deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
-.nm{font-family:Caveat;font-size:clamp(24px,5vw,30px);color:var(--yellow);margin-top:12px;line-height:1}
-.tt{font-family:Unbounded;font-weight:800;font-size:clamp(14px,3.4vw,18px);margin-top:2px}
+.hint{margin-top:14px;font-size:13px;color:var(--muted);text-align:center;background:rgba(26,22,36,.7);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.hint b{color:var(--white)}
+.menu{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,5vw,56px) clamp(14px,5vw,56px);margin-top:30px}
+.g{flex:0 0 auto;width:clamp(150px,42vw,215px);text-align:center}
+/* bubble: square box via padding (never oval) */
+.bub{position:relative;width:100%;height:0;padding-bottom:100%;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;outline:none}
+.float{position:absolute;inset:0}
+.g:nth-child(odd) .float{animation:float 4.5s ease-in-out infinite}
+.g:nth-child(even) .float{animation:float 4.5s ease-in-out -2.2s infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,var(--yellow),var(--pink),var(--purple),var(--yellow));
+  box-shadow:0 18px 44px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.bub:focus-visible .ring{box-shadow:0 0 0 4px var(--white),0 18px 44px rgba(0,0,0,.5)}
+@media (hover:hover){.bub:hover .ring{transform:scale(1.04)}}
+.stage{position:absolute;inset:3.5%;perspective:900px}
+.card{position:relative;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.45,1)}
+.g.flip .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#1a1624}
+.face.front img{display:block;width:100%;height:100%;object-fit:cover}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14% 15%;text-align:center;
+  background:radial-gradient(circle at 50% 30%,#3a2566,#1c1230 70%)}
+.face.back b{font-family:Unbounded;font-weight:800;font-size:clamp(11px,3vw,14px);color:var(--yellow);margin-bottom:6px;line-height:1.15}
+.face.back p{font-size:clamp(10.5px,2.9vw,13px);line-height:1.38;color:#e9e3f7}
+.face.back .go{margin-top:9px;background:var(--yellow);color:#141019;border:0;border-radius:999px;padding:6px 13px;font:800 clamp(10px,2.7vw,12px) Unbounded;cursor:pointer;text-decoration:none}
+.duckbadge{position:absolute;right:-1%;bottom:1%;width:29%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));pointer-events:none;transition:transform .4s,opacity .3s}
+.g.flip .newb{opacity:0}.newb{transition:opacity .25s}
+.g.flip .duckbadge{transform:rotate(-14deg) scale(.9)}
+.newb{position:absolute;left:2%;top:7%;background:var(--pink);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:4px 10px;transform:rotate(-10deg);box-shadow:0 6px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
+.name{display:block;text-decoration:none;margin-top:12px}
+.nm{font-family:Caveat;font-size:clamp(24px,5vw,30px);color:var(--yellow);line-height:1}
+.tt{font-family:Unbounded;font-weight:800;font-size:clamp(13.5px,3.4vw,18px);margin-top:2px;line-height:1.2}
+.name:hover .tt{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:4px}
 .best{font-size:12.5px;color:var(--muted);margin-top:4px;min-height:16px}
 .best b{color:var(--yellow)}
-.mdesc{display:none;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:6px}
-@media (hover:none){.mdesc{display:block}}
-.soon .bub{background:repeating-conic-gradient(rgba(255,255,255,.12) 0 10deg,transparent 10deg 20deg);animation:none}
-.soon .inner{display:grid;place-items:center;font-size:44px;color:var(--muted)}
+.soon .bub{cursor:default}
+.soon .ring{background:repeating-conic-gradient(rgba(255,255,255,.13) 0 10deg,transparent 10deg 20deg)}
+.soon .face{display:grid;place-items:center;font-size:clamp(34px,9vw,46px)}
+.soon .float{animation:wob 3s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 .promo{width:100%;max-width:420px;margin-top:46px;border-radius:22px;overflow:hidden;text-align:left;background:linear-gradient(135deg,#2a1a4a,#3b1436);border:1.5px solid rgba(255,209,0,.45)}
 .promo .pi{display:flex;gap:12px;align-items:center;padding:12px 14px 8px}
 .promo .pi img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.8);transform:rotate(-4deg)}
@@ -73,11 +87,12 @@ h1 em{font-style:normal;color:var(--yellow)}
 <body>
 <div class="snow" id="snow"></div>
 <div class="wrap">
-  <div class="top"><a class="pill brand" href="../"><img src="../photos/logo-yellow.png" alt="">UA SMART QUIZ</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram @uasmartquiz</a></div>
+  <div class="top"><a class="pill brand" href="../"><img src="../photos/logo-yellow.png" alt="">UA SMART QUIZ</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram<span class="ig"> @uasmartquiz</span></a></div>
   <div class="kick">грай, поки чекаєш на квіз</div>
   <h1>Ігри <em>UA Smart Quiz</em></h1>
   <p class="sub">Кожна гра — окрема качка з характером. Один нік на всі ігри, а рекорди зберігаються, навіть коли ми міняємо святковий дизайн.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
+  <div class="hint">Торкнись кружечка — побачиш опис. <b>Двічі</b> або на назву — гра відкриється</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
   <p class="note">Ідеї для нової гри? Пишіть нам в <a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener" style="color:var(--purple2)">Instagram</a> 🎮</p>
@@ -92,23 +107,42 @@ const GAMES=[
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(){
   const acc=UASQ.account();
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
-  document.getElementById('menu').innerHTML=GAMES.map(g=>{const b=acc?UASQ.best(g.slug):0;return `
-    <a class="g" href="${g.slug}/">
-      <div class="bub"><div class="inner">
-        <img class="cov" src="${g.slug}/cover.jpg" alt="${g.title}" loading="lazy">
-        <div class="desc"><b>${g.title}</b>${g.desc}<span class="play">Грати →</span></div>
+  document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `
+    <div class="g" data-href="${g.slug}/">
+      <div class="bub" role="button" tabindex="0" aria-label="${esc(g.title)}: опис (двічі — відкрити гру)">
+        <div class="float"><div class="ring"></div>
+          <div class="stage"><div class="card">
+            <div class="face front"><img src="${g.slug}/cover.jpg" alt="" draggable="false"></div>
+            <div class="face back"><b>${esc(g.title)}</b><p>${esc(g.desc)}</p><a class="go" href="${g.slug}/">Грати →</a></div>
+          </div></div>
+          <img class="duckbadge" src="../photos/duck.png" alt="">
+          ${g.isNew?'<span class="newb">нова!</span>':''}
+        </div>
       </div>
-      <img class="duckbadge" src="../photos/duck.png" alt="">
-      ${g.isNew?'<span class="newb">нова!</span>':''}</div>
-      <div class="nm">${g.duck}</div><div class="tt">${g.title}</div>
+      <a class="name" href="${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title)}</div></a>
       <div class="best">${b?`твій рекорд: <b>${b}${g.unit}</b>`:''}</div>
-      <div class="mdesc">${g.desc}</div>
-    </a>`}).join('')+`<div class="g soon"><div class="bub"><div class="inner">🥚</div></div><div class="nm">хто ж це?</div><div class="tt">Скоро нова гра</div><div class="best">стежте в Instagram</div></div>`;
+    </div>`}).join('')+`<div class="g soon"><div class="bub" aria-hidden="true"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face">🥚</div></div></div></div></div><div class="name"><div class="nm">хто ж це?</div><div class="tt">Скоро нова гра</div></div><div class="best">стежте в Instagram</div></div>`;
 }
+/* Тап — перевернути (опис ↔ картинка); подвійний тап — відкрити гру; тап деінде — перевернути назад */
+let last={el:null,t:0};
+const unflipAll=except=>document.querySelectorAll('.g.flip').forEach(g=>{if(g!==except)g.classList.remove('flip')});
+document.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;                       // "Грати" / назва — звичайне посилання
+  const bub=e.target.closest('.g:not(.soon) .bub');
+  if(!bub){unflipAll();return}
+  const g=bub.closest('.g'),now=Date.now();
+  if(last.el===g&&now-last.t<380){last={el:null,t:0};location.href=g.dataset.href;return}
+  last={el:g,t:now};unflipAll(g);g.classList.toggle('flip');
+});
+document.addEventListener('dblclick',e=>{const g=e.target.closest('.g:not(.soon)');if(g&&e.target.closest('.bub'))location.href=g.dataset.href});
+document.addEventListener('keydown',e=>{const bub=e.target.closest&&e.target.closest('.bub');if(!bub)return;const g=bub.closest('.g');
+  if(e.key==='Enter'){location.href=g.dataset.href}else if(e.key===' '){e.preventDefault();unflipAll(g);g.classList.toggle('flip')}
+  else if(e.key==='Escape')unflipAll()});
 render();UASQ.refresh().then(render);
 </script>
 </body>
