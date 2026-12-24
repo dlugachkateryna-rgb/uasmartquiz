@@ -129,7 +129,7 @@ function render(){
           ${g.isNew?'<span class="newb">нова!</span>':''}
         </div>
       </div>
-      <a class="name" href="${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title)}</div></a>
+      <a class="name" href="${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title.replace(g.duck,"").trim())}</div></a>
       <div class="best">${b?`твій рекорд: <b>${b}${g.unit}</b>`:''}</div>
     </div>`}).join('')+`<div class="g soon"><div class="bub" aria-hidden="true"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face">🥚</div></div></div></div></div><div class="name"><div class="nm">хто ж це?</div><div class="tt">Скоро нова гра</div></div><div class="best">стежте в Instagram</div></div>`;
 }
