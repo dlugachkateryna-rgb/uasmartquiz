@@ -12,6 +12,7 @@
   var AGENTS = { uk: 'b7c085ef-1f2f-4618-a954-9b9675abb2f5', en: '767f3c30-a15e-446a-a9b2-e74478d26d03', he: 'e62f10b8-0a82-493c-81dc-b9640bc0d21c' };
   var GAME_ENDS = '2026-12-29T22:30:00+02:00'; // після цього часу запрошення на Новорічний квіз не показуються
   var QUIET_DAYS = 7, MAX_PER_VISIT = 3, GAP = 25000, SHOW_FOR = 16000, PLAY_MS = 180000, FORM_IDLE = 40000, POPUP_AFTER = 7000, POPUP_FOR = 25000;
+  var CLOUD_ON = 7500, CLOUD_OFF = 12500, CLOUD_FIRST = 2500; // повідомлення біля качки: 7,5 с видно, 12,5 с лише качка (понад 60% часу)
 
   var path = location.pathname, m = path.match(/^\/(en|he)(\/|$)/);
   var lang = m ? m[1] : 'uk', pre = m ? '/' + m[1] : '', rtl = lang === 'he';
@@ -108,7 +109,6 @@
     '.corp .btn{border-color:#ffd100}.party .btn{border-color:#fff}' +
     '.btn{position:fixed;z-index:870;bottom:calc(16px + var(--lift,0px) + var(--up,0px) + env(safe-area-inset-bottom));right:16px;width:60px;height:60px;border-radius:50%;border:2px solid var(--a);background:var(--l);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:bottom .35s,opacity .25s,transform .25s,border-color .4s;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 26px rgba(0,0,0,.5)}' +
     'img{transform:scaleX(-1)}.btn img{width:40px;height:auto;pointer-events:none}.btn:hover{transform:scale(1.06)}.btn:focus-visible,.c button:focus-visible,.c a:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '.badge{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;border-radius:13px;background:#14111c;border:2px solid var(--a);font-size:13px;line-height:22px;text-align:center}.badge:empty{display:none}' +
     '.off .btn,.dodge .btn,.pp .btn{opacity:0;pointer-events:none;transform:scale(.6)}.busy .btn{animation:bob .6s infinite alternate}' +
     '.c{position:relative;width:300px;max-width:100%;padding:14px 16px 14px;border-radius:20px;background:var(--g);border:1.5px solid var(--a);color:var(--t);box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:start}' +
     '.f{position:fixed;z-index:869;right:16px;bottom:calc(88px + var(--lift,0px) + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);animation:in .35s cubic-bezier(.2,.9,.3,1.2)}' +
@@ -116,8 +116,7 @@
     '.row{display:flex;gap:8px;flex-wrap:wrap}.row button,.row a{font:700 13.5px/1 Rubik,system-ui,Arial,sans-serif;min-height:40px;padding:0 15px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid var(--a);background:transparent;color:var(--t)}.row>:first-child{background:var(--a);color:var(--k)}' +
     '.x{position:absolute;top:4px;inset-inline-end:4px;width:36px;height:36px;border:0;background:none;color:var(--t);font-size:17px;cursor:pointer;border-radius:50%}' +
     '.inl{margin:14px auto;width:100%;max-width:420px;box-shadow:none}' +
-    '.badge.one{background:#ff2d55;border-color:#fff;color:#fff;font:700 14px/22px Rubik,Arial,sans-serif;animation:pop 2.4s infinite}' +
-    '.cl{position:fixed;z-index:868;right:90px;bottom:calc(14px + var(--lift,0px) + var(--up,0px) + env(safe-area-inset-bottom));max-width:min(270px,calc(100vw - 104px));background:var(--g);color:var(--t);border:1.5px solid var(--a);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:in .35s cubic-bezier(.2,.9,.3,1.2)}' +
+    '.cl{position:fixed;z-index:868;right:90px;bottom:calc(14px + var(--lift,0px) + var(--up,0px) + env(safe-area-inset-bottom));max-width:min(270px,calc(100vw - 104px));background:var(--g);color:var(--t);border:1.5px solid var(--a);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform-origin:100% 80%;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.4),visibility .3s}.cl.out{opacity:0;transform:scale(.6) translateX(20px);visibility:hidden;pointer-events:none}' +
     '.cl:after{content:"";position:absolute;right:-8px;bottom:20px;width:13px;height:13px;background:inherit;border:solid var(--a);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}' +
     '.go{display:block;width:100%;border:0;background:none;color:inherit;font:500 14px/1.35 Rubik,system-ui,Arial,sans-serif;text-align:start;padding:10px 14px 11px;padding-inline-end:32px;cursor:pointer}.go span{display:inline-block;margin-top:7px;background:var(--a);color:var(--k);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}' +
     '.go:hover span{text-decoration:underline}.go:focus-visible,.p button:focus-visible,.p a:focus-visible{outline:3px solid #fff;outline-offset:2px}.cl .x{width:30px;height:30px;top:2px;inset-inline-end:2px;font-size:14px}' +
@@ -126,7 +125,6 @@
     '.ph{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(100deg,#2a1650,#4a1f6e 60%,#7a2a72);color:#fff}.ph img{width:44px;height:auto}.ph b{display:block;font-size:16px}.ph small{font-size:12.5px;opacity:.85}.p .x{color:#fff;top:8px;inset-inline-end:8px}' +
     '.pb{padding:16px}.m{background:#231c36;border-radius:18px;border-end-start-radius:4px;padding:12px 14px;font-size:15px;line-height:1.42;margin-bottom:12px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch>*{font:600 13.5px/1 Rubik,system-ui,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(167,139,250,.55);background:rgba(139,92,246,.2);color:#ede6ff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.ch>:first-child{background:#ffd100;color:#131313;border-color:#ffd100}' +
     '.in{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;min-height:46px;padding:0 16px;border-radius:16px;border:1.5px solid #4a3e68;background:#1f1a2d;color:#b0a7c8;font:400 14.5px Rubik,system-ui,Arial,sans-serif;cursor:text}.in i{font-style:normal;color:#ffd100;font-size:18px}' +
-    '@keyframes pop{0%,82%,100%{transform:none}88%{transform:scale(1.25)}94%{transform:scale(.95)}}' +
     '@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes bob{to{transform:translateY(-5px)}}' +
     '@media(max-width:640px){.btn{width:54px;height:54px;right:12px;bottom:calc(12px + var(--lift,0px) + var(--up,0px) + env(safe-area-inset-bottom))}.btn img{width:35px}.f{right:12px;bottom:calc(76px + var(--lift,0px) + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.cl{right:78px;bottom:calc(10px + var(--lift,0px) + var(--up,0px) + env(safe-area-inset-bottom));max-width:calc(100vw - 92px)}.go{font-size:13.5px}.p{right:12px;bottom:calc(12px + var(--lift,0px) + env(safe-area-inset-bottom))}}' +
     '@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}';
@@ -134,7 +132,7 @@
   function shadow(host) { var s = host.attachShadow({ mode: 'open' }), st = el('style'); st.textContent = CSS; s.appendChild(st); return s; }
   var host = el('div'); host.id = 'usq-widget'; var sh = shadow(host), root = el('div', 'r duck' + (rtl ? ' rtl' : '')); root.dir = rtl ? 'rtl' : 'ltr'; root.lang = lang; sh.appendChild(root);
   var btn = el('button', 'btn'); btn.type = 'button'; btn.setAttribute('aria-label', t(UI.open));
-  var im = el('img'); im.src = '/photos/duck.png'; im.alt = ''; var badge = el('span', 'badge'); btn.appendChild(im); btn.appendChild(badge);
+  var im = el('img'); im.src = '/photos/duck.png'; im.alt = ''; btn.appendChild(im);
   btn.addEventListener('click', function () { openChat('chat'); });
   btn.addEventListener('pointerenter', load);
   var cloud = null, ctx = '';
@@ -144,13 +142,19 @@
     var c = CLOUDS[id] || CLOUDS.home; if (id === ctx) return; ctx = id;
     root.className = root.className.replace(/\b(ny|corp|party|theme|online|duck)\b/, c[0]);
     if (cloud) { cloud.remove(); cloud = null; }
-    if (cloudOff()) { badge.className = 'badge'; badge.textContent = c[1]; return; }
-    badge.className = 'badge one'; badge.textContent = '1';
-    cloud = el('div', 'cl'); var g = el('button', 'go', c[1] + ' ' + t(c[2])); g.type = 'button'; g.appendChild(el('br')); g.appendChild(el('span', '', t(c[3])));
+    if (cloudOff()) return;
+    cloud = el('div', 'cl out'); var g = el('button', 'go', c[1] + ' ' + t(c[2])); g.type = 'button'; g.appendChild(el('br')); g.appendChild(el('span', '', t(c[3])));
     g.addEventListener('click', function () { openChat(c[4] || 'chat'); });
     var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', t(UI.close));
-    x.addEventListener('click', function () { if (!demo) Lo.set('cloud', Date.now() + QUIET_DAYS * 864e5); hush(); var i = ctx; ctx = ''; if (demo) { cloud.remove(); cloud = null; ctx = i; badge.className = 'badge'; badge.textContent = c[1]; } else mood(i); });
-    cloud.appendChild(g); cloud.appendChild(x); root.appendChild(cloud); arrange();
+    x.addEventListener('click', function () { if (!demo) Lo.set('cloud', Date.now() + QUIET_DAYS * 864e5); hush(); var i = ctx; ctx = ''; if (demo) { cloud.remove(); cloud = null; ctx = i; } else mood(i); });
+    cloud.appendChild(g); cloud.appendChild(x); root.appendChild(cloud); arrange(); pulse();
+  }
+  /* один ритм на весь візит, тож перехід між сторінками не додає зайвих повідомлень */
+  var beat = Number(S.get('beat') || 0); if (!beat) { beat = Date.now() + CLOUD_FIRST; S.set('beat', beat); }
+  function pulse() {
+    if (!cloud) return;
+    var d = Date.now() - beat, on = d >= 0 && d % (CLOUD_ON + CLOUD_OFF) < CLOUD_ON;
+    cloud.classList.toggle('out', !on && !cloud.matches(':hover,:focus-within'));
   }
   /* вікно, що відкривається саме: малюємо його одразу, а справжній чат Dscope вантажиться після натискання */
   function popup() {
@@ -283,7 +287,7 @@
 
   function start() {
     document.body.appendChild(host); if (page !== 'play') root.appendChild(btn);
-    tick(); arrange(); setInterval(tick, 1000);
+    tick(); arrange(); setInterval(tick, 1000); setInterval(pulse, 250);
     addEventListener('scroll', arrange, { passive: true }); addEventListener('resize', arrange);
     document.addEventListener('click', function () { setTimeout(arrange, 350); }, true);
     if (page !== 'play') { var idle = function () { setTimeout(load, 300); }; // раніше завантажений Dscope відкриває чат одразу після натискання
