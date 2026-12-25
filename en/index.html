@@ -679,6 +679,7 @@ nav .btn-reg{background:var(--yellow);color:#131313}
 .rainduck{position:fixed;z-index:9996;pointer-events:none;top:-60px;animation:rain linear forwards}
 @keyframes rain{to{transform:translateY(115vh) rotate(360deg)}}
 #about .team-in-about{position:relative;margin-top:90px}
+.quizbox #qtext{font-size:clamp(17px,2.1vw,22px);line-height:1.45}
 </style>
 </head>
 <body>
@@ -705,6 +706,9 @@ nav .btn-reg{background:var(--yellow);color:#131313}
     <a href="/en/#contact">Contacts</a>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
+    
+    
+    
     
     
     
@@ -1219,16 +1223,16 @@ addEventListener('keydown',e=>{
 
 // ---------- mini quiz ----------
 const QUESTIONS=[
-  {q:'Who is the UA Smart Quiz mascot?',a:['A yellow duck','An owl in glasses','A smart hedgehog','An intellectual cat'],c:0,
-   fb:['Quack! Of course, the duck!','No-no, we\'re serious — it\'s the duck!']},
-  {q:'How many people are usually in a quiz team?',a:['1-2','6-12','20-30','As many as fit at the table'],c:1,
-   fb:['Exactly! 6–12 is the perfect flock!','Almost! It\'s best to play with 6–12.']},
-  {q:'What is NOT part of our quizzes?',a:['Music rounds','Video challenges','Boredom','Prizes for the winners'],c:2,
-   fb:['100%! Boredom is against the law here.','Tricky question! There\'s definitely no boredom here!']},
-  {q:'What languages do we play in?',a:['Only Ukrainian','Ukrainian, English, Hebrew','Sign language','Duck (quack-quack)'],c:1,
-   fb:['Yes! Although we understand quack-quack too','Actually — Ukrainian, English and Hebrew!']},
-  {q:'What does it take to win a quiz?',a:['Being a genius','Having Google in your pocket','Team + drive + a bit of logic','Bribing the host with ducks'],c:2,
-   fb:['Exactly! The main thing is the team and the mood!','No, you can\'t bribe the host with ducks! Team and drive!']},
+  {q:'One way to test whether a woman was a witch was weighing her: it was believed that a woman weighing more than 50 kg could not DO THIS. What is it?',a:['Swim','Fly on a broomstick','Brew potions','Walk on water'],c:1,
+   fb:['Yes! A heavy witch won\'t take off on a broom 🧹','No — fly on a broomstick! Medieval logic 🧹']},
+  {q:'Planning to assassinate US President James Garfield, Charles Guiteau bought a revolver with an ivory handle. He was sure the weapon would end up in ONE OF THESE PLACES, so it had to look good. What place is it?',a:['Pawnshop','Bank','Museum','Court'],c:2,
+   fb:['Exactly, a museum! He was thinking of it as an “exhibit”.','No — a museum! Guiteau cared how the gun would look on display.']},
+  {q:'In Ukrainian, THIS short word means both a stage of a competition and an animal, the last of which died in 1627. Name IT.',a:['Tur','Biy','Lev','Raund'],c:0,
+   fb:['Yes! “Tur” is both a round and the extinct aurochs.','No — “tur”! The last aurochs died in Poland in 1627.']},
+  {q:'In 1932 the Australian government sent soldiers with machine guns against an invasion of THESE birds that were destroying crops. The birds won. Which birds?',a:['Kangaroos','Cockatoos','Emus','Seagulls'],c:2,
+   fb:['Yes! The “Great Emu War” — and the emus won.','No — emus! It was the “Great Emu War”.']},
+  {q:'In 1611 Kepler gave his patron a treatise “about nothing”: Latin nix sounds almost like German Nichts (“nothing”). In it he explained why SHE always has six points. Name HER.',a:['A star','A snowflake','A flower','A honeycomb'],c:1,
+   fb:['Yes! A snowflake — and a New Year mood ❄️','No — a snowflake! Nix is Latin for “snow” ❄️']},
 ];
 let qi=0,score=0;
 const qtext=document.getElementById('qtext'),qans=document.getElementById('qanswers'),

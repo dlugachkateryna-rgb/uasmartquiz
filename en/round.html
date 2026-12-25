@@ -92,6 +92,7 @@ section{padding:40px 5vw 100px;position:relative;max-width:1300px;margin:0 auto}
 .type{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px 18px;
   text-align:center;transition:transform .35s,border-color .35s}
 .type:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--yellow)}
+.type .ic.ice{font-size:34px;line-height:42px;text-align:center}
 .type .ic{display:block;width:42px;height:42px;margin:0 auto 12px;color:var(--yellow)}
 .type .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .type h3{font-size:15.5px;margin-bottom:6px}
@@ -187,6 +188,9 @@ footer .script{color:var(--yellow);font-size:24px;display:block;margin-bottom:8p
     
     
     
+    
+    
+    
     <a class="langsw" href="/round.html" hreflang="uk" title="Українська" aria-label="Українська" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true"><rect width="60" height="20" fill="#0057B7"/><rect y="20" width="60" height="20" fill="#FFD700"/></svg></a>
     <a class="btn btn-yellow" style="padding:12px 24px;font-size:14px" href="/en//index.html#contact">Book a quiz</a>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -207,31 +211,19 @@ footer .script{color:var(--yellow);font-size:24px;display:block;margin-bottom:8p
   <span class="scribble" style="top:52%;right:7%;transform:rotate(6deg)">can you guess?</span>
   <span class="sec-label">how does it work?</span>
   <h1 class="sec-title">Get a taste <em>of a quiz</em></h1>
-  <p class="sub">We've put together questions from different rounds of our game — music, visuals, logic and general knowledge. It's a little tasting set: try it and feel the atmosphere of a real quiz.</p>
+  <p class="sub">We've put together questions from different rounds of our game — pronoun questions, “odd one out”, “who am I?”, “true or false” and general knowledge. It's a little tasting set: try it and feel the atmosphere of a real quiz.</p>
 </header>
 
 <section style="padding-top:30px">
   <div class="types reveal">
-    <div class="type">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2.2V16"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg></span>
-      <h3>Music</h3>
-      <p>Guess the track from the intro, finish the line or recognise the cover</p>
-    </div>
-    <div class="type">
-      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="9.5" width="17" height="9.5" rx="1.8"/><path d="M4.5 9.5 6 5l14.5 2.2-1 2.3"/><path d="M9.2 5.5l1.4 3.4M13.8 6.2l1.4 3.2"/></svg></span>
-      <h3>Visual</h3>
-      <p>A movie frame, a logo turned upside down or a celebrity as a child</p>
-    </div>
-    <div class="type">
-      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.4 3.4v1.6"/><circle cx="12" cy="17.4" r=".7" fill="currentColor"/></svg></span>
-      <h3>Logic</h3>
-      <p>Riddles, rebuses and brain teasers — no googling</p>
-    </div>
-    <div class="type">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5h5L8 22l8.5-11.5h-5z"/></svg></span>
-      <h3>Fun challenge</h3>
-      <p>Speed tasks: draw it, show it, guess it</p>
-    </div>
+    <div class="type"><span class="ic ice">🔍</span><h3>Pronoun question</h3><p>The key word is replaced with HE, IT or X — work it out from the clues in the text</p></div>
+    <div class="type"><span class="ic ice">🧩</span><h3>Odd one out</h3><p>Four options: find the one that doesn't fit and explain why</p></div>
+    <div class="type"><span class="ic ice">🎭</span><h3>Who am I?</h3><p>A famous person is described through their birthday, hints at their name and facts</p></div>
+    <div class="type"><span class="ic ice">🕵️</span><h3>True or false</h3><p>An incredible story: real or made up? Often the most absurd one turns out to be true</p></div>
+    <div class="type"><span class="ic ice">🔗</span><h3>Hidden theme</h3><p>All seven answers in a round are linked by one hidden theme — guessing it earns +3 points</p></div>
+    <div class="type"><span class="ic ice">🎬</span><h3>Movie by its objects</h3><p>Only items and pieces of costume from a film appear on screen — name the film</p></div>
+    <div class="type"><span class="ic ice">📜</span><h3>Officialese</h3><p>A famous proverb retold in dry bureaucratic language — find the original</p></div>
+    <div class="type"><span class="ic ice">🎵</span><h3>Music finale</h3><p>A song played backwards, in another genre, just the rhythm or a “broken” translation</p></div>
   </div>
 
   <div class="stage reveal">
@@ -264,7 +256,7 @@ footer .script{color:var(--yellow);font-size:24px;display:block;margin-bottom:8p
 
   <div class="flow reveal">
     <div class="fstep"><div class="n">1</div><h3>You gather a team</h3><p>2 to 12 people at a table. Come up with a name — and it goes on the leaderboard.</p></div>
-    <div class="fstep"><div class="n">2</div><h3>7 rounds of play</h3><p>Music, visuals, logic and fun challenges. The format changes every 15 minutes.</p></div>
+    <div class="fstep"><div class="n">2</div><h3>7 rounds of 7 questions</h3><p>The first round is a warm-up, the last is always music. Every round starts with the rules and an example.</p></div>
     <div class="fstep"><div class="n">3</div><h3>You hand in answer sheets</h3><p>After each round the host goes through the answers — with explanations and jokes.</p></div>
     <div class="fstep"><div class="n">4</div><h3>Awards</h3><p>The top places get gifts from our sponsors. And everyone leaves happy.</p></div>
   </div>
@@ -295,34 +287,46 @@ const ROUND_NAME = 'Tasting set';
 
 const QUESTIONS = [
   {
-    q: 'Which country gave the USA the Statue of Liberty?',
-    opts: ['United Kingdom','France','Italy','Spain'],
+    q: 'In 1792 Duke Ferdinand of Brunswick asked in his will for IT to be fitted with a window and ventilation. And in one Korean horror film IT flies. Name IT.',
+    opts: ['A carriage','A coffin','A tower','A cage'],
     c: 1,
-    why: 'The statue was a gift from <b>France</b> in 1886 for the centennial of US independence. Its frame was designed by Gustave Eiffel — the same man behind the tower.'
+    why: '<b>A coffin.</b> This is a classic pronoun question: the key word is hidden behind “IT”, and the clues in the text help you recover it.'
   },
   {
-    q: 'How many strings does a classical guitar have?',
-    opts: ['4','6','7','12'],
-    c: 1,
-    why: 'A classical guitar has <b>6</b> strings. There are 7-string and 12-string versions too — but those are different instruments.'
-  },
-  {
-    q: 'Who wrote the novel “The Hunters and the Hunted” (“Tyhrolovy”)?',
-    opts: ['Ivan Bahrianyi','Valerian Pidmohylnyi','Mykola Khvylovyi','Yurii Yanovskyi'],
+    q: 'Find the odd one out: Freddy Krueger, Ghostface, Michael Myers, Jason Voorhees.',
+    opts: ['Freddy Krueger','Ghostface','Michael Myers','Jason Voorhees'],
     c: 0,
-    why: '<b>Ivan Bahrianyi</b> wrote “Tyhrolovy” in 1944. The novel about an escape from the Gulag became one of the most popular Ukrainian adventure books.'
+    why: '<b>Freddy Krueger</b> is the only one who doesn\'t hide his face behind a mask. In “Odd one out” you only score for the right reasoning.'
   },
   {
-    q: 'Which of these is NOT a programming language?',
-    opts: ['Python','Rust','Cobra','Anaconda'],
-    c: 3,
-    why: '<b>Anaconda</b> is not a language but a Python distribution for data science. Cobra, on the other hand, really exists as a programming language.'
+    q: 'He\'s a British actor, born on 13 January 1977. His surname hints that he was born “to flower”, but he prefers adventure: once he was ready to cross the world for a single ring, and later swapped dry land for life at sea. Who is he?',
+    opts: ['Elijah Wood','Orlando Bloom','Jude Law','Ewan McGregor'],
+    c: 1,
+    why: '<b>Orlando Bloom</b>: bloom means “to flower”. The ring is “The Lord of the Rings”, the sea is “Pirates of the Caribbean”.'
   },
   {
-    q: 'Which city has the world\'s largest Rolex clock?',
-    opts: ['Geneva','Tokyo','Dubai','New York'],
+    q: 'True or false? CIA surgeons implanted a microphone in a live cat\'s ear, a transmitter under its skin and an antenna in its tail to spy on Soviet diplomats.',
+    opts: ['True','False'],
+    c: 0,
+    why: '<b>True.</b> Project Acoustic Kitty cost about 20 million dollars, but on its very first mission the cat was hit by a taxi.'
+  },
+  {
+    q: 'This chocolate bar was named after the Mars family\'s favourite horse, and the word means a kind of laugh or snort. Which bar is it?',
+    opts: ['Mars','Twix','Snickers','Bounty'],
     c: 2,
-    why: 'In <b>Dubai</b>, on the Rolex Tower in the Deira district. Although the most famous Rolex ad is, of course, the clock in Times Square.'
+    why: '<b>Snickers</b> — that was the Mars family\'s horse\'s name, and to snicker means to giggle or snort.'
+  },
+  {
+    q: 'THESE animals have three hearts and blue blood, and most of their neurons are in their limbs. Name THEM.',
+    opts: ['Jellyfish','Starfish','Octopuses','Firefly squid'],
+    c: 2,
+    why: '<b>Octopuses.</b> Two hearts pump blood through the gills, the third through the whole body, and they largely “think” with their arms.'
+  },
+  {
+    q: 'THIS country\'s football team won silver at its first two major tournaments, the 1928 Olympics and the 1930 World Cup. Quite logical, if you remember what its name means.',
+    opts: ['Uruguay','Brazil','Argentina','Chile'],
+    c: 2,
+    why: '<b>Argentina</b> — from Latin argentum, “silver”.'
   }
 ];
 
