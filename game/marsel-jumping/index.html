@@ -279,7 +279,7 @@ function start(){reset();state='play';show(null);$('hud').style.display='flex';$
 function pause(on){if(state==='play'&&on){state='pause';show('ovPause')}else if(state==='pause'&&!on){state='play';show(null);last=performance.now()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 
-addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='Escape'||e.key==='p')pause(state==='play');if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;keys[e.key]=true;if(e.key==='Escape'||e.key==='p')pause(state==='play');if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key]=false);
 function tdir(e){const r=cv.getBoundingClientRect();let d=0;for(const t of e.touches){d+= (t.clientX-r.left)<r.width/2?-1:1}touchDir=Math.sign(d)}
 cv.addEventListener('touchstart',e=>{tdir(e);e.preventDefault()},{passive:false});

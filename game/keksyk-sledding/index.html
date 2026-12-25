@@ -305,7 +305,7 @@ function spawnRow(y){
   else if(r<.52&&dist>800)objs.push({t:'ramp',x:gapX+gapW/2,y,used:false});
   else if(r<.62)objs.push({t:'flags',x:gapX+gapW/2,y,w:Math.min(gapW-20,80),done:false});
 }
-addEventListener('keydown',e=>{if(['ArrowLeft','KeyA'].includes(e.code)){keyDir=-1;e.preventDefault()}if(['ArrowRight','KeyD'].includes(e.code)){keyDir=1;e.preventDefault()}if(e.key==='Escape'||e.key==='p')pause(state==='play')});
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(['ArrowLeft','KeyA'].includes(e.code)){keyDir=-1;e.preventDefault()}if(['ArrowRight','KeyD'].includes(e.code)){keyDir=1;e.preventDefault()}if(e.key==='Escape'||e.key==='p')pause(state==='play')});
 addEventListener('keyup',e=>{if((['ArrowLeft','KeyA'].includes(e.code)&&keyDir<0)||(['ArrowRight','KeyD'].includes(e.code)&&keyDir>0))keyDir=0});
 function ptr(e){const r=cv.getBoundingClientRect();targetX=(e.clientX-r.left)/scale}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ptr(e)});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')ptr(e)});

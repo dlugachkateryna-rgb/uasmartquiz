@@ -436,7 +436,7 @@ function act(dir){
   }else if(dir==='U'){if(P.ground&&jetT<=0){P.vy=JV;P.ground=false;P.slide=0;P.sq=-.5;puff(P.x,P.y,6)}}
   else if(dir==='D'){if(jetT>0)return;if(!P.ground){P.vy=-13;P.fast=true;P.slideQ=true}else if(P.slide<=0){P.slide=SLIDE_T;P.sq=.4;if(groundAt(P.x)<.01)splash(P.x,0,10)}}
 }
-addEventListener('keydown',e=>{const k=e.key;
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key;
   if(['ArrowLeft','a','A','ф','Ф'].includes(k))act('L');else if(['ArrowRight','d','D','в','В'].includes(k))act('R');
   else if(['ArrowUp','w','W','ц','Ц',' '].includes(k)){act('U');if(k===' ')e.preventDefault()}
   else if(['ArrowDown','s','S','і','І'].includes(k))act('D');

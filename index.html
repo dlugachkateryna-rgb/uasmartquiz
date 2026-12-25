@@ -267,6 +267,20 @@ h2.sec-title em{font-style:normal;color:var(--purple2)}
   font-family:'Caveat';font-size:22px;color:var(--yellow);transform:rotate(3deg)}
 .card:hover .tag-badge{transform:rotate(-6deg) scale(1.15)}
 
+/* services cards (expanded) */
+.cards.svc .card{height:auto;display:flex;flex-direction:column;background:#16121f;border:1px solid rgba(255,255,255,.08)}
+.cards.svc .cimg{position:relative;height:200px;overflow:hidden;flex:none}
+.cards.svc .cimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.cards.svc .cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(20,17,28,.95))}
+.cards.svc .cbody{padding:4px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cards.svc .cbody p{font-size:14.5px;color:#d9d3ea;line-height:1.55}
+.cards.svc ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin:2px 0 4px}
+.cards.svc li{position:relative;padding-left:24px;font-size:14px;color:#efeaf8;line-height:1.4}
+.cards.svc li::before{content:"";position:absolute;left:2px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--yellow);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.cards.svc .cmore{margin-top:auto;align-self:flex-start;font-weight:700;font-size:14px;color:var(--yellow);text-decoration:none;border-bottom:2px solid rgba(255,209,0,.35);padding-bottom:2px}
+.cards.svc .cmore:hover{border-color:var(--yellow)}
+@media(min-width:1051px){.cards.svc{grid-template-columns:repeat(4,1fr)}}
+
 /* why */
 .why-grid{
   display:grid;grid-template-columns:repeat(6,1fr);gap:18px;
@@ -783,26 +797,22 @@ nav .btn-reg{background:var(--yellow);color:#131313}
   <span class="scribble" data-sp="2" style="top:6%;right:3%;transform:rotate(-7deg)">а ти вже грав?</span>
   <span class="sec-label">що ми робимо?</span>
   <h2 class="sec-title">Формати <em>на будь-який смак</em></h2>
-  <div class="cards">
+  <div class="cards svc">
     <div class="card reveal" style="--tilt:-2deg">
-      <img src="photos/costumes.jpg" alt="Тематичний квіз у костюмах">
-      <span class="tag-badge">теми!</span>
-      <div class="ov"><h3>Тематичні квізи</h3><p>Хелловін, 90-ті, Кіно, Великий Гетсбі, Піжамна вечірка - щоразу нова тема та вайб.</p></div>
+      <div class="cimg"><img src="photos/costumes.jpg" alt="Тематичний квіз у костюмах" loading="lazy"><span class="tag-badge">теми!</span></div>
+      <div class="cbody"><h3>Тематичні квізи</h3><p>Хелловін, 90-ті, кіно, Великий Гетсбі, піжамна вечірка чи Новий рік — щоразу нова тема. Питання, музика й завдання зроблені під неї, тож вечір має свій вайб від першого до останнього раунду.</p><ul><li>7 раундів у стилі теми</li><li>музичні та відео-челенджі</li><li>костюми й дрес-код — за бажанням</li><li>призи для переможців</li></ul><a class="cmore" href="#contact">Замовити →</a></div>
     </div>
     <div class="card reveal" style="--tilt:1.6deg">
-      <img src="photos/winners.jpg" alt="Корпоративний квіз">
-      <span class="tag-badge">тімбілдинг</span>
-      <div class="ov"><h3>Корпоративи</h3><p>Тімбілдинг із гумором та викликом. Команда, що грає разом - працює разом.</p></div>
+      <div class="cimg"><img src="photos/winners.jpg" alt="Корпоративний квіз" loading="lazy"><span class="tag-badge">тімбілдинг</span></div>
+      <div class="cbody"><h3>Корпоративи</h3><p>Тімбілдинг із гумором і викликом: колеги змішуються в команди, змагаються й краще пізнають одне одного. Команда, що грає разом, — працює разом.</p><ul><li>питання про вашу компанію чи галузь</li><li>ведучий і повний супровід гри</li><li>в офісі, ресторані або онлайн</li><li>для невеликих і великих команд</li></ul><a class="cmore" href="#contact">Замовити →</a></div>
     </div>
     <div class="card reveal" style="--tilt:-1.4deg">
-      <img src="photos/sparklers.jpg" alt="Приватний івент з бенгальськими вогнями">
-      <span class="tag-badge">свято!</span>
-      <div class="ov"><h3>Приватні івенти</h3><p>Дні народження, зустрічі спільнот - свято, яке запам'ятається всім гостям.</p></div>
+      <div class="cimg"><img src="photos/sparklers.jpg" alt="Приватний івент з бенгальськими вогнями" loading="lazy"><span class="tag-badge">свято!</span></div>
+      <div class="cbody"><h3>Приватні івенти</h3><p>День народження, зустріч друзів чи спільноти — квіз стає головною розвагою вечора, яку згадують ще довго. Підлаштуємо гру під ваших гостей і привід.</p><ul><li>раунд про винуватця свята</li><li>формат під вашу кількість гостей</li><li>вдома, у ресторані чи на природі</li><li>святкова атмосфера й музика</li></ul><a class="cmore" href="#contact">Замовити →</a></div>
     </div>
     <div class="card reveal" style="--tilt:2deg">
-      <img src="photos/online-tv.jpg" alt="Онлайн міні-ігри">
-      <span class="tag-badge">онлайн</span>
-      <div class="ov"><h3>Онлайн міні-ігри</h3><p>Для соцмереж або Zoom-івентів. Гібридні та віддалені команди - теж граємо!</p></div>
+      <div class="cimg"><img src="photos/online-tv.jpg" alt="Онлайн міні-ігри" loading="lazy"><span class="tag-badge">онлайн</span></div>
+      <div class="cbody"><h3>Онлайн міні-ігри</h3><p>Для Zoom-івентів, соцмереж і команд, які працюють віддалено. Граємо через екран, тож відстань не заважає змагатися й сміятися разом.</p><ul><li>у Zoom чи іншій платформі</li><li>для гібридних і віддалених команд</li><li>міні-ігри для сторіс і соцмереж</li><li>короткі або повні формати</li></ul><a class="cmore" href="#contact">Замовити →</a></div>
     </div>
   </div>
 </section>

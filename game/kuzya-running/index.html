@@ -269,7 +269,7 @@ function jump(){
   if(state!=='play')return;
   if(P.onGnd){P.vy=JUMP;P.onGnd=false;P.squash=-.6;burst(P.x+P.w/2,GY,'#ffffff',8);holdJump=true;}
 }
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;
   if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump();}
   if(e.key==='Escape'||e.key==='p')pause(state==='play');
 });

@@ -354,7 +354,7 @@ function submitGuess(){
   },5*170+260);
 }
 $('kb').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)press(b.dataset.k)});
-addEventListener('keydown',e=>{if(!$('scrPlay').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(!$('scrPlay').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Enter'){e.preventDefault();press('enter');return}if(e.key==='Backspace'){e.preventDefault();press('back');return}
   const k=(e.key||'').toLowerCase();if(UA_LET.has(k)){press(k);return}if(CODE2UA[e.code]){press(CODE2UA[e.code])}});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
