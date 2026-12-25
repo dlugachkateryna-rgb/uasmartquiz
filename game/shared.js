@@ -6,18 +6,20 @@
    • сезонна тема — змінюється ТУТ для всіх ігор, рекорди лишаються
    ============================================================ */
 (function () {
+  const EN = /^\/en(\/|$)/.test(location.pathname);
+  const T = (uk, en) => (EN ? en : uk);
   const SB_URL = "https://wfpiihtcifwghdkulmpo.supabase.co";
   const SB_KEY = "sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp"; // публічний ключ (безпечно для браузера)
 
   /* ---------- СЕЗОН / СВЯТО: міняємо тут ----------
      'newyear' | 'spring' | 'summer' | 'autumn' | 'halloween' ... (ігри малюють декор під id) */
-  const SEASON = { id: "newyear", label: "новорічна" };
+  const SEASON = { id: "newyear", label: T("новорічна", "New Year") };
 
   /* ---------- НАЙБЛИЖЧИЙ КВІЗ: міняємо тут ---------- */
   const NEXT_QUIZ = {
-    title: "Новорічний квіз",
+    title: T("Новорічний квіз", "New Year Quiz"),
     when: "29.12 · 19:00",
-    place: "Тель-Авів, «Sho?»",
+    place: T("Тель-Авів, «Sho?»", "Tel Aviv, “Sho?”"),
     photo: "photos/ny-4.jpg",          // шлях від кореня сайту
     url: "register/",                  // шлях від кореня сайту
     hideAfter: "2026-12-29T22:30:00+02:00"
@@ -85,7 +87,7 @@
     },
     renderPromo() {
       const q = NEXT_QUIZ;
-      const html = `<div class="pi"><img src="${ROOT + q.photo}" alt=""><div><div class="pk">найближчий квіз</div><div class="pt">${q.title}</div><div class="pd">${q.when} · ${q.place}</div></div></div><a class="pb" href="${ROOT + q.url}">Зареєструватися →</a>`;
+      const html = `<div class="pi"><img src="${ROOT + q.photo}" alt=""><div><div class="pk">${T("найближчий квіз","next quiz")}</div><div class="pt">${q.title}</div><div class="pd">${q.when} · ${q.place}</div></div></div><a class="pb" href="${ROOT + (EN ? "en/" : "") + q.url}">${T("Зареєструватися →","Sign up →")}</a>`;
       const expired = q.hideAfter && Date.now() > new Date(q.hideAfter).getTime();
       document.querySelectorAll("[data-promo]").forEach(el => { el.innerHTML = html; el.classList.toggle("hidden", !!expired); });
     }
@@ -115,16 +117,16 @@
 .idea-ok{text-align:center;padding:10px 0}.idea-ok img{width:70px}.idea-err{color:#ff8a8a;font-size:13px;min-height:16px;margin:-4px 0 8px}`;
       document.head.appendChild(st);
     }
-    slots.forEach(s => { if (!s.dataset.ready) { s.dataset.ready = 1; s.innerHTML = '<button type="button" class="idea-btn">💡 Запропонувати гру</button>'; s.querySelector("button").onclick = open; } });
+    slots.forEach(s => { if (!s.dataset.ready) { s.dataset.ready = 1; s.innerHTML = '<button type="button" class="idea-btn">' + T('💡 Запропонувати гру','💡 Suggest a game') + '</button>'; s.querySelector("button").onclick = open; } });
     let ov = document.getElementById("uasq-idea"), fromLabel = "";
     UASQ.openIdea = (from) => { fromLabel = from || ""; open(); };
     function open() {
       if (!ov) {
         ov = document.createElement("div"); ov.id = "uasq-idea"; ov.className = "idea-ov";
-        ov.innerHTML = `<div class="idea-box" role="dialog" aria-label="Запропонувати гру"><div class="idea-form"><h3>Яку гру додати? 🎮</h3><p>Опиши ідею — ми прочитаємо кожну. Можливо, наступна качка буде твоєю!</p>
-<textarea maxlength="700" placeholder="Наприклад: качка ловить сніжинки, вікторина про Україну, гонки на санчатах…"></textarea>
-<input maxlength="40" placeholder="Твій нік або ім'я (необов'язково)"><div class="idea-err"></div>
-<div class="idea-row"><button type="button" class="idea-cancel">Скасувати</button><button type="button" class="idea-send">Надіслати</button></div></div></div>`;
+        ov.innerHTML = `<div class="idea-box" role="dialog" aria-label="${T("Запропонувати гру","Suggest a game")}"><div class="idea-form"><h3>${T("Яку гру додати? 🎮","Which game should we add? 🎮")}</h3><p>${T("Опиши ідею — ми прочитаємо кожну. Можливо, наступна качка буде твоєю!","Describe your idea — we read every one. Maybe the next duck will be yours!")}</p>
+<textarea maxlength="700" placeholder="${T("Наприклад: качка ловить сніжинки, вікторина про Україну, гонки на санчатах…","For example: a duck catching snowflakes, a quiz about Ukraine, sled races…")}"></textarea>
+<input maxlength="40" placeholder="${T("Твій нік або ім'я (необов'язково)","Your nickname or name (optional)")}"><div class="idea-err"></div>
+<div class="idea-row"><button type="button" class="idea-cancel">${T("Скасувати","Cancel")}</button><button type="button" class="idea-send">${T("Надіслати","Send")}</button></div></div></div>`;
         document.body.appendChild(ov);
         ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("on"); });
         const ta0 = ov.querySelector("textarea");
@@ -136,13 +138,13 @@
         ov.querySelector(".idea-cancel").onclick = () => ov.classList.remove("on");
         ov.querySelector(".idea-send").onclick = async () => {
           const ta = ov.querySelector("textarea"), nm = ov.querySelector("input"), er = ov.querySelector(".idea-err"), btn = ov.querySelector(".idea-send");
-          const text = ta.value.trim(); if (text.length < 3) { er.textContent = "Напиши хоча б кілька слів 🙂"; ta.focus(); return; }
-          btn.disabled = true; btn.textContent = "Надсилаємо…"; er.textContent = "";
+          const text = ta.value.trim(); if (text.length < 3) { er.textContent = T("Напиши хоча б кілька слів 🙂","Write at least a few words 🙂"); ta.focus(); return; }
+          btn.disabled = true; btn.textContent = T("Надсилаємо…","Sending…"); er.textContent = "";
           try {
             await UASQ.sendIdea(text, nm.value.trim(), fromLabel);
-            ov.querySelector(".idea-box").innerHTML = `<div class="idea-ok"><img src="${ROOT}photos/duck.png" alt=""><h3>Дякуємо! 💛</h3><p>Ідею отримали — команда UA Smart Quiz обовʼязково прочитає.</p><div class="idea-row"><button type="button" class="idea-send">Закрити</button></div></div>`;
+            ov.querySelector(".idea-box").innerHTML = `<div class="idea-ok"><img src="${ROOT}photos/duck.png" alt=""><h3>${T("Дякуємо! 💛","Thank you! 💛")}</h3><p>${T("Ідею отримали — команда UA Smart Quiz обовʼязково прочитає.","Idea received — the UA Smart Quiz team will definitely read it.")}</p><div class="idea-row"><button type="button" class="idea-send">${T("Закрити","Close")}</button></div></div>`;
             ov.querySelector(".idea-send").onclick = () => { ov.classList.remove("on"); ov.remove(); ov = null; };
-          } catch (e) { er.textContent = "Не вдалося надіслати. Перевір інтернет і спробуй ще раз."; btn.disabled = false; btn.textContent = "Надіслати"; }
+          } catch (e) { er.textContent = T("Не вдалося надіслати. Перевір інтернет і спробуй ще раз.","Couldn't send. Check your internet connection and try again."); btn.disabled = false; btn.textContent = T("Надіслати","Send"); }
         };
       }
       ov.classList.add("on"); const t = ov.querySelector("textarea"); if (t) { try { t.focus({ preventScroll: true }); } catch (_) { t.focus(); } }
