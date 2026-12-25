@@ -141,14 +141,14 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <h1>משחקים <em>UA Smart Quiz</em></h1>
   <p class="sub">כל משחק הוא ברווז אחר עם אופי משלו. כינוי אחד לכל המשחקים, והשיאים נשמרים גם כשאנחנו מחליפים את עיצוב החג.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
-  <a class="mycard" id="mycard" href="/game/wardrobe/"><div class="myduck" id="myduck"></div><div class="mytx"><b>ארון בגדים</b><span>הלבישו את הברווז שלכם — כולם יראו אותו בטבלאות</span><em>לארון הבגדים ←</em></div></a>
+  <a class="mycard" id="mycard" href="/game/wardrobe/" hidden style="display:none"><div class="myduck" id="myduck"></div><div class="mytx"><b>ארון בגדים</b><span>הלבישו את הברווז שלכם — כולם יראו אותו בטבלאות</span><em>לארון הבגדים ←</em></div></a>
   <div class="wallet" id="wallet"></div>
   <div class="hint">הקישו על עיגול כדי לראות את התיאור. <b>הקשה כפולה</b> או הקשה על השם – והמשחק נפתח</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225h"></script>
+<script src="shared.js?v=20261226a"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -173,7 +173,7 @@ function renderWallet(acc){
 }
 function render(){
   const acc=UASQ.account();renderWallet(acc);
-  UASQ.duck().then(D=>D.canvas(UASQ.look(),86)).then(c=>{const m=document.getElementById('myduck');m.innerHTML='';m.appendChild(c)}).catch(()=>{});
+  if(UASQ.WARDROBE_ON)UASQ.duck().then(D=>D.canvas(UASQ.look(),86)).then(c=>{const m=document.getElementById('myduck');m.innerHTML='';m.appendChild(c)}).catch(()=>{});
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
   document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `

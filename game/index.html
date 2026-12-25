@@ -128,14 +128,14 @@ h1 em{font-style:normal;color:var(--yellow)}
   <h1>Ігри <em>UA Smart Quiz</em></h1>
   <p class="sub">Кожна гра — окрема качка з характером. Один нік на всі ігри, а рекорди зберігаються, навіть коли ми міняємо святковий дизайн.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
-  <a class="mycard" id="mycard" href="/game/wardrobe/"><div class="myduck" id="myduck"></div><div class="mytx"><b>Гардероб</b><span>Вдягни свою качку — її побачать усі в рейтингах</span><em>Відкрити гардероб →</em></div></a>
+  <a class="mycard" id="mycard" href="/game/wardrobe/" hidden style="display:none"><div class="myduck" id="myduck"></div><div class="mytx"><b>Гардероб</b><span>Вдягни свою качку — її побачать усі в рейтингах</span><em>Відкрити гардероб →</em></div></a>
   <div class="wallet" id="wallet"></div>
   <div class="hint">Торкнись кружечка — побачиш опис. <b>Двічі</b> або на назву — гра відкриється</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225h"></script>
+<script src="shared.js?v=20261226a"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -160,7 +160,7 @@ function renderWallet(acc){
 }
 function render(){
   const acc=UASQ.account();renderWallet(acc);
-  UASQ.duck().then(D=>D.canvas(UASQ.look(),86)).then(c=>{const m=document.getElementById('myduck');m.innerHTML='';m.appendChild(c)}).catch(()=>{});
+  if(UASQ.WARDROBE_ON)UASQ.duck().then(D=>D.canvas(UASQ.look(),86)).then(c=>{const m=document.getElementById('myduck');m.innerHTML='';m.appendChild(c)}).catch(()=>{});
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
   document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `

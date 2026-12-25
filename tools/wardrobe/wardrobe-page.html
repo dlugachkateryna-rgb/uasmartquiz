@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Гардероб качки — UA Smart Quiz</title>
+<link rel="icon" href="../../photos/duck.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b18;--card:#1c1530;--line:rgba(255,255,255,.1);--yellow:#ffd100;--purple:#8b5cf6;--pink:#ff5ea8;--white:#f6f2ff;--muted:#a99fc4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--white);background:var(--bg);overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03)}
+h1{font-size:clamp(22px,5vw,30px);font-weight:800;text-align:center;line-height:1.1}
+h1 em{font-style:normal;color:var(--yellow)}
+.kick{font-family:Caveat;color:var(--pink);font-size:22px;text-align:center;margin-bottom:-6px}
+.wallet{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.wallet span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.wallet b{color:var(--yellow)}
+.main{display:grid;gap:14px}
+@media (min-width:820px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.stagebox{position:sticky;top:12px}}
+
+/* ---------- stage ---------- */
+.stage{position:relative;aspect-ratio:600/700;border-radius:28px;overflow:hidden;border:1.5px solid rgba(255,209,0,.35);isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 0%,#3b2470 0%,#1c1236 55%,#120c22 100%)}
+.stage .glow{position:absolute;inset:auto 10% 4% 10%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,209,0,.28),transparent);filter:blur(6px);z-index:0}
+.stage .floor{position:absolute;left:18%;right:18%;bottom:7%;height:5%;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(5px);z-index:1;animation:shadow 2.6s ease-in-out infinite}
+.fx{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fx i{position:absolute;bottom:-20px;border-radius:50%;background:rgba(255,255,255,.55);animation:rise linear infinite}
+.fx i.s{background:none;width:auto!important;height:auto!important;color:#ffe36e;font-style:normal;text-shadow:0 0 8px rgba(255,220,90,.8)}
+@keyframes rise{to{transform:translate(var(--dx),-115cqh) rotate(240deg);opacity:0}}
+.stage{container-type:size}
+.duck{position:absolute;left:6%;right:6%;bottom:3%;z-index:2;transform-origin:50% 96%;animation:bob 2.6s ease-in-out infinite;cursor:pointer;touch-action:manipulation}
+.duck .inner{position:relative;width:100%;aspect-ratio:600/809;transform-origin:50% 96%}
+.duck .inner.boing{animation:boing .55s cubic-bezier(.3,1.6,.5,1)}
+.duck img,.duck svg{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.duck .base{position:absolute;left:0;top:0;width:100%;height:100%}
+.duck svg.lids{left:0;top:0;width:100%;height:100%}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.2s infinite}
+.lid.r{animation-delay:.04s}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-1.6%) rotate(1.2deg)}}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.9);opacity:.7}}
+@keyframes boing{0%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.95,1.06)}100%{transform:scale(1,1)}}
+.quack{position:absolute;z-index:4;left:60%;top:10%;background:#fff;color:#1d1424;font-weight:800;border-radius:16px;padding:6px 12px;font-size:15px;transform:scale(0);transform-origin:0 100%;transition:transform .2s}
+.quack.on{transform:scale(1)}
+.stage .note{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12px;color:var(--muted);z-index:3}
+.reset{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.btn{border:none;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:rgba(255,255,255,.08);color:var(--white);border:1px solid var(--line)}
+.btn.y{background:var(--yellow);color:#16101f;border:none}
+@media (prefers-reduced-motion:reduce){.duck,.lid,.fx i,.floor{animation:none!important}}
+
+/* ---------- wardrobe ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);border-radius:999px;padding:8px 13px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--yellow);color:#16101f;border-color:var(--yellow);font-weight:700}
+.tab small{opacity:.7;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px;max-height:min(62vh,560px);overflow:auto;padding:2px}
+.it{position:relative;border:1.5px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 35%,#3a2a66,#20173a);padding:8px 6px 7px;text-align:center;cursor:pointer;transition:transform .12s,border-color .15s}
+.it:active{transform:scale(.96)}
+.it.on{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,209,0,.18)}
+.it .pic{height:66px;display:grid;place-items:center}
+.it .pic img{max-width:92%;max-height:62px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.it .nm{font-size:11.5px;line-height:1.2;margin-top:4px;min-height:28px;display:flex;align-items:center;justify-content:center}
+.it .pr{font-size:11.5px;color:var(--yellow);font-weight:700;margin-top:2px}
+.it .ck{position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--yellow);color:#16101f;font-size:12px;font-weight:800;display:none;place-items:center}
+.it.on .ck{display:grid}
+.grid.colmode{display:block}
+.cols{display:grid;gap:12px;margin-top:12px}
+.crow b{display:block;font-size:13px;margin-bottom:6px}
+.sw{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.sw button.on{border-color:#fff;box-shadow:0 0 0 3px var(--yellow)}
+.sw label{width:32px;height:32px;border-radius:50%;border:2px dashed rgba(255,255,255,.4);display:grid;place-items:center;font-size:15px;cursor:pointer;position:relative;overflow:hidden}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.free{display:inline-block;background:#3fbf6a;color:#06210f;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="pill" href="../">← Ігри</a><a class="pill" href="../../">Сайт</a></div>
+  <div><div class="kick">примірочна</div><h1>Гардероб <em>качки</em></h1></div>
+  <div class="wallet" id="wallet"></div>
+  <div class="main">
+    <div class="stagebox">
+      <div class="stage" id="stage">
+        <div class="fx" id="fx"></div><div class="glow"></div><div class="floor"></div>
+        <div class="note">торкнись качки 💛</div>
+        <div class="quack" id="quack">Кря!</div>
+        <div class="duck" id="duck"><div class="inner" id="inner">
+          <canvas class="base" id="base" width="600" height="809" aria-label="Качка UA Smart Quiz"></canvas>
+          <svg class="lids" viewBox="0 0 600 809" aria-hidden="true">
+            <g id="lidg" fill="#fdca04" stroke="#1a1218" stroke-width="5">
+              <ellipse class="lid" cx="225.5" cy="437" rx="25" ry="31"/>
+              <ellipse class="lid r" cx="382.5" cy="437" rx="25" ry="31"/>
+            </g>
+          </svg>
+          <div id="layers"></div>
+        </div></div>
+      </div>
+      <div class="reset"><button class="btn" id="undress">Зняти все</button><button class="btn" id="random">🎲 Випадковий образ</button></div>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+      <div class="hint">Поки що це примірочна: міряй що завгодно. Скоро речі можна буде купувати за скарб з ігор 🐟🪶🌾🍒⭐</div>
+    </div>
+  </div>
+</div>
+<script src="../shared.js?v=20261225h"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LOOK0=(window.UASQ&&UASQ.look())||{};
+const CUR={fish:'🐟',feather:'🪶',grain:'🌾',berry:'🍒',star:'⭐'};
+const TABS=[['colors','🎨 Кольори'],['outfit','👕 Вбрання'],['glasses','🕶️ Окуляри'],['hat','🎩 Головні убори'],['pet','🐾 Улюбленці'],['more','✨ Інше']];
+const ORDER=['outfit','neck','glasses','hat','accessory','costume','pet']; // порядок шарів знизу вгору
+const EXCL={costume:['hat','glasses'],hat:['costume'],glasses:['costume']}; // що з чим не носиться
+let MAN=null,tab='colors',worn={};
+/* ---- безкоштовні кольори частин качки ---- */
+const PARTS=[[1,'body','Пірʼя','#fecb03',['#fecb03','#fff3c4','#ffffff','#ff9ec7','#9be7ff','#a8f0a0','#c9a7ff','#ffb15c','#9a9a9a','#3a3a3a']],
+  [5,'eyes','Очі','#1e0f07',['#1e0f07','#1f4fbf','#2e8b57','#7a3db8','#8b5a2b','#c2185b']],
+  [2,'beak','Дзьоб','#fd8103',['#fd8103','#ffb300','#ff5a5a','#ff7ab8','#7c5cff','#3fbf6a']],
+  [3,'cheeks','Щічки','#fe891e',['#fe891e','#ff6b8b','#ff9ec7','#c9a7ff','#ff4f4f','#ffd1dc']],
+  [4,'feet','Лапки','#fd7a04',['#fd7a04','#ff4f4f','#ff7ab8','#5b8cff','#3fbf6a','#7a5230']]];
+let colors=Object.assign({},LOOK0.c||{});
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
+function hsl2rgb(h,s,l){if(!s)return[l*255,l*255,l*255];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t<0&&(t+=1);t>1&&(t-=1);return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3)*255,f(h)*255,f(h-1/3)*255]}
+const IMG={},REG={};
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
+async function getData(name){if(IMG[name])return;const [a,b]=await Promise.all([loadImg(name+'.webp'),loadImg(name+'-regions.png')]);
+  const c=document.createElement('canvas');c.width=a.width;c.height=a.height;const x=c.getContext('2d');x.drawImage(a,0,0);IMG[name]=x.getImageData(0,0,c.width,c.height);
+  x.clearRect(0,0,c.width,c.height);x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;const r=new Uint8Array(c.width*c.height);for(let i=0;i<r.length;i++)r[i]=Math.round(d[i*4]/40);REG[name]=r}
+async function paintBase(){
+  const name=(worn.hat||worn.costume)?'base-nocrest':'base';await getData(name);
+  const src=IMG[name],reg=REG[name],cv=$('base'),x=cv.getContext('2d'),out=x.createImageData(src.width,src.height),s=src.data,o=out.data;
+  const map={};PARTS.forEach(([k,key,,def])=>{const t=colors[key];if(t&&t!==def){const [rh,rs,rl]=rgb2hsl(...hex2rgb(def)),[th,ts,tl]=rgb2hsl(...hex2rgb(t));map[k]={rs,rl,th,ts,tl}}});
+  for(let i=0,p=0;i<reg.length;i++,p+=4){const m=map[reg[i]];if(!m){o[p]=s[p];o[p+1]=s[p+1];o[p+2]=s[p+2];o[p+3]=s[p+3];continue}
+    const [,ps,pl]=rgb2hsl(s[p],s[p+1],s[p+2]);const L=Math.max(0,Math.min(1,pl+(m.tl-m.rl)*(m.rl<.15?1:1-Math.abs(pl-m.rl)))),S=Math.min(1,m.ts*(m.rs?ps/m.rs:1));
+    const c=hsl2rgb(m.th,S,L);o[p]=c[0];o[p+1]=c[1];o[p+2]=c[2];o[p+3]=s[p+3]}
+  x.putImageData(out,0,0);$('lidg').setAttribute('fill',colors.body||'#fdca04');
+}
+function renderColors(){
+  return '<div class="cols">'+PARTS.map(([k,key,lbl,def,pal])=>{const cur=colors[key]||def;
+    return `<div class="crow"><b>${lbl}${k===1?'<span class="free">безкоштовно</span>':''}</b><div class="sw">${pal.map(c=>`<button data-k="${key}" data-c="${c}" class="${c===cur?'on':''}" style="background:${c}" aria-label="${lbl} ${c}"></button>`).join('')}<label title="свій колір">🎨<input type="color" data-k="${key}" value="${cur}"></label></div></div>`}).join('')+'<button class="btn" id="colReset" style="justify-self:start">Повернути жовту качку</button></div>';
+}
+worn=Object.assign({},LOOK0.w||{});
+const save=()=>{if(window.UASQ)UASQ.setLook({c:colors,w:worn})};
+
+function renderWallet(){
+  const w=(window.UASQ&&UASQ.account&&UASQ.account())?UASQ.wallet():null;
+  $('wallet').innerHTML=w?Object.keys(CUR).map(k=>`<span>${CUR[k]} <b>${w[k]||0}</b></span>`).join(''):'<span>Увійди в будь-якій грі, щоб бачити свій скарб</span>';
+}
+function renderDuck(){
+  const L=$('layers');L.innerHTML='';
+  paintBase();
+  for(const cat of ORDER){const id=worn[cat];if(!id)continue;const it=MAN.items.find(x=>x.cat===cat&&x.id===id);if(!it)continue;
+    const im=new Image();im.src=`items/${cat}/${id}.webp`;im.alt='';
+    im.style.cssText=`left:${it.x/MAN.w*100}%;top:${it.y/MAN.h*100}%;width:${it.w/MAN.w*100}%;height:${it.h/MAN.h*100}%`;
+    L.appendChild(im)}
+}
+function catsOf(t){return t==='more'?['accessory','neck','costume']:[t]}
+function renderGrid(){
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab${k===tab?' on':''}" data-t="${k}">${l}<small>${MAN.items.filter(i=>catsOf(k).includes(i.cat)).length}</small></button>`).join('');
+  $('grid').classList.toggle('colmode',tab==='colors');
+  if(tab==='colors'){$('grid').innerHTML=renderColors();return}
+  const list=MAN.items.filter(i=>catsOf(tab).includes(i.cat));
+  $('grid').innerHTML=list.map(i=>`<div class="it${worn[i.cat]===i.id?' on':''}" data-c="${i.cat}" data-i="${i.id}"><span class="ck">✓</span><div class="pic"><img loading="lazy" src="items/${i.cat}/${i.id}.webp" alt=""></div><div class="nm">${i.name}</div><div class="pr">${i.price} ${CUR[i.cur]}</div></div>`).join('');
+}
+function boing(txt){const d=$('inner');d.classList.remove('boing');void d.offsetWidth;d.classList.add('boing');
+  const q=$('quack');q.textContent=txt||['Кря!','Кря-кря!','Гарно?','💛'][Math.floor(Math.random()*4)];q.classList.add('on');clearTimeout(boing.t);boing.t=setTimeout(()=>q.classList.remove('on'),900)}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;renderGrid()};
+$('grid').addEventListener('input',e=>{const t=e.target;if(t.type!=='color')return;colors[t.dataset.k]=t.value;saveCol();paintBase()});
+$('grid').addEventListener('change',e=>{if(e.target.type==='color')renderGrid()});
+const saveCol=save;
+$('grid').onclick=e=>{const sw=e.target.closest('.sw button');if(sw){colors[sw.dataset.k]=sw.dataset.c;saveCol();paintBase();renderGrid();boing();return}
+  if(e.target.id==='colReset'){colors={};saveCol();paintBase();renderGrid();return}
+  const c=e.target.closest('.it');if(!c)return;const cat=c.dataset.c,id=c.dataset.i;
+  if(worn[cat]===id)delete worn[cat];else{worn[cat]=id;(EXCL[cat]||[]).forEach(x=>delete worn[x])}
+  save();renderDuck();renderGrid();boing()};
+$('duck').onclick=()=>boing();
+$('undress').onclick=()=>{worn={};save();renderDuck();renderGrid()};
+$('random').onclick=()=>{worn={};const pick=c=>{const l=MAN.items.filter(i=>i.cat===c);return l[Math.floor(Math.random()*l.length)]};
+  ['outfit','glasses','hat'].forEach(c=>{if(Math.random()<.85){const p=pick(c);if(p)worn[c]=p.id}});save();renderDuck();renderGrid();boing('Тадам!')};
+// живий фон: бульбашки й зірочки
+(()=>{const fx=$('fx');for(let i=0;i<22;i++){const e=document.createElement('i');const star=i%4===0;if(star){e.className='s';e.textContent='✦'}
+  const z=Math.random()*8+4;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;font-size:${z+6}px;opacity:${Math.random()*.5+.25};animation-duration:${Math.random()*8+7}s;animation-delay:-${Math.random()*14}s;--dx:${Math.random()*60-30}px`;fx.appendChild(e)}})();
+fetch('items.json?v=4').then(r=>r.json()).then(m=>{MAN=m;renderDuck();renderGrid()});
+renderWallet();if(window.UASQ&&UASQ.refresh)UASQ.refresh().then(renderWallet).catch(()=>{});
+</script>
+</body>
+</html>

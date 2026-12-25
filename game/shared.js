@@ -80,6 +80,7 @@
       } catch (_) { return a; }
     },
     async top(game) { const rows = await rpc("ua_top", { p_game: game }); (rows || []).forEach(r => { UASQ._looks[r.username] = r.look || {}; }); setTimeout(() => UASQ._decorate && UASQ._decorate(), 0); return rows; },
+    WARDROBE_ON: false, // увімкнути, коли гардероб буде готовий
     _looks: {},
     // образ качки гравця: кольори (c) і вбрання (w)
     look() { const a = LS.get(ACC_KEY); return (a && a.look) || LS.get("uasq_duck_look_v2") || {}; },
@@ -91,6 +92,7 @@
     duck() { return UASQ._duckP || (UASQ._duckP = new Promise((ok, no) => { if (window.UADuck) return ok(window.UADuck); const sc = document.createElement("script"); sc.src = "/game/wardrobe/duck.js?v=2"; sc.onload = () => ok(window.UADuck); sc.onerror = no; document.head.appendChild(sc); })); },
     // качечки біля ніків у рейтингах і біля мого ніку
     _decorate(force) {
+      if (!UASQ.WARDROBE_ON) return; // гардероб поки прихований
       clearTimeout(UASQ._decT); UASQ._decT = setTimeout(async () => {
         try {
           if (!document.getElementById("uasq-ava-css")) { const st = document.createElement("style"); st.id = "uasq-ava-css";
