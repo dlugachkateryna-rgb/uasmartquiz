@@ -111,10 +111,13 @@ h1 em{font-style:normal;color:var(--yellow)}
 .mytx b{font-size:18px}.mytx span{font-size:13px;opacity:.8;line-height:1.3}.mytx em{font-style:normal;color:var(--yellow,#ffd100);font-weight:700;font-size:13.5px}
 .wallet{margin:14px auto 0;max-width:620px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(255,94,168,.12));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 16px;text-align:center}
 .wallet .wt{font-weight:700;font-size:15px;margin-bottom:10px}.wallet .wt b{color:var(--yellow)}
-.wallet .wi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.wallet .wi span{display:flex;flex-direction:column;align-items:center;min-width:72px;background:rgba(12,10,16,.55);border-radius:14px;padding:8px 6px}
+.wallet .wi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wallet .wi span{display:flex;flex-direction:column;align-items:center;min-width:0;background:rgba(12,10,16,.55);border-radius:14px;padding:8px 3px 7px}
 .wallet .wi i{font-style:normal;font-size:22px;line-height:1}.wallet .wi b{font-size:17px;color:#fff;margin-top:4px}.wallet .wi small{font-size:11px;color:var(--muted)}
-.wallet .wi span.zero{opacity:.45}
+.wallet .wi em{font-style:normal;font-size:10.5px;line-height:1.15;color:var(--yellow);margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.1);width:100%;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.wallet .wi span.zero{opacity:.55}
+.wallet .wi small{font-size:10.5px;line-height:1.15;max-width:100%;white-space:nowrap}
+@media (max-width:380px){.wallet .wi em{font-size:9.5px}.wallet .wi b{font-size:15px}.wallet .wi small{font-size:9.5px;letter-spacing:-.2px}.wallet{padding:12px 10px}}
 .wallet .ws{margin-top:10px;font-size:13px;color:var(--muted)}
 </style>
 
@@ -151,11 +154,12 @@ const GAMES=[
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WL=/^\/he(\/|$)/.test(location.pathname)?'he':/^\/en(\/|$)/.test(location.pathname)?'en':'uk';
 function renderWallet(acc){
   const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
   const total=keys.reduce((a,k)=>a+(w[k]||0),0);
-  const T1='🧺 Твій скарб',T2='разом',T3='🛍 Скоро крамничка: 🐟 — вбрання, 🪶 — аксесуари, 🌾 — шапки, 🍒 — взуття, ⭐ — фони',T4='Увійди в будь-якій грі під своїм ніком — і все зібране складатиметься сюди';
-  const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
+  const T1='🧺 Твій скарб',T2='разом',T3='🛍 Скоро відкриється крамничка',T4='Увійди в будь-якій грі під своїм ніком — і все зібране складатиметься сюди';
+  const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small><em>'+(UASQ.ITEMS[k].buy[WL]||UASQ.ITEMS[k].buy.uk)+'</em></span>').join('');
   el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
 }
 function render(){
