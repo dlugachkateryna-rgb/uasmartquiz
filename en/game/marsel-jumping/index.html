@@ -535,5 +535,6 @@ resize();reset();renderMe();loadTop($('top1'));loadTop($('top3'));requestAnimati
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let _lte=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lte<350&&e.cancelable&&!e.target.closest('input,a,textarea,button'))e.preventDefault();_lte=n},{passive:false});
 </script>
+<script src="/widget/usq-widget.js?v=1" defer></script>
 </body>
 </html>

@@ -53,7 +53,7 @@ def insert_switch(s,f,cur):
     L='<span class="langbox" style="display:inline-flex;gap:6px;align-items:center">'+lang_links(f,cur)+'</span>'
     s=re.sub(r'<span class="langbox"[^>]*>\s*</span>','',s)
     if '<nav>' in s and 'class="btn btn-yellow"' in s and not f.startswith('game/'):
-        i=s.index('<nav>');j=s.index('<a class="btn btn-yellow"',i);s=s[:j]+L+'\n    '+s[j:]
+        i=s.index('<nav>');j=s.index('<a class="btn btn-yellow"',i);s=s[:j].rstrip()+'\n    '+L+'\n    '+s[j:]
         if '<div id="mobileMenu">' in s:
             mm=''.join(f'\n  <a class="langsw-m" href="{pre}{url_of(f)}" lang="{code}">{ml}</a>' for code,pre,_,_,ml in LANGS if code!=cur)
             s=s.replace('<div id="mobileMenu">','<div id="mobileMenu">'+mm,1)
@@ -66,7 +66,7 @@ def insert_switch(s,f,cur):
         if '.bar{flex-wrap:wrap' not in s:s=s.replace('</style>','.bar{flex-wrap:wrap;row-gap:8px}.bar .langbox{flex:none}\n</style>',1)
     else:
         side='left' if cur=='he' else 'right'
-        s=s.replace('<body>','<body>\n'+L.replace('style="display:inline-flex',f'style="position:fixed;top:12px;{side}:12px;z-index:9999;display:inline-flex',1),1)
+        s=re.sub(r'<body>\s*','<body>\n',s,count=1).replace('<body>\n','<body>\n'+L.replace('style="display:inline-flex',f'style="position:fixed;top:12px;{side}:12px;z-index:9999;display:inline-flex',1),1)
     s=re.sub(r'\s*<link rel="alternate" hreflang="[^"]*"[^>]*>','',s)
     alt=''.join(f'\n<link rel="alternate" hreflang="{code}" href="https://uasmartquiz.com{pre}{url_of(f)}">' for code,pre,_,_,_ in LANGS)
     s=s.replace('</title>','</title>'+alt,1)

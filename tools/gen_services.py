@@ -141,6 +141,7 @@ const burger=document.getElementById('burger'),mm=document.getElementById('mobil
 burger.addEventListener('click',()=>{{burger.classList.toggle('open');mm.classList.toggle('open')}});
 mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{{burger.classList.remove('open');mm.classList.remove('open')}}));
 </script>
+<script src="/widget/usq-widget.js?v=1" defer></script>
 </body>
 </html>
 '''
