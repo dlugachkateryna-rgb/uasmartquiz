@@ -6,6 +6,7 @@
 <title>Пампушка Памʼятає - UA Smart Quiz</title>
 <link rel="alternate" hreflang="uk" href="https://uasmartquiz.com/game/pampushka-memory/">
 <link rel="alternate" hreflang="en" href="https://uasmartquiz.com/en/game/pampushka-memory/">
+<link rel="alternate" hreflang="he" href="https://uasmartquiz.com/he/game/pampushka-memory/">
 <meta name="description" content="Гра на памʼять від UA Smart Quiz: знайди всі пари святкових карток, поки не вийшов час. 50 рівнів!">
 <meta property="og:title" content="Пампушка Памʼятає — гра UA Smart Quiz">
 <meta property="og:description" content="Гра на памʼять від UA Smart Quiz: знайди всі пари святкових карток, поки не вийшов час. 50 рівнів!">
@@ -181,6 +182,7 @@ a{color:inherit}
 @media (hover:hover){.mc:not(.open):not(.done):hover .in{transform:translateY(-3px)}}
 #scrPlay .tip{font-size:12px;margin:12px 0 0}
 
+.bar{flex-wrap:wrap;row-gap:8px}.bar .langbox{flex:none}
 </style>
 </head>
 <body>
@@ -188,7 +190,7 @@ a{color:inherit}
 <div class="app">
   <!-- START -->
   <section class="scr on" id="scrStart">
-    <div class="bar"><a class="langsw" href="/en/game/pampushka-memory/" hreflang="en" title="English" aria-label="English" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 60 30" width="34" height="18" aria-hidden="true"><clipPath id="gbc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="gbt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#gbc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a><a class="pill" href="../" style="color:var(--white)">← Ігри</a><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="bar"><span class="langbox" style="display:inline-flex;gap:6px;align-items:center"><a class="langsw" href="/en/game/pampushka-memory/" hreflang="en" lang="en" title="English" aria-label="English" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 60 30" width="34" height="18" aria-hidden="true"><clipPath id="gbc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="gbt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#gbc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a><a class="langsw" href="/he/game/pampushka-memory/" hreflang="he" lang="he" title="עברית" aria-label="עברית" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 66 48" width="30" height="22" aria-hidden="true"><rect width="66" height="48" fill="#fff"/><rect y="5" width="66" height="7" fill="#0038b8"/><rect y="36" width="66" height="7" fill="#0038b8"/><path d="M33 13.5 L41.5 28.5 H24.5 Z M33 34.5 L24.5 19.5 H41.5 Z" fill="none" stroke="#0038b8" stroke-width="2.4"/></svg></a></span><a class="pill" href="../" style="color:var(--white)">← Ігри</a><a class="pill" href="../../"><img src="../../photos/logo-yellow.png" alt="">Сайт</a><a class="pill" href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></div>
     <div class="center">
       <div class="kick" id="seasonKick">новорічна гра</div>
       <div class="ttl">Пампушка<br><em>Памʼятає</em></div>
@@ -245,7 +247,7 @@ a{color:inherit}
   <div class="mlinks"><a href="../">Меню ігор</a> · <a href="../../">Сайт</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225c"></script>
+<script src="../shared.js?v=20261225d"></script>
 <script>
 const GAME_ID='pampushka-memory';
 const LEVELS=Array.from({length:50},(_,i)=>i);

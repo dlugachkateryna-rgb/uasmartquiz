@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<base href="/game/bublyk-stacking/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>בובליק בונה – UA Smart Quiz</title>
+<link rel="alternate" hreflang="uk" href="https://uasmartquiz.com/game/bublyk-stacking/">
+<link rel="alternate" hreflang="en" href="https://uasmartquiz.com/en/game/bublyk-stacking/">
+<link rel="alternate" hreflang="he" href="https://uasmartquiz.com/he/game/bublyk-stacking/">
+<meta name="description" content="משחק שנה חדשה של UA Smart Quiz: בנו עם הברווז בובליק את מגדל המתנות הגבוה ביותר והיכנסו לטופ 10!">
+<meta property="og:title" content="בובליק בונה – משחק שנה חדשה של UA Smart Quiz">
+<meta property="og:description" content="בנו את מגדל המתנות הגבוה ביותר והיכנסו לטופ 10!">
+<meta property="og:image" content="https://uasmartquiz.com/photos/duck.png">
+<meta name="theme-color" content="#0c0a10">
+<link rel="icon" href="../../photos/duck.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Rubik:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a10;--card:#1a1624;--yellow:#ffd100;--purple:#8b5cf6;--purple2:#a78bfa;--pink:#ff5ea8;--white:#f5f2ff;--muted:#a89fc0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--white);font-family:Rubik,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(800px 500px at 80% 0%,rgba(139,92,246,.25),transparent 70%),radial-gradient(600px 400px at 0% 100%,rgba(255,209,0,.1),transparent 70%),var(--bg)}
+#stage{position:relative;height:100%;max-height:100svh;aspect-ratio:9/16;max-width:100vw;overflow:hidden;box-shadow:0 0 0 1px rgba(255,209,0,.15),0 30px 120px rgba(0,0,0,.7)}
+@media (min-width:700px){#stage{height:min(94svh,900px);border-radius:26px}}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{z-index:2;position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 14px 0;pointer-events:none;z-index:2}
+.hud .sc{font-family:Unbounded;font-weight:900;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hud .sc small{display:block;font-family:Rubik;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:1px}
+.hud .r{text-align:right}
+.hud .pause{pointer-events:auto;background:rgba(12,10,16,.55);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:16px;margin-top:4px}
+.ov{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:safe center;padding:calc(54px + env(safe-area-inset-top)) 18px 18px;text-align:center;
+  background:linear-gradient(rgba(12,10,16,.55),rgba(12,10,16,.88));backdrop-filter:blur(3px);overflow-y:auto}
+.ov.on{display:flex;animation:fi .3s ease}
+@keyframes fi{from{opacity:0}}
+.ttl{font-family:Unbounded;font-weight:900;font-size:clamp(28px,8.5vw,40px);line-height:1;letter-spacing:-.02em}
+.ttl em{font-style:normal;color:var(--yellow)}
+.kick{font-family:Caveat;font-size:26px;color:var(--yellow);transform:rotate(-3deg);margin-bottom:4px}
+.duckbig{width:96px;margin:8px auto 6px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.panel{width:100%;max-width:330px;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;text-align:left}
+.panel label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px 2px}
+.panel input{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#120f19;font-size:16px;outline:none;margin-bottom:10px}
+.panel input:focus{border-color:var(--yellow)}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+.err{color:#ff7b7b;font-size:13px;min-height:18px;margin:-2px 0 6px 2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.hint a{color:var(--purple2)}
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:14px;font-family:Unbounded;font-weight:800;font-size:16px;cursor:pointer;background:var(--yellow);color:#141019;box-shadow:0 10px 26px rgba(255,209,0,.28);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--white);border:1.5px solid var(--line);box-shadow:none;font-family:Rubik;font-weight:500;font-size:14px;padding:11px}
+.btn[disabled]{opacity:.6}
+.me{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-top:12px;width:100%;max-width:330px;font-size:14px}
+.me b{color:var(--yellow);font-family:Unbounded;font-size:14px}
+.me button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12.5px}
+.top{width:100%;max-width:330px;margin-top:12px;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:20px;padding:12px 14px;text-align:left}
+.top h3{font-family:Unbounded;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.top h3 span{font-family:Caveat;color:var(--yellow);font-size:20px;font-weight:700}
+.top ol{list-style:none;counter-reset:n}
+.top li{counter-increment:n;display:flex;align-items:center;gap:10px;padding:5px 2px;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.06)}
+.top li:last-child{border:none}
+.top li::before{content:counter(n);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);flex:none}
+.top li:nth-child(1)::before{background:var(--yellow);color:#141019;content:"👑";font-size:12px}
+.top li:nth-child(2)::before{background:#d9d9e3;color:#141019}
+.top li:nth-child(3)::before{background:#e0a36b;color:#141019}
+.top li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top li .p{font-family:Unbounded;font-size:13px;color:var(--yellow)}
+.top li.mine{background:rgba(255,209,0,.08);border-radius:10px}
+.top .empty{color:var(--muted);font-size:13px;padding:6px 0}
+.top li.empty::before{display:none}
+.big{font-family:Unbounded;font-weight:900;font-size:56px;color:var(--yellow);line-height:1;margin:6px 0}
+.sub{color:var(--muted);font-size:14px}
+.nb{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;margin-top:6px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.gap{height:10px}
+.how{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.how span{background:rgba(255,255,255,.06);border-radius:999px;padding:5px 10px}
+.yd{height:1.15em;width:auto;vertical-align:-.22em;display:inline-block;margin-left:4px}
+.promo{width:100%;max-width:330px;margin-top:12px;border-radius:20px;overflow:hidden;position:relative;text-align:left;
+  background:linear-gradient(135deg,#2a1a4a,#3b1436);border:1.5px solid rgba(255,209,0,.45);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.promo .pi{display:flex;gap:12px;align-items:center;padding:12px 14px 10px}
+.promo .pi img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.8);transform:rotate(-4deg)}
+.promo .pk{font-family:Caveat;color:var(--yellow);font-size:19px;line-height:1}
+.promo .pt{font-family:Unbounded;font-weight:800;font-size:15px;line-height:1.15;margin:2px 0}
+.promo .pd{font-size:12.5px;color:#d9d0ee}
+.promo a.pb{display:block;margin:0 12px 12px;text-align:center;text-decoration:none;background:var(--yellow);color:#141019;border-radius:999px;padding:10px;font-weight:800;font-family:Unbounded;font-size:13.5px}
+.promo.hidden{display:none}
+/* on-screen controls (touch) */
+.ctl{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:64px;height:64px;border-radius:50%;display:none;align-items:center;justify-content:center;
+  background:rgba(12,10,16,.35);border:1.5px solid rgba(255,255,255,.25);font-size:26px;color:#fff;pointer-events:none;backdrop-filter:blur(2px)}
+.ctl.tapc{left:50%;transform:translateX(-50%);width:auto;height:auto;border-radius:999px;padding:8px 16px;font-size:13px;opacity:.75;animation:fadeHint 4s forwards}
+@keyframes fadeHint{70%{opacity:.75}100%{opacity:0}}
+body.touch.playing .ctl{display:flex}
+/* desktop side panels */
+.side{display:none}
+@media (min-width:1100px){
+  #wrap{gap:28px}
+  .side{display:flex;flex-direction:column;gap:14px;width:300px;max-height:min(94svh,900px);overflow:auto}
+  .side .top,.side .promo{max-width:none;margin-top:0}
+  .side .card{background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+  .side .card h3{font-family:Unbounded;font-size:14px;margin-bottom:10px}
+  .side .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:13.5px;color:var(--muted);align-items:center}
+  .side kbd{font-family:Unbounded;font-size:12px;background:#120f19;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:4px 8px;color:var(--white);text-align:center}
+  #ovStart .top,#ovStart .how{display:none}
+  #ovOver .top{display:none}
+}
+/* fit start screen on short phones */
+@media (max-height:820px){.duckbig{width:64px;margin:4px auto 0}.how{display:none}}
+@media (max-height:760px){.duckbig{display:none}.ttl{font-size:30px}.kick{font-size:22px}#ovStart .top li:nth-child(n+6){display:none}.panel,.top,.promo{margin-top:8px}.panel{padding:12px}.panel input{padding:10px 12px;margin-bottom:6px}.promo .pi{padding:8px 12px 6px}.promo .pi img{width:46px;height:46px}.promo a.pb{padding:8px;margin:0 10px 10px}.top{padding:10px 12px}.top li{padding:3px 2px}.big{font-size:46px}}
+@media (max-height:680px){#ovStart .top li:nth-child(n+4){display:none}.btn{padding:12px}}
+@media (max-height:600px){#ovStart .top{display:none}}
+.back img{height:20px;width:auto;vertical-align:middle;margin-right:6px}
+.igl{left:auto!important;right:12px}
+.back{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:6;font-size:13px;color:var(--muted);text-decoration:none;background:rgba(12,10,16,.55);border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:flex;align-items:center}
+#ovOver{padding-top:calc(54px + env(safe-area-inset-top))!important}
+.gnav{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:6;display:flex;justify-content:space-between;gap:6px}
+.gnav a{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;background:rgba(12,10,16,.6);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.gnav a:first-child{color:var(--white)}
+.gnav img{height:18px;width:auto}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(10,5,25,0) 55%,rgba(10,5,25,.5) 100%)}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style id="rtl-he">
+html[dir=rtl] body, html[dir=rtl] body *:not(svg):not(svg *):not(canvas){font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;letter-spacing:0!important}
+html[dir=rtl] .sec-label, html[dir=rtl] .scribble, html[dir=rtl] .script, html[dir=rtl] .kick, html[dir=rtl] .tag, html[dir=rtl] .tag-badge, html[dir=rtl] .hand, html[dir=rtl] .caveat{font-family:'Amatic SC','Rubik',sans-serif!important;font-weight:700!important}
+html[dir=rtl] input[type=tel], html[dir=rtl] input[type=email], html[dir=rtl] input[type=url], html[dir=rtl] #uName, html[dir=rtl] #uPin, html[dir=rtl] input[name=phone], html[dir=rtl] input[name=email], html[dir=rtl] input[name=telegram], html[dir=rtl] input[name=instagram]{direction:ltr;text-align:right}
+html[dir=rtl] input::placeholder{direction:rtl}
+html[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] #home h1 span{margin-left:0!important;margin-right:.25em}
+html[dir=rtl] a[href*="instagram.com"], html[dir=rtl] a[href*="t.me"], html[dir=rtl] a[href^="mailto"], html[dir=rtl] a[href*="facebook"]{unicode-bidi:plaintext}
+html[dir=rtl] select{background-position:left 16px center!important;padding-left:40px!important;padding-right:16px!important}
+</style>
+</head>
+<body>
+<div id="wrap">
+<aside class="side" id="sideL">
+  <div class="promo" data-promo></div>
+  <div data-idea style="text-align:center"></div>
+  <div class="card"><h3>איך משחקים</h3><div class="keys"><kbd>רווח</kbd><span>להפיל מתנה (או Enter)</span><kbd>Esc</kbd><span>השהיה</span><span style="font-size:20px;text-align:center">📱</span><span>בטלפון – הקישו על המסך</span><span style="font-size:20px;text-align:center">🎯</span><span>הניחו בדיוק – ושום דבר לא נחתך</span><span style="font-size:20px;text-align:center">✨</span><span>3 הנחות מושלמות ברצף – המתנה מתרחבת</span><span style="font-size:20px;text-align:center">⚡</span><span>ככל שגבוה יותר – מהר יותר!</span></div></div>
+</aside>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="hud" id="hud" style="display:none">
+    <div class="sc"><span id="score">0</span><small>קומות</small></div>
+    <div class="r"><div class="sc" style="font-size:18px"><span id="hbest">0</span><small>שיא</small></div><button class="pause" id="pauseBtn" aria-label="השהיה">❚❚</button></div>
+  </div>
+
+  <div class="ctl tapc">הקישו כדי להפיל</div>
+  <!-- START -->
+  <div class="ov on" id="ovStart">
+    <nav class="gnav"><span class="langbox" style="display:inline-flex;gap:6px;align-items:center"><a class="langsw" href="/game/bublyk-stacking/" hreflang="uk" lang="uk" title="Українська" aria-label="Українська" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true"><rect width="60" height="20" fill="#0057B7"/><rect y="20" width="60" height="20" fill="#FFD700"/></svg></a><a class="langsw" href="/en/game/bublyk-stacking/" hreflang="en" lang="en" title="English" aria-label="English" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex:none;vertical-align:middle"><svg viewBox="0 0 60 30" width="34" height="18" aria-hidden="true"><clipPath id="gbc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="gbt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#gbc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span><a href="/he/game/">משחקים →</a><a href="/he/"><img src="../../photos/logo-yellow.png" alt="">לאתר</a><a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></nav>
+    <div class="kick">משחק שנה חדשה</div>
+    <div class="ttl">בובליק<br><em>בונה</em></div>
+    <img class="duckbig" src="../../photos/duck.png" alt="הברווז בובליק">
+    <div id="authBox" class="panel">
+      <div class="row2">
+        <div><label for="uName">כינוי (באנגלית)</label><input id="uName" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="krya_master"></div>
+        <div><label for="uPin">קוד PIN (4 ספרות)</label><input id="uPin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" type="password" placeholder="••••"></div>
+      </div>
+      <div class="err" id="authErr"></div>
+      <button class="btn" id="loginBtn">לשחק <img class="yd" src="../../photos/duck.png" alt=""></button>
+      <p class="hint">כינוי חדש – ניצור חשבון; כבר יש לכם – הזינו את קוד ה־PIN (עובד מכל מכשיר). בלי פרטים אישיים. שכחתם את הקוד? <a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">@uasmartquiz</a></p>
+    </div>
+    <div id="meBox" class="me" style="display:none"><span>👤 <b id="meName"></b> · שיא <b id="meBest">0</b></span><button id="logoutBtn">יציאה</button></div>
+    <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">לשחק <img class="yd" src="../../photos/duck.png" alt=""></button></div>
+    <div class="promo" data-promo></div>
+    <div class="top"><h3>טופ 10 <span>המגדל הגבוה ביותר</span></h3><ol id="top1"><li class="empty">טוען…</li></ol></div>
+    <div class="how"><span>רווח – הפלה</span><span>📱 הקישו על המסך</span><span>🎯 בדיוק = בלי הפסד</span><span>⚡ ככל שגבוה יותר – מהר יותר</span></div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div class="ov" id="ovOver">
+    <nav class="gnav slim"><a href="/he/game/">משחקים →</a><a href="/he/"><img src="../../photos/logo-yellow.png" alt="">לאתר</a><a href="https://instagram.com/uasmartquiz" target="_blank" rel="noopener">Instagram</a></nav>
+    <div class="kick">אופס! המגדל נפל</div>
+    <div class="big" id="finalScore">0</div>
+    <div class="sub" id="finalSub">השיא שלך: 0</div>
+    <div id="newBest"></div>
+    <div class="gap"></div>
+    <div style="width:100%;max-width:330px;display:grid;gap:8px">
+      <button class="btn" id="againBtn">שוב!</button>
+    </div>
+    <div class="promo" data-promo></div>
+    <div class="top"><h3>טופ 10 <span id="rankLine"></span></h3><ol id="top2"></ol></div>
+    <div data-idea style="text-align:center;width:100%"></div>
+  </div>
+
+  <!-- PAUSE -->
+  <div class="ov" id="ovPause">
+    <div class="ttl">השהיה</div><div class="gap"></div>
+    <div style="width:100%;max-width:300px;display:grid;gap:8px"><button class="btn" id="resumeBtn">להמשיך</button><button class="btn ghost" id="quitBtn">להתחלה</button></div>
+  </div>
+</div>
+<aside class="side" id="sideR"><div class="top"><h3>טופ 10 <span>המגדל הגבוה ביותר</span></h3><ol id="top3"><li class="empty">טוען…</li></ol></div></aside>
+</div>
+
+<script src="../shared.js?v=20261225d"></script>
+<script>
+/* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const GAME_ID = 'bublyk-stacking';
+const online = true;
+const $ = id => document.getElementById(id);
+let me = null;
+function syncMe(){const a=UASQ.account();me=a?{username:a.username,token:a.token,best:UASQ.best(GAME_ID)}:null;}
+syncMe();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMe(){
+  const logged = !!me;
+  $('authBox').style.display = logged?'none':'block';
+  $('meBox').style.display = logged?'flex':'none';
+  $('playBox').style.display = logged?'block':'none';
+  if(logged){$('meName').textContent=me.username;$('meBest').textContent=me.best||0;$('hbest').textContent=me.best||0;}
+}
+async function loadTop(ol){
+  if(!ol)return;
+  try{
+    const rows = await UASQ.top(GAME_ID);
+    ol.innerHTML = rows.length ? rows.map(r=>`<li class="${me&&r.username===me.username?'mine':''}"><span class="n">${esc(r.username)}</span><span class="p">${r.best}</span></li>`).join('')
+      : '<li class="empty">עדיין ריק – היו הראשונים!</li>';
+  }catch(e){ol.innerHTML='<li class="empty">לא הצלחנו לטעון את הטבלה</li>';}
+}
+const ERR = {bad_name:'כינוי באנגלית: 3–16 תווים – אותיות לטיניות, ספרות, _ או .',bad_pin:'קוד PIN – בדיוק 4 ספרות',wrong_pin:'הכינוי הזה תפוס וקוד ה־PIN לא מתאים',locked:'יותר מדי ניסיונות. נסו שוב בעוד 15 דקות'};
+const PLAY_LABEL = $('loginBtn').innerHTML;
+$('loginBtn').onclick = async ()=>{
+  const u=$('uName').value.trim(), p=$('uPin').value.trim(); $('authErr').textContent='';
+  if(!/^[A-Za-z0-9_.]{3,16}$/.test(u)){$('authErr').textContent=ERR.bad_name;return}
+  if(!/^\d{4}$/.test(p)){$('authErr').textContent=ERR.bad_pin;return}
+  $('loginBtn').disabled=true;$('loginBtn').textContent='רגע…';
+  try{
+    const r = await UASQ.login(u,p);
+    if(!r.ok){$('authErr').textContent=ERR[r.err]||'משהו השתבש';return}
+    syncMe(); renderMe(); start();
+  }catch(e){$('authErr').textContent='אין חיבור לשרת. בדקו את האינטרנט.'}
+  finally{$('loginBtn').disabled=false;$('loginBtn').innerHTML=PLAY_LABEL;}
+};
+$('uPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('logoutBtn').onclick=()=>{UASQ.logout();syncMe();renderMe();loadTop($('top1'));};
+$('playBtn').onclick=()=>start();
+$('againBtn').onclick=()=>start();
+$('pauseBtn').onclick=()=>pause(true);
+$('resumeBtn').onclick=()=>pause(false);
+$('quitBtn').onclick=()=>{state='menu';show('ovStart');$('hud').style.display='none';loadTop($('top1'));};
+function show(id){['ovStart','ovOver','ovPause'].forEach(o=>$(o).classList.toggle('on',o===id));}
+UASQ.refresh().then(()=>{syncMe();renderMe();});
+
+async function submitScore(score){
+  $('finalScore').textContent=score;
+  const prev = me.best||0, isBest = score>prev;
+  $('finalSub').textContent='השיא שלך: '+Math.max(prev,score);
+  $('newBest').innerHTML = isBest&&score>0 ? '<span class="nb">🎉 שיא חדש!</span>' : '';
+  $('rankLine').textContent='';
+  $('top2').innerHTML='<li class="empty">שומרים…</li>';
+  const r = await UASQ.submit(GAME_ID, score);
+  if(r.ok){$('finalSub').textContent='השיא שלך: '+r.best;$('rankLine').textContent='אתם במקום #'+r.rank;}
+  syncMe();
+  loadTop($('top2'));loadTop($('top3'));
+}
+
+/* ===== GAME: Бублик Складає (вежа з подарунків) ===== */
+const cv=$('c'), cx=cv.getContext('2d');
+const W=360; let H=640, scale=1;
+function resize(){const r=$('stage').getBoundingClientRect();scale=r.width/W;H=r.height/scale;
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(scale*dpr,0,0,scale*dpr,0,0);}
+addEventListener('resize',resize);
+const duckImg=new Image();duckImg.src='../../photos/duck.png';
+function rnd(a,b){return a+Math.random()*(b-a)}
+function lg(x0,y0,x1,y1,st){const g=cx.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g}
+function rg(x,y,r0,r1,st){const g=cx.createRadialGradient(x,y,r0,x,y,r1);st.forEach(([o,c])=>g.addColorStop(o,c));return g}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function mkC(w,h,fn){const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);fn(g);return c}
+const _gs={};function glowDot(col,r){const k=col+r;if(!_gs[k])_gs[k]=mkC(r*2,r*2,g=>{const gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2)});return _gs[k]}
+
+const BH=26, DEPTH=10, START_W=150;
+const PAL=[['#ff6aa8','#c2276b','#ffd23f'],['#a688ff','#6a43d8','#5ff2d3'],['#4fd1c5','#16877d','#ffd23f'],['#ffb347','#d9771a','#ff4d7a'],['#7cc4ff','#2f7fd0','#ffd23f'],['#9be37a','#3f9a2c','#ff6aa8']];
+let state='menu', stack, mover, debris, parts, snow, camY, camT, score, combo, last=0, shake=0, duckHop=0, fallDuck=null, perfectFlash=0;
+function baseY(){return H*.78}
+function reset(){
+  resize();
+  stack=[{x:W/2-START_W/2,w:START_W,c:0}];debris=[];parts=[];score=0;combo=0;camY=0;camT=0;duckHop=0;fallDuck=null;perfectFlash=0;
+  newMover();
+  if(!snow){snow=[];for(let i=0;i<60;i++)snow.push({x:rnd(0,W),y:rnd(0,900),r:rnd(.6,2.4),s:rnd(.3,1)})}
+}
+function topY(i){return baseY()-(i+1)*BH}
+function newMover(){const top=stack[stack.length-1],lvl=stack.length;const fromLeft=lvl%2===0;
+  const sp=Math.min(5.2,1.9+lvl*.11);mover={x:fromLeft?-top.w:W,w:top.w,dir:fromLeft?1:-1,sp,c:lvl%PAL.length,y:topY(lvl)}}
+function start(){reset();state='play';show(null);$('hud').style.display='flex';$('hbest').textContent=me?me.best||0:0;last=performance.now();}
+function pause(on){if(state==='play'&&on){state='pause';show('ovPause')}else if(state==='pause'&&!on){state='play';show(null);last=performance.now()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
+function burst(x,y,col,n=12){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-3,3),vy:rnd(-4,-.5),life:rnd(25,45),col})}
+function drop(){
+  if(state!=='play'||!mover)return;
+  const top=stack[stack.length-1],m=mover;
+  let l=Math.max(m.x,top.x),r=Math.min(m.x+m.w,top.x+top.w),ov=r-l;
+  if(ov<=0){ // промах
+    debris.push({x:m.x,y:m.y,w:m.w,c:m.c,vy:0,vx:m.dir*1.5,rot:0,vr:m.dir*.05});mover=null;gameOver();return}
+  if(Math.abs(m.x-top.x)<=4){ // ідеально
+    l=top.x;ov=top.w;combo++;perfectFlash=1;
+    if(combo>=3&&ov<START_W){const g=Math.min(8,START_W-ov);l-=g/2;ov+=g}
+    burst(l+ov/2,m.y,'#fff6c4',16);if(navigator.vibrate)navigator.vibrate(12);
+  }else{
+    combo=0;
+    // відрізаний шматок падає
+    if(m.x<top.x)debris.push({x:m.x,y:m.y,w:top.x-m.x,c:m.c,vy:0,vx:-1,rot:0,vr:-.04});
+    if(m.x+m.w>top.x+top.w)debris.push({x:top.x+top.w,y:m.y,w:m.x+m.w-(top.x+top.w),c:m.c,vy:0,vx:1,rot:0,vr:.04});
+  }
+  stack.push({x:l,w:ov,c:m.c,sq:1});score=stack.length-1;$('score').textContent=score;duckHop=1;
+  camT=Math.max(0,(stack.length-1)*BH-H*.36);
+  newMover();
+}
+function gameOver(){state='over';shake=8;
+  const d=debris[debris.length-1];fallDuck={x:d?d.x+d.w/2:W/2,y:d?d.y:H/2,vy:-4,vx:d?d.vx*1.5:2,rot:0};
+  setTimeout(()=>{$('hud').style.display='none';show('ovOver');submitScore(score)},1100)}
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(['Space','ArrowDown','Enter'].includes(e.code)){if(state==='play'){e.preventDefault();if(!e.repeat)drop()}}if(e.key==='Escape'||e.key==='p')pause(state==='play')});
+cv.addEventListener('touchstart',e=>{e.preventDefault();drop()},{passive:false});
+cv.addEventListener('mousedown',()=>drop());
+
+function update(dt){
+  if(mover){mover.x+=mover.dir*mover.sp*dt;const top=stack[stack.length-1];
+    if(mover.dir>0&&mover.x+mover.w>W+16)mover.dir=-1;if(mover.dir<0&&mover.x<-16)mover.dir=1;}
+  camY+=(camT-camY)*Math.min(1,.12*dt);
+  debris.forEach(d=>{d.vy+=.5*dt;d.y+=d.vy*dt;d.x+=d.vx*dt;d.rot+=d.vr*dt});debris=debris.filter(d=>d.y<baseY()+camY+H);
+  parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.15*dt;p.life-=dt});parts=parts.filter(p=>p.life>0);
+  stack.forEach(s=>{if(s.sq)s.sq=Math.max(0,s.sq-.08*dt)});duckHop=Math.max(0,duckHop-.06*dt);perfectFlash=Math.max(0,perfectFlash-.04*dt);
+  if(fallDuck){fallDuck.vy+=.4*dt;fallDuck.y+=fallDuck.vy*dt;fallDuck.x+=fallDuck.vx*dt;fallDuck.rot+=.08*dt}
+}
+
+/* ---------- drawing ---------- */
+const moonC=mkC(140,140,m=>{const g=m.createRadialGradient(70,70,10,70,70,68);g.addColorStop(0,'rgba(255,236,180,.35)');g.addColorStop(1,'rgba(255,236,180,0)');m.fillStyle=g;m.fillRect(0,0,140,140);
+  m.save();m.beginPath();m.arc(70,70,24,0,7);m.clip();const g2=m.createRadialGradient(60,60,2,60,60,28);g2.addColorStop(0,'#fffbe8');g2.addColorStop(1,'#f0d68e');m.fillStyle=g2;m.fillRect(40,40,60,60);
+  m.globalCompositeOperation='destination-out';m.beginPath();m.arc(82,62,21,0,7);m.fill();m.restore();});
+const townC=mkC(360,120,g=>{ // далеке місто з вогниками
+  for(let i=0;i<14;i++){const w=18+((i*13)%16),h=30+((i*29)%60),x=i*26-4;const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#3a2a6c');gr.addColorStop(1,'#271a4f');g.fillStyle=gr;g.fillRect(x,120-h,w,h);
+    for(let wy=120-h+6;wy<114;wy+=9)for(let wx=x+3;wx<x+w-4;wx+=7){if((wx*3+wy*7+i)%5<2){g.fillStyle='rgba(255,200,100,.75)';g.fillRect(wx,wy,3,4)}}}
+  g.fillStyle='rgba(235,240,255,.7)';for(let i=0;i<14;i++){const w=18+((i*13)%16),h=30+((i*29)%60),x=i*26-4;g.fillRect(x-1,120-h-2,w+2,3)}});
+let tw=0;
+function bg(){
+  tw=performance.now()/1000;const k=Math.min(1,camY/2400);
+  const g=lg(0,0,0,H,[[0,`hsl(${255-k*15},${55}%,${10-k*4}%)`],[.6,`hsl(${265-k*20},50%,${19-k*8}%)`],[1,`hsl(${290-k*30},45%,${30-k*14}%)`]]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  for(let i=0;i<55;i++){const x=(i*97+11)%W,y=((((i*173+camY*.15)%(H+20))+H+20)%(H+20))-10;cx.globalAlpha=.25+.6*(.5+.5*Math.sin(tw*1.7+i*1.3))*Math.min(1,.4+k);cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,i%6===0?1.5:.85,0,7);cx.fill()}cx.globalAlpha=1;
+  cx.drawImage(moonC,W-150,20+Math.min(200,camY*.05),140,140);
+  // aurora appears higher up
+  if(k>.15){for(let j=0;j<2;j++){const y0=H*.18+j*34,f=x=>y0+Math.sin(x*.017+tw*(j?.4:.28)+j*2)*22;cx.globalAlpha=Math.min(1,(k-.15)*2);
+    cx.fillStyle=lg(0,y0-24,0,y0+64,[[0,'rgba(0,0,0,0)'],[.5,j?'rgba(167,139,250,.18)':'rgba(45,212,191,.17)'],[1,'rgba(0,0,0,0)']]);
+    cx.beginPath();for(let x=0;x<=W;x+=12)cx.lineTo(x,f(x)-4);for(let x=W;x>=0;x-=12)cx.lineTo(x,f(x)+46);cx.closePath();cx.fill();cx.globalAlpha=1}}
+  // town + hill sink as tower grows
+  const by=baseY()+camY*.35;cx.drawImage(townC,0,by-150,360,120);
+  cx.fillStyle=lg(0,by-60,0,by,[[0,'rgba(170,140,230,0)'],[1,'rgba(190,170,240,.3)']]);cx.fillRect(0,by-60,W,60);
+  for(const s of snow){if(s.r>1.6)continue;s.y+=s.s*.8;s.x+=Math.sin((s.y+s.r*50)/40)*.3;const y=((((s.y+camY*.3)%(H+20))+H+20)%(H+20))-10;cx.fillStyle='rgba(255,255,255,.5)';cx.beginPath();cx.arc(((s.x%W)+W)%W,y,s.r*.8,0,7);cx.fill()}
+}
+function ground(){
+  const gy=baseY()+camY;if(gy>H+40)return;
+  cx.fillStyle=lg(0,gy,0,gy+200,[[0,'#ffffff'],[.1,'#e9f0ff'],[1,'#b9c8ef']]);cx.beginPath();cx.moveTo(0,gy+14);cx.quadraticCurveTo(W/2,gy-16,W,gy+14);cx.lineTo(W,H+10);cx.lineTo(0,H+10);cx.closePath();cx.fill();
+  // санки-платформа під вежею
+  const s0=stack[0];const sx=s0.x-8,sw=s0.w+16;
+  cx.fillStyle=lg(0,gy-8,0,gy+6,[[0,'#c0743a'],[1,'#7a4220']]);rr(sx,gy-8,sw,10,4);cx.fill();
+  cx.strokeStyle='#e5243f';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(sx+6,gy+2);cx.lineTo(sx+6,gy+7);cx.moveTo(sx+sw-6,gy+2);cx.lineTo(sx+sw-6,gy+7);cx.moveTo(sx-6,gy+9);cx.quadraticCurveTo(sx+sw/2,gy+12,sx+sw+8,gy+9);cx.quadraticCurveTo(sx+sw+16,gy+8,sx+sw+12,gy+1);cx.stroke();cx.lineCap='butt';
+}
+function gift(x,y,w,c,sq=0){
+  const [c1,c2,rib]=PAL[c%PAL.length];const h=BH,d=DEPTH,yy=y+sq*3;
+  // side + top faces (isometric depth)
+  cx.beginPath();cx.moveTo(x+w,yy);cx.lineTo(x+w+d*.7,yy-d*.55);cx.lineTo(x+w+d*.7,yy+h-d*.55);cx.lineTo(x+w,yy+h);cx.closePath();cx.fillStyle=c2;cx.fill();
+  cx.beginPath();cx.moveTo(x,yy);cx.lineTo(x+d*.7,yy-d*.55);cx.lineTo(x+w+d*.7,yy-d*.55);cx.lineTo(x+w,yy);cx.closePath();cx.fillStyle=lg(0,yy-d,0,yy,[[0,'#ffffff'],[1,c1]]);cx.fill();
+  // front
+  cx.fillStyle=lg(x,yy,x+w*.7,yy+h,[[0,c1],[1,c2]]);cx.fillRect(x,yy,w,h);
+  cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(x,yy,w,4);cx.fillStyle='rgba(0,0,0,.12)';cx.fillRect(x,yy+h-3,w,3);
+  // ribbon
+  if(w>14){const rx=x+w/2-3.5;cx.fillStyle=lg(rx,0,rx+7,0,[[0,rib],[.5,'#fff6c4'],[1,rib]]);cx.fillRect(rx,yy,7,h);
+    cx.beginPath();cx.moveTo(rx,yy);cx.lineTo(rx+d*.7,yy-d*.55);cx.lineTo(rx+7+d*.7,yy-d*.55);cx.lineTo(rx+7,yy);cx.closePath();cx.fillStyle=rib;cx.fill()}
+}
+function drawDuck(x,y,rot=0,hop=0){if(!(duckImg.complete&&duckImg.naturalWidth))return;const iw=46,ih=iw*duckImg.naturalHeight/duckImg.naturalWidth;
+  cx.save();cx.translate(x,y-Math.sin(hop*Math.PI)*16-DEPTH*.55);cx.rotate(rot);
+  cx.drawImage(glowDot('rgba(255,215,80,.35)',40),-40,-ih/2-40,80,80);
+  cx.drawImage(duckImg,-iw/2,-ih,iw,ih);
+  cx.fillStyle=lg(-2,-ih-14,20,-ih+2,[[0,'#ff5a6e'],[1,'#c81d34']]);cx.beginPath();cx.moveTo(-2,-ih+4);cx.quadraticCurveTo(10,-ih-12,22,-ih);cx.lineTo(14,-ih+8);cx.closePath();cx.fill();
+  cx.fillStyle='#fff';rr(-4,-ih+2,20,6,3);cx.fill();cx.beginPath();cx.arc(22,-ih,3.5,0,7);cx.fill();cx.restore()}
+function draw(){
+  cx.save();if(shake>0){cx.translate(rnd(-shake,shake),rnd(-shake,shake));shake*=.85;if(shake<.3)shake=0}
+  bg();
+  cx.save();cx.translate(0,camY);ground();
+  stack.forEach((s,i)=>gift(s.x,topY(i),s.w,s.c,s.sq||0));
+  if(perfectFlash>0){const t=stack[stack.length-1];cx.strokeStyle=`rgba(255,246,196,${perfectFlash})`;cx.lineWidth=3;cx.strokeRect(t.x-4*(1-perfectFlash),topY(stack.length-1)-4*(1-perfectFlash),t.w+8*(1-perfectFlash),BH+8*(1-perfectFlash))}
+  if(mover&&state==='play'){cx.globalAlpha=.9;gift(mover.x,mover.y,mover.w,mover.c);cx.globalAlpha=1}
+  debris.forEach(d=>{cx.save();cx.translate(d.x+d.w/2,d.y+BH/2);cx.rotate(d.rot);gift(-d.w/2,-BH/2,d.w,d.c);cx.restore()});
+  if(state!=='menu'){
+    if(fallDuck)drawDuck(fallDuck.x,fallDuck.y,fallDuck.rot,0);
+    else if(mover)drawDuck(mover.x+mover.w/2,mover.y,0,duckHop);}
+  parts.forEach(p=>{cx.globalAlpha=Math.max(0,p.life/45);cx.fillStyle=p.col;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill()});cx.globalAlpha=1;
+  cx.restore();
+  if(combo>=2&&state==='play'){cx.fillStyle='rgba(255,246,196,.95)';cx.font='800 15px Unbounded,sans-serif';cx.textAlign='center';cx.fillText('מושלם ×'+combo,W/2,H*.2)}
+  // near flakes
+  for(const s of snow){if(s.r<=1.6)continue;s.y+=s.s*1.2;s.x+=Math.sin((s.y+s.r*50)/40)*.4;const y=((((s.y+camY*.5)%(H+20))+H+20)%(H+20))-10,x=((s.x%W)+W)%W,r=s.r*1.7;cx.drawImage(glowDot('rgba(255,255,255,.85)',8),x-r,y-r,r*2,r*2)}
+  cx.restore();
+}
+function loop(t){
+  const dt=Math.min(2.5,(t-last)/16.67||1);last=t;
+  if(state==='play'||state==='over')update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+if('ontouchstart' in window||navigator.maxTouchPoints>0)document.body.classList.add('touch');
+setInterval(()=>document.body.classList.toggle('playing',state==='play'),300);
+resize();reset();renderMe();loadTop($('top1'));loadTop($('top3'));requestAnimationFrame(loop);
+</script>
+<script>
+/* iOS: без збільшення екрана від подвійного тапу */
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+let _lte=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lte<350&&e.cancelable&&!e.target.closest('input,a,textarea,button'))e.preventDefault();_lte=n},{passive:false});
+</script>
+</body>
+</html>

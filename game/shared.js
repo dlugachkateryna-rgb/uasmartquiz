@@ -6,8 +6,10 @@
    • сезонна тема — змінюється ТУТ для всіх ігор, рекорди лишаються
    ============================================================ */
 (function () {
-  const EN = /^\/en(\/|$)/.test(location.pathname);
-  const T = (uk, en) => (EN ? en : uk);
+  const LANG = /^\/he(\/|$)/.test(location.pathname) ? "he" : /^\/en(\/|$)/.test(location.pathname) ? "en" : "uk";
+  const EN = LANG !== "uk";
+  const HE = {"New Year":"השנה החדשה","New Year Quiz":"חידון השנה החדשה","Tel Aviv, “Sho?”":"תל אביב, “Sho?”","next quiz":"החידון הבא","Sign up →":"להרשמה ←","💡 Suggest a game":"💡 הציעו משחק","Suggest a game":"הציעו משחק","Which game should we add? 🎮":"איזה משחק להוסיף? 🎮","Describe your idea — we read every one. Maybe the next duck will be yours!":"תארו את הרעיון שלכם – אנחנו קוראים כל אחד. אולי הברווז הבא יהיה שלכם!","For example: a duck catching snowflakes, a quiz about Ukraine, sled races…":"למשל: ברווז שתופס פתיתי שלג, חידון על אוקראינה, מרוצי מזחלות…","Your nickname or name (optional)":"הכינוי או השם שלכם (לא חובה)","Cancel":"ביטול","Send":"שליחה","Write at least a few words 🙂":"כתבו לפחות כמה מילים 🙂","Sending…":"שולחים…","Thank you! 💛":"תודה! 💛","Idea received — the UA Smart Quiz team will definitely read it.":"הרעיון התקבל – הצוות של UA Smart Quiz בטוח יקרא אותו.","Couldn't send. Check your internet connection and try again.":"השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.","Close":"סגירה"};
+  const T = (uk, en) => (LANG === "he" ? (HE[en] || en) : LANG === "en" ? en : uk);
   const SB_URL = "https://wfpiihtcifwghdkulmpo.supabase.co";
   const SB_KEY = "sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp"; // публічний ключ (безпечно для браузера)
 
@@ -87,7 +89,7 @@
     },
     renderPromo() {
       const q = NEXT_QUIZ;
-      const html = `<div class="pi"><img src="${ROOT + q.photo}" alt=""><div><div class="pk">${T("найближчий квіз","next quiz")}</div><div class="pt">${q.title}</div><div class="pd">${q.when} · ${q.place}</div></div></div><a class="pb" href="${ROOT + (EN ? "en/" : "") + q.url}">${T("Зареєструватися →","Sign up →")}</a>`;
+      const html = `<div class="pi"><img src="${ROOT + q.photo}" alt=""><div><div class="pk">${T("найближчий квіз","next quiz")}</div><div class="pt">${q.title}</div><div class="pd">${q.when} · ${q.place}</div></div></div><a class="pb" href="${ROOT + (EN ? LANG + "/" : "") + q.url}">${T("Зареєструватися →","Sign up →")}</a>`;
       const expired = q.hideAfter && Date.now() > new Date(q.hideAfter).getTime();
       document.querySelectorAll("[data-promo]").forEach(el => { el.innerHTML = html; el.classList.toggle("hidden", !!expired); });
     }
