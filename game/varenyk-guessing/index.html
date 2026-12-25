@@ -7,9 +7,9 @@
 <link rel="alternate" hreflang="uk" href="https://uasmartquiz.com/game/varenyk-guessing/">
 <link rel="alternate" hreflang="en" href="https://uasmartquiz.com/en/game/varenyk-guessing/">
 <link rel="alternate" hreflang="he" href="https://uasmartquiz.com/he/game/varenyk-guessing/">
-<meta name="description" content="Словесна гра від UA Smart Quiz: вгадай українське слово з 5 літер за 6 спроб. Рівень за рівнем — дедалі складніше!">
+<meta name="description" content="Словесна гра від UA Smart Quiz: вгадай українське слово з 4–6 літер. Спершу легкі слова з підказкою, далі — довші й без підказок!">
 <meta property="og:title" content="Вареник Вгадує — гра UA Smart Quiz">
-<meta property="og:description" content="Словесна гра від UA Smart Quiz: вгадай українське слово з 5 літер за 6 спроб. Рівень за рівнем — дедалі складніше!">
+<meta property="og:description" content="Словесна гра від UA Smart Quiz: вгадай українське слово з 4–6 літер. Спершу легкі слова з підказкою, далі — довші й без підказок!">
 <meta property="og:image" content="https://uasmartquiz.com/game/varenyk-guessing/cover.jpg">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="../../photos/duck.png">
@@ -164,8 +164,8 @@ a{color:inherit}
 .tl{display:flex;gap:5px;background:rgba(26,22,36,.92);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .tl span{width:12px;height:12px;border-radius:50%;background:linear-gradient(160deg,#ffe066,#ff9d2e);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .tl span.off{background:rgba(255,255,255,.14);box-shadow:none}
-.wgrid{display:grid;gap:6px;width:min(100%,calc((100svh - 450px)*5/var(--rows,6)),330px);margin:0 auto;aspect-ratio:5/var(--rows,6)}
-.wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wgrid{display:grid;gap:6px;width:min(100%,calc((100svh - 450px)*var(--len,5)/var(--rows,6)),calc(66px*var(--len,5)));margin:0 auto;aspect-ratio:var(--len,5)/var(--rows,6)}
+.wrow{display:grid;grid-template-columns:repeat(var(--len,5),1fr);gap:6px}
 .wrow.shake{animation:shake .4s}
 .tile{position:relative;border-radius:22%;display:grid;place-items:center;font:800 clamp(18px,6vw,28px) Unbounded,sans-serif;text-transform:uppercase;color:#fff;
   background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
@@ -186,7 +186,7 @@ a{color:inherit}
 .key.wide{flex:1.5 1 0;max-width:62px;font-size:18px;background:linear-gradient(180deg,#8b5cf6,#6d3fd8)}
 .key.correct{background:linear-gradient(180deg,#5ee39a,#16a34a)}.key.present{background:linear-gradient(180deg,#ffe066,#f2a900);color:#1b1424}.key.absent{background:#2a2338;color:#7d7396}
 #scrPlay .tip{font-size:11.5px;margin:10px 0 0;line-height:1.45}
-@media (max-height:720px){#scrPlay .tip{display:none}.wgrid{width:min(100%,calc((100svh - 360px)*5/var(--rows,6)),330px)!important}.whint{margin-bottom:6px;padding:4px 12px;font-size:12.5px}}
+@media (max-height:720px){#scrPlay .tip{display:none}.wgrid{width:min(100%,calc((100svh - 360px)*var(--len,5)/var(--rows,6)),calc(66px*var(--len,5)))!important}.whint{margin-bottom:6px;padding:4px 12px;font-size:12.5px}}
 .key{position:relative}.key[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-4px;background:#ff5ea8;color:#fff;font:800 9.5px Rubik,sans-serif;border-radius:999px;padding:2px 4px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 
 .bar{flex-wrap:wrap;row-gap:8px}.bar .langbox{flex:none}
@@ -263,13 +263,24 @@ a{color:inherit}
 <script>
 const GAME_ID='varenyk-guessing';
 const LEVELS=["зірка", "свято", "сонце", "школа", "книга", "груша", "вишня", "весна", "пісня", "вікно", "двері", "ліжко", "кухня", "місто", "поїзд", "літак", "човен", "буква", "ручка", "зошит", "дошка", "сумка", "пенал", "екран", "мишка", "ранок", "вечір", "осінь", "річка", "вітер", "білка", "заєць", "гуска", "рибка", "олень", "салют", "дзвін", "друзі", "онука", "герой", "пірат", "кухар", "лікар", "лицар", "вафля", "цукор", "масло", "пиріг", "горіх", "слива", "кавун", "листя", "стіна", "шапка", "миска", "площа", "думка", "брови", "светр", "мороз", "сукня", "хокей", "гонка", "фішка", "балон", "казка", "бокал", "келих", "кобза", "гопак", "вінок", "маска", "хутір", "нитка", "голка", "сокіл", "павук", "лампа", "ложка", "санки", "карта", "слово", "парта", "фарба", "папір", "серце", "трава", "озеро", "берег", "хмара", "курка", "ворон", "шишка", "сусід", "бабця", "козак", "тісто", "фраза", "дідух", "бубон", "казан", "панда", "вовна", "паска", "качка", "чашка", "какао", "жабка", "кішка", "песик", "ослик", "коник", "чайка", "дятел", "голуб", "гусак", "індик", "бобер", "баран", "зебра", "жираф", "коала", "банан", "лимон", "манго", "буряк", "томат", "горох", "салат", "омлет", "булка", "батон", "кефір", "сироп", "сухар", "ягода", "ожина", "фінік", "інжир", "диван", "килим", "штора", "відро", "мітла", "віник", "замок", "ганок", "сходи", "димар", "камін", "радіо", "марка", "пошта", "роман", "поема", "байка", "океан", "хвиля", "пісок", "скеля", "дощик", "туман", "обрій", "захід", "сосна", "ялина", "верба", "лілія", "бузок", "гілка", "зерно", "колос", "пекар", "учень", "актор", "автор", "гість", "тітка", "синок", "принц", "князь", "моряк", "рибак", "водій", "пілот", "юрист", "суддя", "танок", "танго", "вальс", "рояль", "спорт", "теніс", "шашки", "кубок", "успіх", "надія", "любов", "голос", "розум", "іспит", "сквер", "театр", "музей", "ліцей", "ринок", "базар", "палац", "собор", "метро", "таксі", "мопед", "катер", "баржа", "вагон", "рейка", "штани", "шорти", "чобіт", "туфлі", "кепка", "берет", "кожух", "плече", "спина", "живіт", "узвар", "кизил"];
-function tries(i){return i<20?7:i<70?6:5}
-/* нескінченні рівні: коли слова закінчуються — нове коло в іншому (сталому) порядку */
-function wordAt(i){const L=LEVELS.length;if(i<L)return LEVELS[i];const cyc=Math.floor(i/L),k=i%L;
-  let a=cyc*2654435761>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const o=LEVELS.map((_,j)=>j);for(let j=o.length-1;j>0;j--){const q=Math.floor(r()*(j+1));[o[j],o[q]]=[o[q],o[j]]}return LEVELS[o[k]]}
-function hintFirst(i){return i<30}
-function label(i){return `5 літер · ${tries(i)} спроб${hintFirst(i)?' · підказка':''}`}
+const W4=["кіно", "небо", "море", "сніг", "лист", "хата", "рука", "нога", "вода", "зима", "літо", "гора", "поле", "сова", "коза", "вовк", "риба", "сало", "борщ", "каша", "кава", "мило", "ключ", "двір", "парк", "міст", "село", "хліб", "стіл", "шафа", "кран", "ваза", "лось", "їжак", "шарф", "торт", "джем", "сіль", "перо", "вухо", "брат", "друг", "клас", "урок", "фото", "мрія", "ідея", "сміх", "жарт", "грім", "роса", "ріка", "став", "птах", "орел", "муха", "змія", "тигр", "слон", "жаба", "краб", "диня", "кріп", "ліфт", "мама", "тато"];
+const W6=["ялинка", "морква", "цибуля", "огірок", "гарбуз", "перець", "малина", "суниця", "яблуко", "собака", "корова", "кролик", "лисиця", "тюлень", "півень", "лелека", "лебідь", "синиця", "ящірка", "папуга", "ворона", "ковдра", "крісло", "полиця", "чайник", "кружка", "праска", "рушник", "свічка", "балкон", "підвал", "вулиця", "аптека", "вокзал", "школяр", "тунель", "фонтан", "дерево", "береза", "калина", "тополя", "квітка", "листок", "острів", "камінь", "печера", "долина", "хмарка", "місяць", "печиво", "пряник", "сирник", "пончик", "йогурт", "компот", "млинці", "оладки", "бабуся", "дідусь", "сестра", "донька", "дядько", "родина", "король", "солдат", "пастух", "фермер", "тренер", "співак", "шевець", "коваль", "гітара", "флейта", "ракета", "колесо", "машина", "кишеня", "куртка", "пальто", "джинси", "ремінь", "рюкзак", "глобус", "компас", "ліхтар", "камера", "медаль", "корона", "газета", "журнал", "дружба", "спокій", "музика", "танець", "пташка", "вітряк", "сніжок", "лижник", "футбол", "шахіст", "турнір", "рекорд", "кубики", "лялька", "альбом", "бантик", "кулька", "бенкет", "вечеря", "бублик", "пампух", "деруни", "арахіс", "ананас", "молоко", "вершки", "шпинат", "щавель", "селера", "лісник", "матрос", "скриня", "медуза", "зайчик", "кошеня", "гусеня", "каченя", "зозуля", "сорока", "снігур", "яструб"];
+/* Рівні: спершу короткі слова з підказкою, далі довші й без підказок. Ускладнення повільне.
+   [до рівня (включно), довжина, спроб, підказка: 'first' — перша літера, 'some' — якась літера десь у слові, '' — без] */
+const PLAN=[[20,4,7,'first'],[40,4,6,'some'],[70,5,7,'first'],[110,5,6,'some'],[170,5,6,''],[220,6,7,'some'],[290,6,6,'']];
+function stage(i){const n=i+1;for(const p of PLAN)if(n<=p[0])return {len:p[1],tries:p[2],hint:p[3]};
+  // далі — нескінченно: по черзі 5 і 6 літер, без підказок; з 400-го у 5-літерних — 5 спроб
+  const len=n%2?5:6;return {len,tries:len===5&&n>400?5:6,hint:''}}
+const POOL={4:W4,5:LEVELS,6:W6};
+function nthOfLen(i,len){let k=0;for(let j=0;j<i;j++)if(stage(j).len===len)k++;return k} // скільки рівнів цієї довжини було раніше
+function pick(list,k){const L=list.length;if(k<L)return list[k];const cyc=Math.floor(k/L),q=k%L; // нове коло — інший сталий порядок
+  let a=(cyc*2654435761+L)>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const o=list.map((_,j)=>j);for(let j=o.length-1;j>0;j--){const x=Math.floor(r()*(j+1));[o[j],o[x]]=[o[x],o[j]]}return list[o[q]]}
+function wordAt(i){const st=stage(i);return pick(POOL[st.len],nthOfLen(i,st.len))}
+function tries(i){return stage(i).tries}
+function hintFirst(i){return stage(i).hint==='first'}
+const LEN_LBL={4:'4 літери',5:'5 літер',6:'6 літер'},NEED={4:'Потрібно 4 літери',5:'Потрібно 5 літер',6:'Потрібно 6 літер'};
+function label(i){const st=stage(i);return LEN_LBL[st.len]+' · '+st.tries+' спроб'+(st.hint?' · підказка':'')}
 const COLORS=['#ffd65c','#bba2ff','#ff9cc9','#73e2c4','#8ccfff','#ffb07a','#b2e58a','#efa3ff','#9da9ff','#ffd2ad'];
 const PAW='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 94 C44 86 30 62 13 30 Q11 25 16 27 Q31 37 39 33 L46 9 Q50 3 54 9 L61 33 Q69 37 84 27 Q89 25 87 30 C70 62 56 86 50 94Z" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/><path d="M50 84 L50 22 M50 84 L22 34 M50 84 L78 34" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity=".08"/></svg>');
 const DUCK='../../photos/duck.png';
@@ -306,7 +317,7 @@ $('toLevels').onclick=()=>openLevels();
 function screen(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function done(){return Math.max(me?me.best||0:0, (()=>{try{return +localStorage.getItem('varenyk_local_'+(me&&me.username))||0}catch(_){return 0}})())}
 function openLevels(){
-  const d=done(),shown=Math.max(LEVELS.length,d+12);$('lvCount').textContent=`${d} пройдено`;$('lvProg').style.width=Math.min(100,d/LEVELS.length*100)+'%';
+  const d=done(),shown=Math.max(290,d+12);$('lvCount').textContent=`${d} пройдено`;$('lvProg').style.width=Math.min(100,d/290*100)+'%';
   $('lvGrid').innerHTML=Array.from({length:shown},(_,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
     return `<div class="lv ${st}" data-i="${i}"><img src="${DUCK}" alt=""><b>${n}</b><small>${label(i)}</small></div>`}).join('');
   screen('scrLevels');
@@ -324,32 +335,38 @@ const CODE2UA={KeyQ:'й',KeyW:'ц',KeyE:'у',KeyR:'к',KeyT:'е',KeyY:'н',KeyU:
 const UA_LET=new Set(KB.flat().filter(k=>k.length===1));
 const VOW=new Set('аеєиіїоуюя');
 function startLevel(i){
-  cur={i,word:wordAt(i),max:tries(i),rows:[],typed:'',over:false,busy:false,keys:{}};
+  cur={i,word:wordAt(i),len:stage(i).len,max:tries(i),rows:[],typed:'',over:false,busy:false,keys:{}};
   $('plTitle').innerHTML=`Рівень ${i+1}<small>${label(i)}</small>`;
-  const g=$('wgrid');g.innerHTML='';g.style.gridTemplateRows=`repeat(${cur.max},1fr)`;g.style.setProperty('--rows',cur.max);
-  for(let r=0;r<cur.max;r++){const row=document.createElement('div');row.className='wrow';for(let c=0;c<5;c++){const t=document.createElement('div');t.className='tile';row.appendChild(t)}g.appendChild(row)}
+  const g=$('wgrid');g.innerHTML='';g.style.gridTemplateRows=`repeat(${cur.max},1fr)`;g.style.setProperty('--rows',cur.max);g.style.setProperty('--len',cur.len);
+  for(let r=0;r<cur.max;r++){const row=document.createElement('div');row.className='wrow';for(let c=0;c<cur.len;c++){const t=document.createElement('div');t.className='tile';row.appendChild(t)}g.appendChild(row)}
   $('kb').innerHTML=KB.map(row=>`<div class="krow">${row.map(k=>`<button class="key${k.length>1?' wide':''}" data-k="${k}">${k==='enter'?'✓':k==='back'?'⌫':k}</button>`).join('')}</div>`).join('');
   $('wmsg').textContent='';renderTries();screen('scrPlay');
-  const h=$('whint');if(hintFirst(i)){const ch=cur.word[0];h.innerHTML=`💡 Підказка: слово починається на <b>${ch.toUpperCase()}</b>`;h.style.display='block';
-    cur.keys[ch]='correct';const kb=document.querySelector(`#kb .key[data-k="${ch}"]`);if(kb)kb.classList.add('correct');}else{h.style.display='none'}
+  const h=$('whint'),hs=stage(i).hint;
+  if(hs==='first'){const ch=cur.word[0];h.innerHTML=`💡 Підказка: слово починається на <b>${ch.toUpperCase()}</b>`;h.style.display='block';
+    cur.keys[ch]='correct';const kb=document.querySelector(`#kb .key[data-k="${ch}"]`);if(kb)kb.classList.add('correct');}
+  else if(hs==='some'){ // якась літера (не перша), місце не кажемо
+    const opts=[...cur.word].map((c,j)=>[c,j]).filter(([c,j])=>j>0&&c!==cur.word[0]);const ch=opts[(i*7)%opts.length][0];
+    h.innerHTML=`💡 Підказка: у слові є літера <b>${ch.toUpperCase()}</b> — знайди, де вона`;h.style.display='block';
+    cur.keys[ch]='present';const kb=document.querySelector(`#kb .key[data-k="${ch}"]`);if(kb)kb.classList.add('present');}
+  else{h.style.display='none'}
 }
 function renderTries(){const left=cur.max-cur.rows.length;$('triesLeft').innerHTML=Array.from({length:cur.max},(_,i)=>`<span class="${i<left?'':'off'}"></span>`).join('')}
 function rowEl(r){return $('wgrid').children[r]}
 function paintTyping(){const row=rowEl(cur.rows.length);if(!row)return;[...row.children].forEach((t,i)=>{const ch=cur.typed[i]||'';if(t.textContent!==ch){t.textContent=ch;t.classList.toggle('filled',!!ch);if(ch){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}}})}
 function msg(t){const m=$('wmsg');m.textContent=t;m.classList.remove('show');void m.offsetWidth;m.classList.add('show')}
 function shakeRow(){const row=rowEl(cur.rows.length);row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake')}
-function evaluate(g,w){const res=Array(5).fill('absent'),cnt={};
-  for(let i=0;i<5;i++){if(g[i]===w[i])res[i]='correct';else cnt[w[i]]=(cnt[w[i]]||0)+1}
-  for(let i=0;i<5;i++){if(res[i]!=='correct'&&cnt[g[i]]>0){res[i]='present';cnt[g[i]]--}}return res}
+function evaluate(g,w){const n=w.length,res=Array(n).fill('absent'),cnt={};
+  for(let i=0;i<n;i++){if(g[i]===w[i])res[i]='correct';else cnt[w[i]]=(cnt[w[i]]||0)+1}
+  for(let i=0;i<n;i++){if(res[i]!=='correct'&&cnt[g[i]]>0){res[i]='present';cnt[g[i]]--}}return res}
 function press(k){
   if(!cur||cur.over||cur.busy)return;
   if(k==='back'){cur.typed=cur.typed.slice(0,-1);paintTyping();return}
   if(k==='enter'){submitGuess();return}
-  if(UA_LET.has(k)&&cur.typed.length<5){cur.typed+=k;paintTyping()}
+  if(UA_LET.has(k)&&cur.typed.length<cur.len){cur.typed+=k;paintTyping()}
 }
 function submitGuess(){
   const g=cur.typed;
-  if(g.length<5){msg('Потрібно 5 літер');shakeRow();return}
+  if(g.length<cur.len){msg(NEED[cur.len]);shakeRow();return}
   if(![...g].some(ch=>VOW.has(ch))||new Set(g).size<2){msg('Схоже, такого слова немає');shakeRow();return}
   const res=evaluate(g,cur.word),r=cur.rows.length,row=rowEl(r);cur.rows.push(g);cur.typed='';cur.busy=true;
   [...row.children].forEach((t,i)=>setTimeout(()=>{t.classList.add('flip');setTimeout(()=>{t.classList.add(res[i])},180)},i*170));
@@ -361,7 +378,7 @@ function submitGuess(){
     cur.busy=false;renderTries();
     if(g===cur.word){[...row.children].forEach((t,i)=>setTimeout(()=>{t.classList.add('jump')},i*80));if(navigator.vibrate)navigator.vibrate(15);win();}
     else if(cur.rows.length>=cur.max){cur.over=true;if(navigator.vibrate)navigator.vibrate([30,40,30]);setTimeout(()=>$('mLose').classList.add('on'),500)}
-  },5*170+260);
+  },cur.len*170+260);
 }
 $('kb').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)press(b.dataset.k)});
 addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(!$('scrPlay').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
