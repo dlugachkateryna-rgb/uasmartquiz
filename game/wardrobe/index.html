@@ -120,8 +120,8 @@ h1 em{font-style:normal;color:var(--yellow)}
 const $=id=>document.getElementById(id);
 const LOOK0=(window.UASQ&&UASQ.look())||{};
 const CUR={fish:'🐟',feather:'🪶',grain:'🌾',berry:'🍒',star:'⭐'};
-const TABS=[['colors','🎨 Кольори'],['outfit','👕 Вбрання'],['glasses','🕶️ Окуляри'],['hat','🎩 Головні убори'],['more','✨ Інше']];
-const ORDER=['outfit','neck','glasses','hat','accessory','costume']; // порядок шарів знизу вгору
+const TABS=[['colors','🎨 Кольори'],['outfit','👕 Вбрання'],['glasses','🕶️ Окуляри'],['hat','🎩 Головні убори'],['pet','🐾 Улюбленці'],['more','✨ Інше']];
+const ORDER=['outfit','neck','glasses','hat','accessory','costume','pet']; // порядок шарів знизу вгору
 const EXCL={costume:['hat','glasses'],hat:['costume'],glasses:['costume']}; // що з чим не носиться
 let MAN=null,tab='colors',worn={};
 /* ---- безкоштовні кольори частин качки ---- */
@@ -193,7 +193,7 @@ $('random').onclick=()=>{worn={};const pick=c=>{const l=MAN.items.filter(i=>i.ca
 // живий фон: бульбашки й зірочки
 (()=>{const fx=$('fx');for(let i=0;i<22;i++){const e=document.createElement('i');const star=i%4===0;if(star){e.className='s';e.textContent='✦'}
   const z=Math.random()*8+4;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;font-size:${z+6}px;opacity:${Math.random()*.5+.25};animation-duration:${Math.random()*8+7}s;animation-delay:-${Math.random()*14}s;--dx:${Math.random()*60-30}px`;fx.appendChild(e)}})();
-fetch('items.json?v=2').then(r=>r.json()).then(m=>{MAN=m;renderDuck();renderGrid()});
+fetch('items.json?v=4').then(r=>r.json()).then(m=>{MAN=m;renderDuck();renderGrid()});
 renderWallet();if(window.UASQ&&UASQ.refresh)UASQ.refresh().then(renderWallet).catch(()=>{});
 </script>
 </body>

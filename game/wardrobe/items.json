@@ -859,6 +859,204 @@
 "h": 236,
 "cur": "fish",
 "price": 150
+},
+{
+"id": "alpaca",
+"cat": "pet",
+"name": "Альпака",
+"x": 46,
+"y": 590,
+"w": 169,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "bunny",
+"cat": "pet",
+"name": "Зайчик",
+"x": 12,
+"y": 590,
+"w": 237,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "capybara",
+"cat": "pet",
+"name": "Капібара",
+"x": 32,
+"y": 590,
+"w": 197,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "corgi",
+"cat": "pet",
+"name": "Коргі",
+"x": 10,
+"y": 590,
+"w": 240,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "duckling",
+"cat": "pet",
+"name": "Каченя",
+"x": 34,
+"y": 590,
+"w": 192,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "fennec",
+"cat": "pet",
+"name": "Фенек",
+"x": 25,
+"y": 590,
+"w": 211,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "frog",
+"cat": "pet",
+"name": "Жабка",
+"x": 34,
+"y": 590,
+"w": 193,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "hedgehog",
+"cat": "pet",
+"name": "Їжачок",
+"x": 21,
+"y": 590,
+"w": 219,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "kitten",
+"cat": "pet",
+"name": "Кошеня",
+"x": 26,
+"y": 590,
+"w": 209,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "koala",
+"cat": "pet",
+"name": "Коала",
+"x": 12,
+"y": 590,
+"w": 237,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "otter",
+"cat": "pet",
+"name": "Видра",
+"x": 21,
+"y": 590,
+"w": 219,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "penguin",
+"cat": "pet",
+"name": "Пінгвін",
+"x": 31,
+"y": 590,
+"w": 198,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "puppy",
+"cat": "pet",
+"name": "Цуценя",
+"x": 31,
+"y": 590,
+"w": 198,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "raccoon",
+"cat": "pet",
+"name": "Єнот",
+"x": 20,
+"y": 590,
+"w": 221,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "red-panda",
+"cat": "pet",
+"name": "Червона панда",
+"x": 18,
+"y": 590,
+"w": 224,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "sloth",
+"cat": "pet",
+"name": "Лінивець",
+"x": 7,
+"y": 590,
+"w": 246,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "turtle",
+"cat": "pet",
+"name": "Черепаха",
+"x": 7,
+"y": 590,
+"w": 247,
+"h": 215,
+"cur": "star",
+"price": 150
+},
+{
+"id": "tuxedo-cat",
+"cat": "pet",
+"name": "Котик у смокінгу",
+"x": 18,
+"y": 590,
+"w": 225,
+"h": 215,
+"cur": "star",
+"price": 150
 }
 ]
 }

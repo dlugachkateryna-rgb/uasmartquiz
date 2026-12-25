@@ -23,7 +23,7 @@ begin
   if p_look ? 'w' then
     if jsonb_typeof(p_look->'w') <> 'object' then return json_build_object('ok', false, 'err', 'bad_input'); end if;
     for k, v in select key, value #>> '{}' from jsonb_each(p_look->'w') loop
-      if k not in ('outfit','neck','glasses','hat','accessory','costume','shoes','hand','back','face')
+      if k not in ('outfit','neck','glasses','hat','accessory','costume','shoes','hand','back','face','pet')
          or v !~ '^[a-z0-9-]{1,30}$' then return json_build_object('ok', false, 'err', 'bad_input'); end if;
     end loop;
   end if;

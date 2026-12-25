@@ -3,12 +3,12 @@
    look = {c:{body,eyes,beak,cheeks,feet}, w:{outfit,neck,glasses,hat,accessory,costume}} */
 (function () {
   const ROOT = '/game/wardrobe/';
-  const ORDER = ['outfit', 'neck', 'glasses', 'hat', 'accessory', 'costume'];
+  const ORDER = ['outfit', 'neck', 'glasses', 'hat', 'accessory', 'costume', 'pet'];
   const PARTS = [[1, 'body', '#fecb03'], [5, 'eyes', '#1e0f07'], [2, 'beak', '#fd8103'], [3, 'cheeks', '#fe891e'], [4, 'feet', '#fd7a04']];
   const img = {}, data = {}, reg = {}, cache = {};
   let MAN = null;
   const load = src => img[src] || (img[src] = new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src; }));
-  const man = () => MAN || (MAN = fetch(ROOT + 'items.json?v=3').then(r => r.json()));
+  const man = () => MAN || (MAN = fetch(ROOT + 'items.json?v=4').then(r => r.json()));
   const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2; let h = 0, s = 0; if (M !== m) { const d = M - m; s = l > .5 ? d / (2 - M - m) : d / (M + m); h = M === r ? (g - b) / d + (g < b ? 6 : 0) : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
   function hsl2rgb(h, s, l) { if (!s) return [l * 255, l * 255, l * 255]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = t => { t < 0 && (t += 1); t > 1 && (t -= 1); return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; }

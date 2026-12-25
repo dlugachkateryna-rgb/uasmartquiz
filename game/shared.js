@@ -88,7 +88,7 @@
       if (a) { a.look = look; LS.set(ACC_KEY, a); UASQ._looks[a.username] = look; rpc("ua_set_look", { p_token: a.token, p_look: look }).catch(() => {}); }
       UASQ._decorate && UASQ._decorate(true);
     },
-    duck() { return UASQ._duckP || (UASQ._duckP = new Promise((ok, no) => { if (window.UADuck) return ok(window.UADuck); const sc = document.createElement("script"); sc.src = "/game/wardrobe/duck.js?v=1"; sc.onload = () => ok(window.UADuck); sc.onerror = no; document.head.appendChild(sc); })); },
+    duck() { return UASQ._duckP || (UASQ._duckP = new Promise((ok, no) => { if (window.UADuck) return ok(window.UADuck); const sc = document.createElement("script"); sc.src = "/game/wardrobe/duck.js?v=2"; sc.onload = () => ok(window.UADuck); sc.onerror = no; document.head.appendChild(sc); })); },
     // качечки біля ніків у рейтингах і біля мого ніку
     _decorate(force) {
       clearTimeout(UASQ._decT); UASQ._decT = setTimeout(async () => {
