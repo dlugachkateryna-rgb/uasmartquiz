@@ -67,16 +67,49 @@
       await UASQ.refresh();
       return { ok: true, username: r.username };
     },
-    logout() { LS.del(ACC_KEY); },
+    logout() { LS.del(ACC_KEY); UASQ._decorate && UASQ._decorate(true); },
     async refresh() { // підтягнути рекорди з сервера
       const a = LS.get(ACC_KEY); if (!a) return null;
       try {
         const r = await rpc("ua_me", { p_token: a.token });
         if (!r.ok) { LS.del(ACC_KEY); return null; }
-        a.scores = r.scores || {}; if (r.items) a.items = r.items; LS.set(ACC_KEY, a); return a;
+        a.scores = r.scores || {}; if (r.items) a.items = r.items;
+        const loc = LS.get("uasq_duck_look_v2");
+        if (r.look) a.look = r.look; else if (loc && (loc.c || loc.w)) { a.look = loc; rpc("ua_set_look", { p_token: a.token, p_look: loc }).catch(() => {}); }
+        LS.set(ACC_KEY, a); UASQ._decorate && UASQ._decorate(true); return a;
       } catch (_) { return a; }
     },
-    async top(game) { return rpc("ua_top", { p_game: game }); },
+    async top(game) { const rows = await rpc("ua_top", { p_game: game }); (rows || []).forEach(r => { UASQ._looks[r.username] = r.look || {}; }); setTimeout(() => UASQ._decorate && UASQ._decorate(), 0); return rows; },
+    _looks: {},
+    // образ качки гравця: кольори (c) і вбрання (w)
+    look() { const a = LS.get(ACC_KEY); return (a && a.look) || LS.get("uasq_duck_look_v2") || {}; },
+    setLook(look) {
+      LS.set("uasq_duck_look_v2", look); const a = LS.get(ACC_KEY);
+      if (a) { a.look = look; LS.set(ACC_KEY, a); UASQ._looks[a.username] = look; rpc("ua_set_look", { p_token: a.token, p_look: look }).catch(() => {}); }
+      UASQ._decorate && UASQ._decorate(true);
+    },
+    duck() { return UASQ._duckP || (UASQ._duckP = new Promise((ok, no) => { if (window.UADuck) return ok(window.UADuck); const sc = document.createElement("script"); sc.src = "/game/wardrobe/duck.js?v=1"; sc.onload = () => ok(window.UADuck); sc.onerror = no; document.head.appendChild(sc); })); },
+    // качечки біля ніків у рейтингах і біля мого ніку
+    _decorate(force) {
+      clearTimeout(UASQ._decT); UASQ._decT = setTimeout(async () => {
+        try {
+          if (!document.getElementById("uasq-ava-css")) { const st = document.createElement("style"); st.id = "uasq-ava-css";
+            st.textContent = ".uasq-ava{width:30px;height:30px;flex:none;display:inline-block;vertical-align:middle;margin:-4px 7px -4px 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.14),rgba(255,255,255,.03))}.uasq-ava.uasq-ava-me{width:34px;height:34px}";
+            document.head.appendChild(st); }
+          const a = LS.get(ACC_KEY), D = await UASQ.duck();
+          const lis = [...document.querySelectorAll("ol li span.n")].filter(n => force || !n.dataset.duck);
+          for (const n of lis) {
+            const name = n.textContent.trim(); n.dataset.duck = 1;
+            const look = (a && name === a.username) ? UASQ.look() : UASQ._looks[name]; if (look === undefined) continue;
+            const old = n.parentNode.querySelector(".uasq-ava"); const c = new Image(); c.src = (await D.canvas(look, 30)).toDataURL(); c.alt = ""; c.className = "uasq-ava";
+            old ? old.replaceWith(c) : n.parentNode.insertBefore(c, n);
+          }
+          const me = document.getElementById("meName");
+          if (me && a) { const c = new Image(); c.src = (await D.canvas(UASQ.look(), 34)).toDataURL(); c.alt = ""; c.className = "uasq-ava uasq-ava-me"; c.id = "uasq-me-ava"; const o = document.getElementById("uasq-me-ava"); o ? o.replaceWith(c) : me.parentNode.insertBefore(c, me); }
+          else { const o = document.getElementById("uasq-me-ava"); if (o && !a) o.remove(); }
+        } catch (_) {}
+      }, 60);
+    },
     async submit(game, score) {
       const a = LS.get(ACC_KEY); if (!a) return { ok: false, err: "no_account" };
       if (score > UASQ.best(game)) UASQ._saveBest(game, score);
@@ -228,5 +261,6 @@
   };
 
   window.UASQ = UASQ;
-  document.addEventListener("DOMContentLoaded", () => { UASQ.renderPromo(); UASQ.mountIdea(); UASQ._earnNote(); });
+  document.addEventListener("DOMContentLoaded", () => { UASQ.renderPromo(); UASQ.mountIdea(); UASQ._earnNote(); UASQ._decorate();
+    new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && (n.matches("li,ol") || n.querySelector && n.querySelector("li span.n"))))) UASQ._decorate(); }).observe(document.body, { childList: true, subtree: true }); });
 })();

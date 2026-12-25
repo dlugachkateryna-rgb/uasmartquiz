@@ -115,9 +115,10 @@ h1 em{font-style:normal;color:var(--yellow)}
     </div>
   </div>
 </div>
-<script src="../shared.js?v=20261225f"></script>
+<script src="../shared.js?v=20261225h"></script>
 <script>
 const $=id=>document.getElementById(id);
+const LOOK0=(window.UASQ&&UASQ.look())||{};
 const CUR={fish:'🐟',feather:'🪶',grain:'🌾',berry:'🍒',star:'⭐'};
 const TABS=[['colors','🎨 Кольори'],['outfit','👕 Вбрання'],['glasses','🕶️ Окуляри'],['hat','🎩 Головні убори'],['more','✨ Інше']];
 const ORDER=['outfit','neck','glasses','hat','accessory','costume']; // порядок шарів знизу вгору
@@ -129,7 +130,7 @@ const PARTS=[[1,'body','Пірʼя','#fecb03',['#fecb03','#fff3c4','#ffffff','#f
   [2,'beak','Дзьоб','#fd8103',['#fd8103','#ffb300','#ff5a5a','#ff7ab8','#7c5cff','#3fbf6a']],
   [3,'cheeks','Щічки','#fe891e',['#fe891e','#ff6b8b','#ff9ec7','#c9a7ff','#ff4f4f','#ffd1dc']],
   [4,'feet','Лапки','#fd7a04',['#fd7a04','#ff4f4f','#ff7ab8','#5b8cff','#3fbf6a','#7a5230']]];
-let colors={};try{colors=JSON.parse(localStorage.getItem('uasq_duck_colors')||'{}')||{}}catch(_){colors={}}
+let colors=Object.assign({},LOOK0.c||{});
 const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
 function hsl2rgb(h,s,l){if(!s)return[l*255,l*255,l*255];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t<0&&(t+=1);t>1&&(t-=1);return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3)*255,f(h)*255,f(h-1/3)*255]}
@@ -151,8 +152,8 @@ function renderColors(){
   return '<div class="cols">'+PARTS.map(([k,key,lbl,def,pal])=>{const cur=colors[key]||def;
     return `<div class="crow"><b>${lbl}${k===1?'<span class="free">безкоштовно</span>':''}</b><div class="sw">${pal.map(c=>`<button data-k="${key}" data-c="${c}" class="${c===cur?'on':''}" style="background:${c}" aria-label="${lbl} ${c}"></button>`).join('')}<label title="свій колір">🎨<input type="color" data-k="${key}" value="${cur}"></label></div></div>`}).join('')+'<button class="btn" id="colReset" style="justify-self:start">Повернути жовту качку</button></div>';
 }
-try{worn=JSON.parse(localStorage.getItem('uasq_duck_look')||'{}')||{}}catch(_){worn={}}
-const save=()=>{try{localStorage.setItem('uasq_duck_look',JSON.stringify(worn))}catch(_){}};
+worn=Object.assign({},LOOK0.w||{});
+const save=()=>{if(window.UASQ)UASQ.setLook({c:colors,w:worn})};
 
 function renderWallet(){
   const w=(window.UASQ&&UASQ.account&&UASQ.account())?UASQ.wallet():null;
@@ -179,7 +180,7 @@ function boing(txt){const d=$('inner');d.classList.remove('boing');void d.offset
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;renderGrid()};
 $('grid').addEventListener('input',e=>{const t=e.target;if(t.type!=='color')return;colors[t.dataset.k]=t.value;saveCol();paintBase()});
 $('grid').addEventListener('change',e=>{if(e.target.type==='color')renderGrid()});
-const saveCol=()=>{try{localStorage.setItem('uasq_duck_colors',JSON.stringify(colors))}catch(_){}};
+const saveCol=save;
 $('grid').onclick=e=>{const sw=e.target.closest('.sw button');if(sw){colors[sw.dataset.k]=sw.dataset.c;saveCol();paintBase();renderGrid();boing();return}
   if(e.target.id==='colReset'){colors={};saveCol();paintBase();renderGrid();return}
   const c=e.target.closest('.it');if(!c)return;const cat=c.dataset.c,id=c.dataset.i;
