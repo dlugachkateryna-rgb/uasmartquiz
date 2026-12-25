@@ -273,11 +273,15 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <div class="mlinks"><a href="/he/game/">תפריט המשחקים</a> · <a href="/he/">לאתר</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 const GAME_ID='varenyk-guessing';
-const LEVELS=["house", "water", "light", "music", "smile", "dream", "plant", "beach", "chair", "heart", "table", "party", "bread", "night", "story", "fruit", "games", "magic", "ocean", "cloud", "train", "lemon", "horse", "mouse", "space", "world", "juice", "candy", "brain", "phone", "movie", "dance", "snowy", "month", "earth", "quiet", "pilot", "round", "stage", "tiger", "zebra", "crown", "flame", "grape", "sport", "money", "shirt", "broke", "bring", "cream", "eight", "black", "field", "globe", "honey", "laugh", "north", "piano", "quick", "sugar", "tower", "voice", "watch", "young", "blink", "chalk", "drink", "frost", "glory", "jumbo", "knife", "lucky", "noble", "swirl", "flute", "crisp", "brave", "whale", "storm", "blaze", "charm", "happy", "river", "clock", "salad", "apple", "green", "sweet", "sleep", "hello", "pizza", "puppy", "dizzy", "jelly", "berry", "teeth", "geese", "glass", "shell", "skill", "funny", "kitty", "mummy", "daddy", "queen", "toast", "bloom"];
+const LEVELS=["house", "water", "light", "music", "smile", "dream", "plant", "beach", "chair", "heart", "table", "party", "bread", "night", "story", "fruit", "games", "magic", "ocean", "cloud", "train", "lemon", "horse", "mouse", "space", "world", "juice", "candy", "brain", "phone", "movie", "dance", "snowy", "month", "earth", "quiet", "pilot", "round", "stage", "tiger", "zebra", "crown", "flame", "grape", "sport", "money", "shirt", "broke", "bring", "cream", "eight", "black", "field", "globe", "honey", "laugh", "north", "piano", "quick", "sugar", "tower", "voice", "watch", "young", "blink", "chalk", "drink", "frost", "glory", "jumbo", "knife", "lucky", "noble", "swirl", "flute", "crisp", "brave", "whale", "storm", "blaze", "charm", "happy", "river", "clock", "salad", "apple", "green", "sweet", "sleep", "hello", "pizza", "puppy", "dizzy", "jelly", "berry", "teeth", "geese", "glass", "shell", "skill", "funny", "kitty", "mummy", "daddy", "queen", "toast", "bloom", "peach", "melon", "pasta", "sauce", "onion", "olive", "camel", "sheep", "goose", "eagle", "shark", "otter", "robin", "crane", "koala", "bison", "llama", "lemur", "skunk", "chess", "drums", "radio", "shelf", "towel", "brush", "spoon", "plate", "grass", "stone", "cliff", "coast", "hills", "nurse", "baker", "judge", "actor", "coach", "guest", "uncle", "hotel", "plaza", "court", "bench", "truck", "canoe", "yacht", "wagon", "pants", "shoes", "scarf", "jeans", "boots", "cloak", "honor", "pride", "peace", "trust", "truth", "dress", "lunch"];
 function tries(i){return i<20?7:i<70?6:5}
+/* нескінченні рівні: коли слова закінчуються — нове коло в іншому (сталому) порядку */
+function wordAt(i){const L=LEVELS.length;if(i<L)return LEVELS[i];const cyc=Math.floor(i/L),k=i%L;
+  let a=cyc*2654435761>>>0;const r=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const o=LEVELS.map((_,j)=>j);for(let j=o.length-1;j>0;j--){const q=Math.floor(r()*(j+1));[o[j],o[q]]=[o[q],o[j]]}return LEVELS[o[k]]}
 function hintFirst(i){return i<30}
 function label(i){return `5 אותיות · ${tries(i)} ניסיונות${hintFirst(i)?' · רמז':''}`}
 const COLORS=['#ffd65c','#bba2ff','#ff9cc9','#73e2c4','#8ccfff','#ffb07a','#b2e58a','#efa3ff','#9da9ff','#ffd2ad'];
@@ -316,8 +320,8 @@ $('toLevels').onclick=()=>openLevels();
 function screen(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function done(){return Math.max(me?me.best||0:0, (()=>{try{return +localStorage.getItem('varenyk_local_'+(me&&me.username))||0}catch(_){return 0}})())}
 function openLevels(){
-  const d=done();$('lvCount').textContent=`${d} מתוך ${LEVELS.length}`;$('lvProg').style.width=(d/LEVELS.length*100)+'%';
-  $('lvGrid').innerHTML=LEVELS.map((L,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
+  const d=done(),shown=Math.max(LEVELS.length,d+12);$('lvCount').textContent=`${d} הושלמו`;$('lvProg').style.width=Math.min(100,d/LEVELS.length*100)+'%';
+  $('lvGrid').innerHTML=Array.from({length:shown},(_,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
     return `<div class="lv ${st}" data-i="${i}"><img src="${DUCK}" alt=""><b>${n}</b><small>${label(i)}</small></div>`}).join('');
   screen('scrLevels');
   const nx=$('lvGrid').querySelector('.lv.next');if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:'smooth'}),150);
@@ -334,7 +338,7 @@ const CODE2UA=Object.fromEntries('qwertyuiopasdfghjklzxcvbnm'.split('').map(c=>[
 const UA_LET=new Set(KB.flat().filter(k=>k.length===1));
 const VOW=new Set('aeiouy');
 function startLevel(i){
-  cur={i,word:LEVELS[i],max:tries(i),rows:[],typed:'',over:false,busy:false,keys:{}};
+  cur={i,word:wordAt(i),max:tries(i),rows:[],typed:'',over:false,busy:false,keys:{}};
   $('plTitle').innerHTML=`שלב ${i+1}<small>${label(i)}</small>`;
   const g=$('wgrid');g.innerHTML='';g.style.gridTemplateRows=`repeat(${cur.max},1fr)`;g.style.setProperty('--rows',cur.max);
   for(let r=0;r<cur.max;r++){const row=document.createElement('div');row.className='wrow';for(let c=0;c<5;c++){const t=document.createElement('div');t.className='tile';row.appendChild(t)}g.appendChild(row)}
@@ -383,11 +387,10 @@ async function win(){
   cur.over=true;confetti();
   const lvl=cur.i+1;$('winTitle').textContent=`שלב ${lvl} הושלם!`;
   const msgs=['וארניק גאה בכם!','קוואק־טסטי!','איזה אוצר מילים!','בול!','אתם המוח של החידון!'];
-  $('winText').textContent=msgs[lvl%msgs.length]+(lvl===LEVELS.length?' השלמתם את כל השלבים! 🏆':'');
-  $('winNext').style.display=lvl<LEVELS.length?'block':'none';
+  $('winText').textContent=msgs[lvl%msgs.length]+'';
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('varenyk_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;const RW=UASQ.levelReward?UASQ.levelReward(lvl):10;if(UASQ.collect)UASQ.collect(GAME_ID,'star',RW);setTimeout(()=>{UASQ.pop&&UASQ.pop('⭐',RW);$('winText').textContent+=' +'+RW+' ⭐'},750);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

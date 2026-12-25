@@ -87,16 +87,71 @@
         return r;
       } catch (e) { return { ok: false, err: "network" }; }
     },
+    // 5 сталих «валют» — кожна купує свою категорію в крамничці (не змінюються між сезонами)
     ITEMS: {
-      mandarin: { icon: "🍊", uk: "мандаринки", en: "tangerines", he: "קלמנטינות", where: "Марсель, Кузя" },
-      bell:     { icon: "🔔", uk: "дзвіночки",  en: "bells",      he: "פעמונים",    where: "Кексик" },
-      fish:     { icon: "🐟", uk: "рибки",      en: "fish",       he: "דגים",       where: "Галушка" },
-      bow:      { icon: "🎀", uk: "бантики",    en: "bows",       he: "פפיונים",    where: "Бублик" },
-      star:     { icon: "⭐", uk: "зірки",      en: "stars",      he: "כוכבים",     where: "Пончик, Вареник, Пампушка" }
+      fish:    { icon: "🐟", uk: "рибки",     en: "fish",     he: "דגים",     buy: { uk: "вбрання",        en: "outfits",           he: "תלבושות" } },
+      feather: { icon: "🪶", uk: "пірʼїнки",  en: "feathers", he: "נוצות",    buy: { uk: "аксесуари",      en: "accessories",       he: "אביזרים" } },
+      grain:   { icon: "🌾", uk: "зернятка",  en: "grains",   he: "גרעינים",  buy: { uk: "головні убори",  en: "hats",              he: "כובעים" } },
+      berry:   { icon: "🍒", uk: "ягідки",    en: "berries",  he: "פירות יער", buy: { uk: "взуття",         en: "shoes",             he: "נעליים" } },
+      star:    { icon: "⭐", uk: "зірки",     en: "stars",    he: "כוכבים",   buy: { uk: "фони й рамки",   en: "backgrounds & frames", he: "רקעים ומסגרות" } }
+    },
+    // що дає кожна гра і за що
+    EARN: {
+      "marsel-jumping":    { item: "feather", uk: "лови пірʼїнки, що літають між гілками", en: "catch the feathers floating between branches", he: "תפסו נוצות שמרחפות בין הענפים" },
+      "kuzya-running":     { item: "grain",   uk: "збирай зернятка дорогою",               en: "pick up grains along the way",                  he: "אספו גרעינים בדרך" },
+      "keksyk-sledding":   { item: "berry",   uk: "збирай ягідки калини на схилі",         en: "collect viburnum berries on the slope",         he: "אספו פירות יער במדרון" },
+      "halushka-swimming": { item: "fish",    uk: "лови рибок у річці",                    en: "catch fish in the river",                       he: "תפסו דגים בנהר" },
+      "bublyk-stacking":   { item: "star",    uk: "зірка за кожне ідеальне попадання",     en: "a star for every perfect drop",                 he: "כוכב על כל הנחה מושלמת" },
+      "ponchyk-sudoku":    { item: "star",    uk: "зірки за кожен новий рівень (10–30)",   en: "stars for every new level (10–30)",             he: "כוכבים על כל שלב חדש (10–30)" },
+      "varenyk-guessing":  { item: "star",    uk: "зірки за кожен новий рівень (10–30)",   en: "stars for every new level (10–30)",             he: "כוכבים על כל שלב חדש (10–30)" },
+      "pampushka-memory":  { item: "star",    uk: "зірки за кожен новий рівень (10–30)",   en: "stars for every new level (10–30)",             he: "כוכבים על כל שלב חדש (10–30)" }
+    },
+    earnHTML(game) {
+      const e = UASQ.EARN[game]; if (!e) return "";
+      const it = UASQ.ITEMS[e.item], L = LANG, tx = e[L] || e.uk, buy = it.buy[L] || it.buy.uk;
+      const w1 = L === "he" ? "מה מרוויחים" : L === "en" ? "You earn" : "Що отримаєш", w2 = L === "he" ? "קונים בהם" : L === "en" ? "Spend them on" : "За них купуєш";
+      return '<span class="ei">' + it.icon + '</span><span><b>' + w1 + ': ' + (it[L] || it.uk) + '</b> — ' + tx + '. <small>' + w2 + ' ' + buy + ' 🛍</small></span>';
     },
     itemName(k) { const it = UASQ.ITEMS[k]; return it ? it[LANG] || it.uk : k; },
     wallet() { const a = LS.get(ACC_KEY); return (a && a.items) || {}; },
-    async collect(game, item, n) {
+    // «+1 🎀» що вискакує в момент отримання. canvas+x,y — точка на полотні гри (у його внутрішніх координатах)
+  pop(icon, n, canvas, x, y) {
+    try {
+      if (!document.getElementById("uasq-pop-css")) {
+        const st = document.createElement("style"); st.id = "uasq-pop-css";
+        st.textContent = ".uasq-pop{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);font:800 22px/1 Rubik,system-ui,sans-serif;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #3b1d5e,0 0 12px rgba(255,209,0,.75);animation:uasqPop 1s cubic-bezier(.2,.9,.3,1.2) forwards}"
+          + ".uasq-pop i{font-style:normal;font-size:1.35em;display:inline-block;margin-left:3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}"
+          + ".uasq-pop.big{font-size:30px}"
+          + "@keyframes uasqPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}18%{opacity:1;transform:translate(-50%,-70%) scale(1.25)}35%{transform:translate(-50%,-85%) scale(1)}100%{opacity:0;transform:translate(-50%,-190%) scale(.9)}}";
+        document.head.appendChild(st);
+      }
+      let px = innerWidth / 2, py = innerHeight * 0.35;
+      if (canvas && canvas.getBoundingClientRect && x != null) {
+        const r = canvas.getBoundingClientRect(), k = r.width / (canvas._W || 360); // ігри малюють у логічній ширині 360
+        px = r.left + x * k; py = r.top + y * k;
+      } else if (canvas && canvas.getBoundingClientRect) {
+        const r = canvas.getBoundingClientRect(); px = r.left + r.width / 2; py = r.top + r.height / 2;
+      }
+      px = Math.max(40, Math.min(innerWidth - 40, px)); py = Math.max(40, Math.min(innerHeight - 30, py));
+      const d = document.createElement("div"); d.className = "uasq-pop" + (n >= 10 ? " big" : "");
+      d.innerHTML = "+" + n + "<i>" + icon + "</i>"; d.style.left = px + "px"; d.style.top = py + "px";
+      document.body.appendChild(d); setTimeout(() => d.remove(), 1050);
+    } catch (_) {}
+  },
+  _earnNote() {
+    try {
+      const m = location.pathname.match(/\/game\/([a-z-]+)\//); if (!m || !UASQ.EARN[m[1]]) return;
+      const box = document.getElementById("playBox"); if (!box || document.querySelector(".uasq-earn")) return;
+      const st = document.createElement("style");
+      st.textContent = ".uasq-earn{display:flex;align-items:center;gap:10px;width:100%;max-width:360px;margin:12px auto 0;padding:9px 13px;border-radius:16px;background:rgba(255,209,0,.09);border:1px solid rgba(255,209,0,.35);font:500 13px/1.35 Rubik,system-ui,sans-serif;color:#f3ecff;text-align:start}.uasq-earn .ei{flex:none;font-size:26px;line-height:1}.uasq-earn b{color:#ffd100;font-weight:700}.uasq-earn small{display:block;opacity:.75;font-size:11.5px;margin-top:2px}";
+      document.head.appendChild(st);
+      const d = document.createElement("div"); d.className = "uasq-earn"; d.innerHTML = UASQ.earnHTML(m[1]);
+      box.parentNode.insertBefore(d, box);
+    } catch (_) {}
+  },
+  // нагорода за новий рівень: що складніше — то більше, але не більше 30 за рівень
+  levelReward(lvl){return lvl<=10?10:lvl<=30?15:lvl<=60?20:lvl<=100?25:30},
+  async collect(game, item, n) {
       n = Math.max(0, Math.min(500, Math.floor(n || 0)));
       const a = LS.get(ACC_KEY); if (!a || !n) return null;
       a.items = a.items || {}; a.items[item] = (a.items[item] || 0) + n; LS.set(ACC_KEY, a);
@@ -173,5 +228,5 @@
   };
 
   window.UASQ = UASQ;
-  document.addEventListener("DOMContentLoaded", () => { UASQ.renderPromo(); UASQ.mountIdea(); });
+  document.addEventListener("DOMContentLoaded", () => { UASQ.renderPromo(); UASQ.mountIdea(); UASQ._earnNote(); });
 })();

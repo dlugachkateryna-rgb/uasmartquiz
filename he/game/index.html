@@ -66,6 +66,9 @@ h1 em{font-style:normal;color:var(--yellow)}
 .duckbadge{position:absolute;right:-1%;bottom:1%;width:29%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));pointer-events:none;transition:transform .4s,opacity .3s}
 .g.flip .newb{opacity:0}.newb{transition:opacity .25s}
 .g.flip .duckbadge{transform:rotate(-14deg) scale(.9)}
+.itemb{position:absolute;left:-2%;bottom:3%;width:25%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,5.4vw,30px);background:radial-gradient(circle at 35% 30%,#3a2a66,#1b1236);border:2px solid var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 14px rgba(255,209,0,.35);pointer-events:none;z-index:2;transition:opacity .25s}
+.g.flip .itemb{opacity:0}
+.earn{font-size:12px;color:#e8dcff;opacity:.85;margin-top:3px}
 .newb{position:absolute;left:2%;top:7%;background:var(--pink);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:4px 10px;transform:rotate(-10deg);box-shadow:0 6px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
 .name{display:block;text-decoration:none;margin-top:12px}
 .nm{font-family:Caveat;font-size:clamp(24px,5vw,30px);color:var(--yellow);line-height:1}
@@ -137,17 +140,17 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225e"></script>
+<script src="shared.js?v=20261225f"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
-  {slug:'marsel-jumping',   duck:'מרסל',  title:'מרסל קופץ',  desc:'קפצו למעלה על הענפים, אספו קלמנטינות וברחו מהדביבון!', unit:'',      isNew:false},
-  {slug:'kuzya-running',    duck:'קוזיה',     title:'קוזיה רץ',      desc:'רוצו בעיר וקפצו מעל מתנות, עצים ודביבונים!', unit:'',      isNew:false},
+  {slug:'marsel-jumping',   duck:'מרסל',  title:'מרסל קופץ',  desc:'קפצו למעלה על הענפים, תפסו נוצות וברחו מהדביבון!', unit:'',      isNew:false},
+  {slug:'kuzya-running',    duck:'קוזיה',     title:'קוזיה רץ',      desc:'רוצו בעיר, אספו גרעינים וקפצו מעל מתנות ודביבונים!', unit:'',      isNew:false},
   {slug:'ponchyk-sudoku',   duck:'פונצ׳יק',   title:'פונצ׳יק סודוקו',    desc:'מצאו את הברווזים: אחד בכל צבע, שורה ועמודה.', unit:' שלב', isNew:false},
   {slug:'varenyk-guessing', duck:'וארניק',  title:'וארניק מנחש',   desc:'נחשו את המילה בת 5 האותיות ב־6 ניסיונות!', unit:' שלב', isNew:true},
   {slug:'pampushka-memory', duck:'פמפושקה', title:'פמפושקה זוכרת',desc:'מצאו את כל זוגות הקלפים החגיגיים לפני שנגמר הזמן!', unit:' שלב', isNew:true},
   {slug:'bublyk-stacking',  duck:'בובליק',   title:'בובליק בונה',   desc:'בנו את מגדל המתנות הגבוה ביותר. הקישו בזמן!', unit:'',      isNew:true},
-  {slug:'keksyk-sledding',  duck:'קקסיק',   title:'קקסיק מחליק',  desc:'החליקו במזחלת במורד, התחמקו מעצים ואספו פעמונים!', unit:'',      isNew:true},
+  {slug:'keksyk-sledding',  duck:'קקסיק',   title:'קקסיק מחליק',  desc:'החליקו במזחלת במורד, התחמקו מעצים ואספו פירות יער!', unit:'',      isNew:true},
   {slug:'halushka-swimming',duck:'חלושקה',  title:'חלושקה שוחה',    desc:'שחו במורד הנהר: צללו, קפצו, תפסו דגים וברחו מתנינים!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
@@ -156,7 +159,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function renderWallet(acc){
   const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
   const total=keys.reduce((a,k)=>a+(w[k]||0),0);
-  const T1='🧺 האוצר שלך',T2='סה״כ',T3='🛍 החנות תיפתח בקרוב – בעזרת האוצר תוכלו להלביש את הברווזים שלכם',T4='היכנסו לאחד המשחקים עם הכינוי שלכם – וכל מה שתאספו יצטבר כאן';
+  const T1='🧺 האוצר שלך',T2='סה״כ',T3='🛍 החנות בקרוב: 🐟 — תלבושות, 🪶 — אביזרים, 🌾 — כובעים, 🍒 — נעליים, ⭐ — רקעים',T4='היכנסו לאחד המשחקים עם הכינוי שלכם – וכל מה שתאספו יצטבר כאן';
   const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
   el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
 }
@@ -173,10 +176,12 @@ function render(){
             <div class="face back"><div class="fit"><p>${esc(g.desc)}</p><a class="go" href="/he/game/${g.slug}/">לשחק ←</a></div></div>
           </div></div>
           <img class="duckbadge" src="../photos/duck.png" alt="">
+          ${UASQ.EARN&&UASQ.EARN[g.slug]?'<span class="itemb" title="'+esc(UASQ.itemName(UASQ.EARN[g.slug].item))+'">'+UASQ.ITEMS[UASQ.EARN[g.slug].item].icon+'</span>':''}
           ${g.isNew?'<span class="newb">חדש!</span>':''}
         </div>
       </div>
       <a class="name" href="/he/game/${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title.replace(g.duck,"").trim())}</div></a>
+      ${UASQ.EARN&&UASQ.EARN[g.slug]?'<div class="earn">'+UASQ.ITEMS[UASQ.EARN[g.slug].item].icon+' '+esc(UASQ.itemName(UASQ.EARN[g.slug].item))+'</div>':''}
       <div class="best">${b?`השיא שלך: <b>${b}${g.unit}</b>`:''}</div>
     </div>`}).join('')+`<div class="g idea"><div class="bub"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face ideaf">
         <div class="iform" role="button" tabindex="0"><b>איזה משחק להוסיף?</b><div class="ifake">תארו את הרעיון שלכם…</div><span class="ibtn">לכתוב ✏️</span></div>

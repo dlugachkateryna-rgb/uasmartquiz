@@ -146,6 +146,12 @@ a{color:inherit}
 .cell>.badge img{width:74%;height:74%;object-fit:contain}
 @keyframes pop{from{transform:scale(0)}}
 .cell.lake{cursor:not-allowed}
+.cell.fox{cursor:not-allowed}
+.cell .foxy{position:absolute;inset:7%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2018%20L36%2040%20L50%2034%20L64%2040%20L86%2018%20L82%2056%20Q74%2082%2050%2090%20Q26%2082%2018%2056%20Z%22%20fill%3D%22%23f07a1a%22%20stroke%3D%22%231d1020%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2030%20L34%2042%20L26%2050%20Z%20M78%2030%20L66%2042%20L74%2050%20Z%22%20fill%3D%22%23ffd6b0%22%2F%3E%3Cpath%20d%3D%22M26%2058%20Q38%2056%2050%2070%20Q62%2056%2074%2058%20Q66%2082%2050%2086%20Q34%2082%2026%2058%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%231d1020%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%231d1020%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2250.5%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2264.5%22%20cy%3D%2250.5%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2271%22%20rx%3D%226%22%20ry%3D%224.5%22%20fill%3D%22%231d1020%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.rule.r5{display:none;background:linear-gradient(160deg,#ff9a3c,#d9480f)}#scrPlay.hasfox .rule.r5{display:block}
+.rule .fx{display:inline-block;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2018%20L36%2040%20L50%2034%20L64%2040%20L86%2018%20L82%2056%20Q74%2082%2050%2090%20Q26%2082%2018%2056%20Z%22%20fill%3D%22%23f07a1a%22%20stroke%3D%22%231d1020%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2030%20L34%2042%20L26%2050%20Z%20M78%2030%20L66%2042%20L74%2050%20Z%22%20fill%3D%22%23ffd6b0%22%2F%3E%3Cpath%20d%3D%22M26%2058%20Q38%2056%2050%2070%20Q62%2056%2074%2058%20Q66%2082%2050%2086%20Q34%2082%2026%2058%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%231d1020%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%231d1020%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2250.5%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2264.5%22%20cy%3D%2250.5%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2271%22%20rx%3D%226%22%20ry%3D%224.5%22%20fill%3D%22%231d1020%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#scrPlay.hasfox .rules{grid-template-columns:repeat(4,1fr);gap:6px}#scrPlay.hasfox .rule{font-size:10.5px;padding:7px 4px 8px;border-radius:16px}
+#scrPlay.hasfox.haslake .rules{grid-template-columns:repeat(5,1fr);gap:5px}#scrPlay.hasfox.haslake .rule{font-size:9.5px;padding:6px 3px 7px}
 .cell .pond{position:absolute;inset:8%;border-radius:50%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2238%25%22%20cy%3D%2232%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c9f0ff%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2346acef%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c63b8%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%224%22/%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2230%22%20rx%3D%2214%22%20ry%3D%227%22%20fill%3D%22%23fff%22%20opacity%3D%22.35%22%20transform%3D%22rotate%28-25%2036%2030%29%22/%3E%3Cpath%20d%3D%22M24%2048%20q7-8%2013%200%20t13%200%20t13%200%20t13%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2064%20q7-8%2013%200%20t13%200%20t13%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.85%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(20,40,90,.35));animation:bob2 3s ease-in-out infinite}
 @keyframes bob2{50%{transform:translateY(-4%)}}
 .cell.nope{animation:shake .3s}
@@ -219,6 +225,7 @@ a{color:inherit}
       <div class="rule r2"><div class="ic"><i class="x"></i><i class="d"></i><i class="x"></i><i class="x"></i></div>1 duck per row and column</div>
       <div class="rule r3"><div class="ic"><span class="no"><i class="d"></i><i class="d"></i><b>✕</b></span></div>ducks don't touch, not even diagonally</div>
       <div class="rule r4" id="lakeRule"><div class="ic"><span class="lk"></span></div>exactly 1 duck next to a lake, none on the lake</div>
+      <div class="rule r5" id="foxRule"><div class="ic"><span class="fx"></span></div>ducks fear the fox: no ducks next to it</div>
     </div>
     <div class="status"><div class="ducks" id="duckRow"></div><div class="hearts" id="hearts"></div></div>
     <div class="boardwrap"><div class="board" id="board"></div></div>
@@ -244,7 +251,7 @@ a{color:inherit}
   <div class="mlinks"><a href="/en/game/">Games menu</a> · <a href="/en/">Website</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 const GAME_ID='ponchyk-sudoku';
 const LEVELS=[{"n":5,"r":"0000000100221304443344444","s":"42031","e":1},{"n":5,"r":"1110111111111123444244444","s":"31402","e":1},{"n":5,"r":"0000010002000023344433444","s":"20413","e":1},{"n":5,"r":"0000011000300203332234422","s":"41302","e":1},{"n":5,"r":"0000000011200114433144331","s":"24031","e":1},{"n":5,"r":"0000001110031420314404444","s":"02413","e":1},{"n":5,"r":"1111012111221312213344433","s":"42031","e":1},{"n":5,"r":"0000031000312203342244442","s":"41302","e":1},{"n":5,"r":"0001300013020334433344433","s":"03142","e":1},{"n":5,"r":"1110011122112231133344333","s":"30241","e":1,"w":[24]},{"n":5,"r":"1000011000000023440244402","s":"31402","e":1,"w":[4]},{"n":5,"r":"0022233122332223334244444","s":"02413","e":1,"w":[20]},{"n":5,"r":"0112231122312223332233444","s":"02413","e":1,"w":[24]},{"n":5,"r":"0033300331002343333433444","s":"14203","e":1,"w":[21]},{"n":5,"r":"0011100111032413334133444","s":"14203","e":1,"w":[19]},{"n":6,"r":"211110211111211111211315441115441555","s":"520314","e":1,"w":[2]},{"n":6,"r":"122202122222332222334222544444555444","s":"403152","e":1,"w":[11]},{"n":6,"r":"022222022221222222244533444555444555","s":"052413","e":1,"w":[18]},{"n":6,"r":"000000002210022233222233242223225553","s":"042513","e":1,"w":[13]},{"n":6,"r":"100000110000111210111113444153444455","s":"203514","e":1,"w":[26]},{"n":6,"r":"000001000011002222022223042255555555","s":"042513","e":1,"w":[31]},{"n":6,"r":"000000200011220000440030440000445000","s":"351402","e":1,"w":[15]},{"n":6,"r":"111100111122111222115322445522445522","s":"415302","e":1,"w":[28]},{"n":6,"r":"000000001400444432444333444355444555","s":"025314","e":1,"w":[29]},{"n":6,"r":"022221022211222222442223545555555555","s":"042513","e":1,"w":[22]},{"n":6,"r":"022224022214222444222344224444555544","s":"041352","e":1,"w":[8]},{"n":6,"r":"333011331111332221333311333344355344","s":"352041","e":1,"w":[7]},{"n":6,"r":"000000000111020113444133444445444445","s":"031425","e":1,"w":[32]},{"n":6,"r":"111120111323113323433333443333333555","s":"514203","e":1,"w":[18]},{"n":6,"r":"100222111222333322333322333324355555","s":"204153","e":1,"w":[14]},{"n":6,"r":"011111311221311222334422344452555555","s":"024135","e":1,"w":[11,25]},{"n":6,"r":"000000310002333222333322443322443325","s":"314205","e":1,"w":[31,23]},{"n":6,"r":"112033122233122233333333443335443335","s":"302415","e":1,"w":[31,18]},{"n":6,"r":"300033333331223331223333423333444533","s":"251403","e":1,"w":[6,25]},{"n":6,"r":"000001000001330241334444333444354444","s":"253041","e":1,"w":[7,20]},{"n":7,"r":"0000000100000011000021000333664055566455556665555","s":"3064251","e":1,"w":[47,34]},{"n":7,"r":"0022222022212222222222222235242225522222556666665","s":"0425163","e":1,"w":[27,35]},{"n":7,"r":"0211111221111122211112233114223344422534442253464","s":"0413625","e":1,"w":[39,10]},{"n":7,"r":"0000111001111102111110111333111133411556661156666","s":"0314625","e":1,"w":[14,38]},{"n":7,"r":"3100011311111133312113333111433311143335556633555","s":"3642051","e":1,"w":[44,21]},{"n":7,"r":"0000001300001133200113330000333334635536665553666","s":"3620514","e":1,"w":[4,42]},{"n":7,"r":"2211303222133322233332222333246633526666556666555","s":"5304162","e":1,"w":[30,40]},{"n":7,"r":"1110022111222211122221133222113332415533445556444","s":"4052613","e":1,"w":[35,5]},{"n":7,"r":"0111114111222411122441322244122224412556641555664","s":"0241635","e":1,"w":[23,45]},{"n":7,"r":"1111110111112244112223442222444552266455556665555","s":"6350241","e":1,"w":[20,23]},{"n":7,"r":"3300000133300233333223333332333333436353343666634","s":"4052631","e":1,"w":[33,13]},{"n":7,"r":"0111144111114413112443315444555544455555465555546","s":"0241536","e":1,"w":[14,46]},{"n":7,"r":"3110000311100033332203333330643333064335306635530","s":"6253140","e":1,"w":[28,26]},{"n":7,"r":"0022222001122244422224443226444666666666656666666","s":"0253164","e":1,"w":[31,35]},{"n":7,"r":"1110222111122411112241311224655552466555556665555","s":"3051642","e":1,"w":[32,43]},{"n":7,"r":"2222100222213322263332666333244666654466666666666","s":"6415203","e":1,"w":[39,44]},{"n":7,"r":"0444221444422144442223344455444465546666556666655","s":"0641352","e":1,"w":[10,33]},{"n":7,"r":"4400000440100044110023441002444655544465556666555","s":"5360241","e":1,"w":[35,45]},{"n":7,"r":"1110000111100011152203555525354555536555556655555","s":"6350241","e":1,"w":[9,27]},{"n":7,"r":"1111102144111214433324443355444355544435554466655","s":"5063142","e":1,"w":[16,33]},{"n":8,"r":"2222200022222103222222232222223322224223756666237666663377766633","s":"75264130","e":1,"w":[4,34]},{"n":8,"r":"1110222211112222122222221333222243333266333335663333356633377666","s":"31620574","e":1,"w":[34,1]},{"n":8,"r":"4001111144111111421111114441133344333333446633574446337744463377","s":"24150637","e":1,"w":[5,8]},{"n":8,"r":"1000333310333333103233334444333344443333444435574466657747777777","s":"20351647","e":1,"w":[44,40]},{"n":8,"r":"3333300011113334323333343333333433333344333553443366554477665544","s":"63157420","e":1,"w":[25,19]},{"n":8,"r":"2444401122244111244441114444443344444444444455556644555566775555","s":"57062413","e":1,"w":[31,9]},{"n":8,"r":"2011111122111111244433114444331144444441444445664444466644477666","s":"16042573","e":1,"w":[5,60]},{"n":8,"r":"0000011100001111000211113300111753004177530666777777667777777777","s":"26314057","e":1,"w":[17,60]},{"n":8,"r":"2220000022200100222533332225333352554333555533336555533355575333","s":"75164203","e":1,"w":[20,26]},{"n":8,"r":"1111100011113333211133336113333366644433666544336665543366667443","s":"62075314","e":1,"w":[39,53]},{"n":8,"r":"0000001133000111333002213333322144333221663332516633325166733355","s":"47531602","e":1,"w":[54,25,36]},{"n":8,"r":"3555000035541000335444423355544455555444655554446554444455574444","s":"64715203","e":1,"w":[52,11,7]},{"n":8,"r":"0333311133333111433333524443335544466655446666556666665566667755","s":"05731624","e":1,"w":[5,15,38]},{"n":8,"r":"0000000000001002444115524443355244444555777755556677555577775555","s":"64731502","e":1,"w":[37,51,11]},{"n":8,"r":"2222000022220100222227306664473066444770665577776677777767777777","s":"75164203","e":1,"w":[27,25,38]},{"n":8,"r":"2001111122211111221111112211311122113441225111115557116677777166","s":"15046273","e":0,"w":[52,25,10]},{"n":8,"r":"1111111011111111222114442231444522614445626444556664445564444777","s":"73024615","e":0,"w":[34,10,47]},{"n":8,"r":"1102222211122222111222223355222233555242335556465555666655576666","s":"20516473","e":0,"w":[58,34,12]},{"n":8,"r":"1100222211112222114444421344444414444444144444554446677544667777","s":"20714635","e":0,"w":[59,62,11]},{"n":8,"r":"0011111100611111626111116664333466644444666644546666677466677744","s":"07153624","e":0,"w":[52,1,54]},{"n":9,"r":"000000000001000000500000002530000002555000444555500444555580644577788844577788884","s":"428170635","e":1,"w":[38,27,74]},{"n":9,"r":"000000000000000001222222233222222233242222233266552233766662333777662333777882333","s":"685714203","e":1,"w":[40,43,36]},{"n":9,"r":"000022222011022222031422222434444222444444222444444655444446666477786666777788666","s":"027148635","e":1,"w":[62,24,78]},{"n":9,"r":"411111000441111100444111102444444332444444444554444444774464444774464444788444444","s":"758631402","e":1,"w":[56,31,29]},{"n":9,"r":"000333322000312222003312233033333333333333444833335444863355444888355447833333477","s":"246375180","e":1,"w":[56,58,45]},{"n":9,"r":"022111144222211144222214444222344444664444444666444455666644445666664447666664877","s":"041357286","e":1,"w":[12,69,53]},{"n":9,"r":"000000000001123303444423333444443333444444443444444445444666655666666675666668875","s":"024618375","e":1,"w":[49,46,80]},{"n":9,"r":"221110000222113333222113333221133333221333435623333335633333333663333773668333777","s":"531468072","e":1,"w":[18,46,33]},{"n":9,"r":"110442222133442222134442255134444555444444555444444555444644555444644557444448777","s":"206147385","e":1,"w":[47,23,68]},{"n":9,"r":"000021111444221111444211111444413111444777771445777771445777766447777776777777786","s":"163502847","e":1,"w":[78,13,0]},{"n":9,"r":"022222111222222111222222211222222333222222344552622344666666334666677666888666666","s":"074681352","e":0,"w":[37,54,77]},{"n":9,"r":"111022222111222222122222222142232225242236655222666655222666655222666887666666877","s":"302417586","e":0,"w":[27,2,40]},{"n":9,"r":"001111111221111111241111111244111133444445555444455555766665555777665558666666558","s":"150736428","e":0,"w":[31,52,4]},{"n":9,"r":"333110111333111112333331122333331122433333155333886655777886666778888866788888866","s":"537208614","e":0,"w":[51,11,24]},{"n":9,"r":"033333111333334411333244411333444444335444466555544666554444666557776666557776686","s":"083152647","e":0,"w":[18,48,22]},{"n":9,"r":"202244411222334411223334441523344444555444444555444444555444466555477766555887776","s":"170352864","e":0,"w":[37,75,19]},{"n":10,"r":"0333144444333314444422333444442233344444223344444425544444444554444468444444788844444488884444449998","s":"0413528697","e":1,"w":[66,5,41]},{"n":10,"r":"0111111133221113333322153333332115333333225543333355553333335555777766555777766655577778665557777869","s":"0316428579","e":1,"w":[74,1,42]},{"n":10,"r":"4004133333420413333342443333364443333336444333333644553333664433333966443333798844333339884433333999","s":"2415038697","e":1,"w":[65,22,26]},{"n":10,"r":"7111111220733333112273333331227733333122777333642255777666625577766662777776666277778666629777777666","s":"9683715240","e":1,"w":[64,23,15]},{"n":10,"r":"0011222222111322222211332222221133222222443322222244332225574466666557466666655744666688774466698887","s":"0263184975","e":0,"w":[77,35,2]},{"n":10,"r":"1011144444111114444425531444442253444444525544444455555444445555444466555777776655578877665577777999","s":"1403629758","e":0,"w":[31,94,63]},{"n":10,"r":"0000011111000001111100200111113020011111302406811100066681150006668875006666887706698888886699988888","s":"1720395864","e":0,"w":[55,67,0]},{"n":10,"r":"3330000000333100000033333020053333333005433333335577773355557777355556777775555577995558857799555885","s":"5364079182","e":0,"w":[3,83,59]},{"n":10,"r":"4444400000144443300044244300004433333300444333333344456666664446666668446668766866668886886666898888","s":"7024138695","e":0,"w":[54,0,66]}];
@@ -282,13 +289,55 @@ $('toLevels').onclick=()=>openLevels();
 
 /* ---------- screens ---------- */
 function screen(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+
+/* ---------- нескінченні рівні 101+: поле 10×10 + лисиці 🦊 (поруч немає качок) і озера ---------- */
+const BASE=LEVELS.length;
+function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GEN={};
+function genLevel(i){ // i — індекс (0-based), i>=BASE
+  if(GEN[i])return GEN[i];
+  const n=10,R=mulb(900001+i*7919),ri=m=>Math.floor(R()*m);
+  const shuf=a=>{for(let j=a.length-1;j>0;j--){const k=ri(j+1);[a[j],a[k]]=[a[k],a[j]]}return a};
+  const near=(s,r,c)=>{let k=0;for(let dr=-1;dr<=1;dr++){const rr=r+dr;if(rr<0||rr>=n)continue;if(Math.abs(s[rr]-c)<=1&&!(dr===0&&s[rr]===c))k++}return k};
+  const tier=i-BASE; // що далі — то менше зайвих підказок і більше озер
+  const extra=Math.max(0,3-Math.floor(tier/12)), lakeShare=Math.min(.6,.25+tier*.004);
+  for(let t=0;t<4000;t++){
+    const col=new Array(n),used=new Array(n).fill(false);
+    const go=r=>{if(r===n)return true;for(const c of shuf([...Array(n).keys()])){if(used[c])continue;if(r&&Math.abs(c-col[r-1])<=1)continue;used[c]=true;col[r]=c;if(go(r+1))return true;used[c]=false}return false};
+    if(!go(0))continue;
+    const reg=new Array(n*n).fill(-1),fr=[];for(let r=0;r<n;r++){reg[r*n+col[r]]=r;fr.push(r*n+col[r])}
+    let left=n*n-n;while(left>0){const k=fr[ri(fr.length)],r=Math.floor(k/n),c=k%n;
+      const o=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[r+a,c+b]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n&&reg[a*n+b]<0);
+      if(!o.length)continue;const [a,b]=o[ri(o.length)];reg[a*n+b]=reg[k];fr.push(a*n+b);left--}
+    const sols=[],uC=new Array(n).fill(0),uR=new Array(n).fill(0),cc=[];
+    (function rec(r){if(sols.length>=400)return;if(r===n){sols.push(cc.slice());return}
+      for(let c=0;c<n;c++){if(uC[c]||uR[reg[r*n+c]])continue;if(r&&Math.abs(c-cc[r-1])<=1)continue;uC[c]=uR[reg[r*n+c]]=1;cc[r]=c;rec(r+1);uC[c]=uR[reg[r*n+c]]=0;if(sols.length>=400)return}})(0);
+    if(sols.length<2||sols.length>=400)continue;
+    const target=sols.find(s=>s.every((v,j)=>v===col[j]));if(!target)continue;
+    let alive=sols.filter(s=>s!==target);const foxes=[],lakes=[];const all=()=>foxes.concat(lakes);
+    const free=(r,c)=>target[r]!==c&&!all().some(h=>Math.abs(Math.floor(h/n)-r)<=1&&Math.abs(h%n-c)<=1);
+    const killsF=(s,r,c)=>s[r]===c||near(s,r,c)>0, killsW=(s,r,c)=>s[r]===c||near(s,r,c)!==1;
+    while(alive.length){let best=null;
+      for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(!free(r,c))continue;const nb=near(target,r,c);let ty=null;
+        if(nb===0)ty='f';else if(nb===1&&R()<lakeShare)ty='w';if(!ty)continue;
+        const kill=alive.filter(s=>ty==='f'?killsF(s,r,c):killsW(s,r,c)).length,sc=kill+R()*.5;
+        if(kill>0&&(!best||sc>best.sc))best={r,c,ty,sc}}
+      if(!best)break;(best.ty==='f'?foxes:lakes).push(best.r*n+best.c);
+      alive=alive.filter(s=>!(best.ty==='f'?killsF(s,best.r,best.c):killsW(s,best.r,best.c)))}
+    if(alive.length)continue;
+    for(let e=0;e<extra;e++){const opt=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(free(r,c)&&near(target,r,c)===0)opt.push(r*n+c);if(!opt.length)break;foxes.push(opt[ri(opt.length)])}
+    return GEN[i]={n,r:reg.map(v=>v.toString(36)).join(''),s:target.join(''),f:foxes,w:lakes};
+  }
+}
+const LV=i=>i<BASE?LEVELS[i]:genLevel(i);
 function done(){return Math.max(me?me.best||0:0, (()=>{try{return +localStorage.getItem('ponchyk_local_'+(me&&me.username))||0}catch(_){return 0}})())}
-function label(i){const L=LEVELS[i],n=L.n;const same=LEVELS.filter(x=>x.n===n);const k=same.indexOf(L)/same.length;
+const TIERS=['foxes','legend','myth'];
+function label(i){if(i>=BASE){const t=i-BASE;return '10×10 · '+TIERS[t<30?0:t<90?1:2]}const L=LEVELS[i],n=L.n;const same=LEVELS.filter(x=>x.n===n);const k=same.indexOf(L)/same.length;
   const names={5:['warm-up','easy','easy'],6:['easy','medium','medium'],7:['medium','tricky','tricky'],8:['tricky','hard','hard'],9:['hard','very hard','very hard'],10:['expert','expert','master']};
   return `${n}×${n} · ${names[n][k<.34?0:k<.67?1:2]}`}
 function openLevels(){
-  const d=done();$('lvCount').textContent=`${d} of ${LEVELS.length}`;$('lvProg').style.width=(d/LEVELS.length*100)+'%';
-  $('lvGrid').innerHTML=LEVELS.map((L,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
+  const d=done(),shown=Math.max(BASE,d+12);$('lvCount').textContent=`${d} completed`;$('lvProg').style.width=Math.min(100,d/BASE*100)+'%';
+  $('lvGrid').innerHTML=Array.from({length:shown},(_,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
     return `<div class="lv ${st}" data-i="${i}"><img src="${DUCK}" alt=""><b>${n}</b><small>${label(i)}</small></div>`}).join('');
   screen('scrLevels');
   const nx=$('lvGrid').querySelector('.lv.next');if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:'smooth'}),150);
@@ -301,10 +350,11 @@ $('plRestart').onclick=()=>startLevel(cur.i);
 /* ---------- puzzle ---------- */
 let cur=null;
 function startLevel(i){
-  const L=LEVELS[i],n=L.n;
-  cur={i,n,reg:[...L.r].map(Number),sol:[...L.s].map(Number),st:new Array(n*n).fill(0),hearts:3,placed:0,over:false,lakes:L.w||[]};
+  const L=LV(i),n=L.n;
+  cur={i,n,reg:[...L.r].map(ch=>parseInt(ch,36)),sol:[...L.s].map(Number),st:new Array(n*n).fill(0),hearts:3,placed:0,over:false,lakes:L.w||[],foxes:L.f||[]};
   cur.lakes.forEach(k=>cur.st[k]=4); // 4 = озеро
-  $('scrPlay').classList.toggle('haslake',cur.lakes.length>0);
+  cur.foxes.forEach(k=>cur.st[k]=5); // 5 = лисиця: на ній і навколо неї качок немає
+  $('scrPlay').classList.toggle('haslake',cur.lakes.length>0);$('scrPlay').classList.toggle('hasfox',cur.foxes.length>0);
   // st: 0 empty, 1 manual X, 2 auto X, 3 duck
   $('plTitle').innerHTML=`Level ${i+1}<small>${label(i)}</small>`;
   const b=$('board');b.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;b.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;b.style.setProperty('--gap',(n<=6?6:n<=8?5:4)+'px');
@@ -312,6 +362,7 @@ function startLevel(i){
   for(let r=0;r<n;r++)for(let c=0;c<n;c++){const k=r*n+c,el=document.createElement('div');el.className='cell';el.dataset.k=k;
     el.style.background=COLORS[cur.reg[k]%COLORS.length];
     if(cur.st[k]===4){el.classList.add('lake');el.innerHTML='<span class="pond"></span>'}
+    if(cur.st[k]===5){el.classList.add('fox');el.innerHTML='<span class="foxy"></span>'}
     b.appendChild(el)}
   renderStatus();screen('scrPlay');requestAnimationFrame(fitBoard);
 }
@@ -319,7 +370,7 @@ function fitBoard(){const w=document.querySelector('.boardwrap');if(!w||!$('scrP
   const top=w.getBoundingClientRect().top+scrollY,tip=document.querySelector('#scrPlay .tip'),tipH=tip?tip.offsetHeight+14:0;
   const avail=innerHeight-top-tipH-30,full=w.parentElement.clientWidth;w.style.width=Math.max(240,Math.min(full,avail,600))+'px'}
 addEventListener('resize',fitBoard);
-function renderCell(k){const el=$('board').children[k],v=cur.st[k];el.classList.toggle('auto',v===2);
+function renderCell(k){const el=$('board').children[k],v=cur.st[k];if(v>=4)return;el.classList.toggle('auto',v===2);
   el.innerHTML=v===3?`<div class="badge"><img src="${DUCK}" alt="duck"></div>`:(v===1||v===2)?`<img class="paw" src="${PAW}" alt="" style="rotate:${(k*37%5-2)*7}deg">`:''}
 function renderStatus(){
   const dr=$('duckRow');if(dr.dataset.lvl!==String(cur.i)){dr.dataset.lvl=cur.i;dr.style.setProperty('--sz',(cur.n>8?17:cur.n>6?19:22)+'px');dr.style.gap=(cur.n>8?'3px':'5px');
@@ -338,12 +389,12 @@ function autoX(k){const n=cur.n,r=Math.floor(k/n),c=k%n;
 /* tap = лапка → качка; провести пальцем = лапки на всіх клітинках (або стерти, якщо почати з лапки) */
 let drag=null;
 const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('#board .cell'):null};
-function paint(k){if(cur.st[k]===3||cur.st[k]===4)return;
+function paint(k){if(cur.st[k]>=3)return;
   if(drag.mode==='add'&&cur.st[k]===0){cur.st[k]=1;renderCell(k)}
   else if(drag.mode==='del'&&(cur.st[k]===1||cur.st[k]===2)){cur.st[k]=0;renderCell(k)}}
 const bd=$('board');
 bd.addEventListener('pointerdown',e=>{const el=e.target.closest('.cell');if(!el||!cur||cur.over)return;e.preventDefault();
-  const k=+el.dataset.k;if(cur.st[k]===4){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');return}drag={start:k,last:k,moved:false,mode:cur.st[k]===0?'add':'del',id:e.pointerId}});
+  const k=+el.dataset.k;if(cur.st[k]>=4){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');return}drag={start:k,last:k,moved:false,mode:cur.st[k]===0?'add':'del',id:e.pointerId}});
 bd.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const el=cellAt(e.clientX,e.clientY);if(!el)return;const k=+el.dataset.k;
   if(k===drag.last)return;if(!drag.moved){drag.moved=true;paint(drag.start)}drag.last=k;paint(k)});
 const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.moved&&e.type==='pointerup')tapCell($('board').children[d.start])};
@@ -356,7 +407,7 @@ let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now()
 let lastTap={k:-1,t:0,prev:0};
 function tapCell(el){
   if(!el||!cur||cur.over)return;const k=+el.dataset.k,n=cur.n,now=Date.now();
-  if(cur.st[k]===3||cur.st[k]===4)return; // правильна качка лишається; на озеро не можна
+  if(cur.st[k]>=3)return; // правильна качка лишається; на озеро й лисицю не можна
   if(lastTap.k===k&&now-lastTap.t<320){lastTap={k:-1,t:0,prev:0};tryDuck(el,k);return}
   lastTap={k,t:now,prev:cur.st[k]};
   cur.st[k]=cur.st[k]===0?1:0;renderCell(k);
@@ -375,11 +426,10 @@ async function win(){
   cur.over=true;confetti();
   const lvl=cur.i+1;$('winTitle').textContent=`Level ${lvl} complete!`;
   const msgs=['Ponchyk is proud of you!','Quack-tastic!','What a brain!','Not a single duck could hide!','You\'re the quiz brain!'];
-  $('winText').textContent=msgs[lvl%msgs.length]+(lvl===LEVELS.length?' You\'ve completed all levels! 🏆':'');
-  $('winNext').style.display=lvl<LEVELS.length?'block':'none';
+  $('winText').textContent=msgs[lvl%msgs.length]+(lvl===BASE?' Next up — foxes 🦊 and endless levels!':'');
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('ponchyk_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;const RW=UASQ.levelReward?UASQ.levelReward(lvl):10;if(UASQ.collect)UASQ.collect(GAME_ID,'star',RW);setTimeout(()=>{UASQ.pop&&UASQ.pop('⭐',RW);$('winText').textContent+=' +'+RW+' ⭐'},750);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

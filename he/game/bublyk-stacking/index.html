@@ -199,10 +199,10 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
 <aside class="side" id="sideR"><div class="top"><h3>טופ 10 <span>המגדל הגבוה ביותר</span></h3><ol id="top3"><li class="empty">טוען…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
-const ITEM = 'bow'; let RUN_N = 0;
+const ITEM = 'star'; let RUN_N = 0;
 const GAME_ID = 'bublyk-stacking';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -301,7 +301,7 @@ function drop(){
   if(ov<=0){ // промах
     debris.push({x:m.x,y:m.y,w:m.w,c:m.c,vy:0,vx:m.dir*1.5,rot:0,vr:m.dir*.05});mover=null;gameOver();return}
   if(Math.abs(m.x-top.x)<=4){ // ідеально
-    l=top.x;ov=top.w;combo++;RUN_N++;perfectFlash=1;
+    l=top.x;ov=top.w;combo++;RUN_N++;perfectFlash=1;UASQ.pop&&UASQ.pop('⭐',1,cv,top.x+top.w/2,H*.38);
     if(combo>=3&&ov<START_W){const g=Math.min(8,START_W-ov);l-=g/2;ov+=g}
     burst(l+ov/2,m.y,'#fff6c4',16);if(navigator.vibrate)navigator.vibrate(12);
   }else{

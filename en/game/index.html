@@ -66,6 +66,9 @@ h1 em{font-style:normal;color:var(--yellow)}
 .duckbadge{position:absolute;right:-1%;bottom:1%;width:29%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));pointer-events:none;transition:transform .4s,opacity .3s}
 .g.flip .newb{opacity:0}.newb{transition:opacity .25s}
 .g.flip .duckbadge{transform:rotate(-14deg) scale(.9)}
+.itemb{position:absolute;left:-2%;bottom:3%;width:25%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,5.4vw,30px);background:radial-gradient(circle at 35% 30%,#3a2a66,#1b1236);border:2px solid var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 14px rgba(255,209,0,.35);pointer-events:none;z-index:2;transition:opacity .25s}
+.g.flip .itemb{opacity:0}
+.earn{font-size:12px;color:#e8dcff;opacity:.85;margin-top:3px}
 .newb{position:absolute;left:2%;top:7%;background:var(--pink);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:4px 10px;transform:rotate(-10deg);box-shadow:0 6px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
 .name{display:block;text-decoration:none;margin-top:12px}
 .nm{font-family:Caveat;font-size:clamp(24px,5vw,30px);color:var(--yellow);line-height:1}
@@ -125,17 +128,17 @@ h1 em{font-style:normal;color:var(--yellow)}
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225e"></script>
+<script src="shared.js?v=20261225f"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
-  {slug:'marsel-jumping',   duck:'Marsel',  title:'Marsel Jumps',  desc:'Jump up the branches, collect tangerines and run from the raccoon!', unit:'',      isNew:false},
-  {slug:'kuzya-running',    duck:'Kuzia',     title:'Kuzia Runs',      desc:'Run through the city and jump over gifts, trees and raccoons!', unit:'',      isNew:false},
+  {slug:'marsel-jumping',   duck:'Marsel',  title:'Marsel Jumps',  desc:'Jump up the branches, catch feathers and escape the raccoon!', unit:'',      isNew:false},
+  {slug:'kuzya-running',    duck:'Kuzia',     title:'Kuzia Runs',      desc:'Run through the city, pick up grains and jump over gifts and raccoons!', unit:'',      isNew:false},
   {slug:'ponchyk-sudoku',   duck:'Ponchyk',   title:'Ponchyk Sudoku',    desc:'Find the ducks: one in every colour, row and column.', unit:' lvl', isNew:false},
   {slug:'varenyk-guessing', duck:'Varenyk',  title:'Varenyk Guesses',   desc:'Guess the 5-letter word in 6 tries!', unit:' lvl', isNew:true},
   {slug:'pampushka-memory', duck:'Pampushka', title:'Pampushka Remembers',desc:'Find all pairs of holiday cards before time runs out!', unit:' lvl', isNew:true},
   {slug:'bublyk-stacking',  duck:'Bublyk',   title:'Bublyk Stacks',   desc:'Build the tallest tower of gifts. Tap on time!', unit:'',      isNew:true},
-  {slug:'keksyk-sledding',  duck:'Keksyk',   title:'Keksyk Sleds',  desc:'Race downhill on a sled, dodge trees and collect bells!', unit:'',      isNew:true},
+  {slug:'keksyk-sledding',  duck:'Keksyk',   title:'Keksyk Sleds',  desc:'Race downhill on a sled, dodge the trees and collect berries!', unit:'',      isNew:true},
   {slug:'halushka-swimming',duck:'Halushka',  title:'Halushka Swims',    desc:'Swim down the river: dive, jump out, catch fish and escape crocodiles!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
@@ -144,7 +147,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function renderWallet(acc){
   const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
   const total=keys.reduce((a,k)=>a+(w[k]||0),0);
-  const T1='🧺 Your treasure',T2='total',T3='🛍 The shop opens soon — spend your treasure to dress up your ducks',T4='Log in to any game with your nickname — and everything you collect will add up here';
+  const T1='🧺 Your treasure',T2='total',T3='🛍 Shop coming soon: 🐟 — outfits, 🪶 — accessories, 🌾 — hats, 🍒 — shoes, ⭐ — backgrounds',T4='Log in to any game with your nickname — and everything you collect will add up here';
   const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
   el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
 }
@@ -161,10 +164,12 @@ function render(){
             <div class="face back"><div class="fit"><p>${esc(g.desc)}</p><a class="go" href="/en/game/${g.slug}/">Play →</a></div></div>
           </div></div>
           <img class="duckbadge" src="../photos/duck.png" alt="">
+          ${UASQ.EARN&&UASQ.EARN[g.slug]?'<span class="itemb" title="'+esc(UASQ.itemName(UASQ.EARN[g.slug].item))+'">'+UASQ.ITEMS[UASQ.EARN[g.slug].item].icon+'</span>':''}
           ${g.isNew?'<span class="newb">new!</span>':''}
         </div>
       </div>
       <a class="name" href="/en/game/${g.slug}/"><div class="nm">${esc(g.duck)}</div><div class="tt">${esc(g.title.replace(g.duck,"").trim())}</div></a>
+      ${UASQ.EARN&&UASQ.EARN[g.slug]?'<div class="earn">'+UASQ.ITEMS[UASQ.EARN[g.slug].item].icon+' '+esc(UASQ.itemName(UASQ.EARN[g.slug].item))+'</div>':''}
       <div class="best">${b?`your best: <b>${b}${g.unit}</b>`:''}</div>
     </div>`}).join('')+`<div class="g idea"><div class="bub"><div class="float"><div class="ring"></div><div class="stage"><div class="card"><div class="face ideaf">
         <div class="iform" role="button" tabindex="0"><b>Which game should we add?</b><div class="ifake">Describe your idea…</div><span class="ibtn">Write ✏️</span></div>

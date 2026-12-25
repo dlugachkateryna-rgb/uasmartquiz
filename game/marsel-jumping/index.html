@@ -128,7 +128,7 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideL">
   <div class="promo" data-promo></div>
   <div data-idea style="text-align:center"></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">🦝</span><span>єнот-крадій подарунків: стрибни зверху +100, збоку — кінець гри</span><span style="font-size:20px;text-align:center">🧊</span><span>лід ламається — на нього не встати</span><span style="font-size:15px;text-align:center;color:#ffb800;font-weight:700">1×</span><span>золота хмаринка — лише один стрибок</span></div></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>рух Марселя (або A / D)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">🍊</span><span>пірʼїнка +50</span><span style="font-size:20px;text-align:center">🎁</span><span>подарунок — супер-стрибок</span><span style="font-size:20px;text-align:center">🦝</span><span>єнот-крадій подарунків: стрибни зверху +100, збоку — кінець гри</span><span style="font-size:20px;text-align:center">🧊</span><span>лід ламається — на нього не встати</span><span style="font-size:15px;text-align:center;color:#ffb800;font-weight:700">1×</span><span>золота хмаринка — лише один стрибок</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -157,7 +157,7 @@ body.touch.playing .ctl{display:flex}
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">Грати <img class="yd" src="../../photos/duck.png" alt=""></button></div>
     <div class="promo" data-promo></div>
     <div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top1"><li class="empty">Завантажуємо…</li></ol></div>
-    <div class="how"><span>← → або A/D</span><span>📱 торкайся країв екрана</span><span>🍊 мандаринки +50</span><span>🎁 подарунок = супер-стрибок</span><span>1× хмаринка — один стрибок</span></div>
+    <div class="how"><span>← → або A/D</span><span>📱 торкайся країв екрана</span><span>🪶 пірʼїнки +50</span><span>🎁 подарунок = супер-стрибок</span><span>1× хмаринка — один стрибок</span></div>
   </div>
 
   <!-- GAME OVER -->
@@ -185,10 +185,10 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top3"><li class="empty">Завантажуємо…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
-const ITEM = 'mandarin'; let RUN_N = 0;
+const ITEM = 'feather'; let RUN_N = 0;
 const GAME_ID = 'marsel-jumping';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -330,7 +330,7 @@ function update(dt){
     }
   }
   // items
-  for(const it of items){if(!it.got && Math.abs(player.x+player.w/2-it.x)<24 && Math.abs(player.y+player.h/2-it.y)<26){it.got=true;bonus+=50;RUN_N++;burst(it.x,it.y,'#ff9d2e',12)}}
+  for(const it of items){if(!it.got && Math.abs(player.x+player.w/2-it.x)<24 && Math.abs(player.y+player.h/2-it.y)<26){it.got=true;bonus+=50;RUN_N++;burst(it.x,it.y,'#ff9d2e',12);UASQ.pop&&UASQ.pop('🪶',1,cv,it.x,it.y)}}
   // foes (snowmen)
   for(const f of foes){
     f.x+=f.vx*dt; if(f.x<4||f.x+f.w>W-4)f.vx*=-1;
@@ -466,12 +466,15 @@ function gift3d(x,y,w,h,c1,c2,rib){const d=6;
   cx.fillStyle=lg(cx,x+w/2-3,0,x+w/2+3,0,[[0,rib],[.5,'#fff6c4'],[1,rib]]);cx.fillRect(x+w/2-2.5,y,5,h);cx.fillRect(x,y+h*.4,w,4.5);
 }
 function bow(x,y,col){cx.fillStyle=rg(cx,x-3,y-3,1,9,[[0,'#fff6c4'],[1,col]]);cx.beginPath();cx.ellipse(x-6,y,6,4,-.45,0,7);cx.fill();cx.beginPath();cx.ellipse(x+6,y,6,4,.45,0,7);cx.fill();cx.fillStyle=col;cx.beginPath();cx.arc(x,y+.5,2.4,0,7);cx.fill()}
-function drawItem(it){ // mandarin
-  it.t+=.05;const y=it.y+Math.sin(it.t)*3;
-  cx.fillStyle=rg(cx,it.x,y,2,22,[[0,'rgba(255,170,60,.5)'],[1,'rgba(255,170,60,0)']]);cx.fillRect(it.x-22,y-22,44,44);
-  cx.fillStyle=rg(cx,it.x-3,y-3,1,11,[[0,'#ffd08a'],[.6,'#ff9a2e'],[1,'#e36a0c']]);cx.beginPath();cx.arc(it.x,y,9,0,7);cx.fill();
-  cx.fillStyle='rgba(255,255,255,.6)';cx.beginPath();cx.ellipse(it.x-3.5,y-3.5,2.6,1.6,-.7,0,7);cx.fill();
-  cx.fillStyle=lg(cx,it.x,y-12,it.x+8,y-6,[[0,'#56d38a'],[1,'#1f8a4c']]);cx.beginPath();cx.ellipse(it.x+4,y-9,5,2.5,-.6,0,7);cx.fill();
+function drawItem(it){ // пірʼїнка: плавно гойдається в повітрі
+  it.t+=.05;const y=it.y+Math.sin(it.t)*4,rot=Math.sin(it.t*.8)*.5-.5;
+  cx.fillStyle=rg(cx,it.x,y,2,22,[[0,'rgba(255,240,200,.45)'],[1,'rgba(255,240,200,0)']]);cx.fillRect(it.x-22,y-22,44,44);
+  cx.save();cx.translate(it.x,y);cx.rotate(rot);
+  cx.fillStyle=lg(cx,-4,-13,4,13,[[0,'#ffffff'],[.6,'#fff1c4'],[1,'#ffd36b']]);
+  cx.beginPath();cx.moveTo(0,-14);cx.bezierCurveTo(8,-9,8,4,1,13);cx.lineTo(-1,13);cx.bezierCurveTo(-8,4,-8,-9,0,-14);cx.fill();
+  cx.strokeStyle='rgba(160,110,40,.55)';cx.lineWidth=1;for(let k=-8;k<=8;k+=4){cx.beginPath();cx.moveTo(0,k);cx.lineTo(5,k-3);cx.moveTo(0,k);cx.lineTo(-5,k-3);cx.stroke()}
+  cx.strokeStyle='#b8862e';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(0,-13);cx.quadraticCurveTo(1,2,0,16);cx.stroke();
+  cx.restore();
 }
 function drawFoe(f){ // raccoon gift thief — stands still
   cx.save();cx.translate(f.x+f.w/2,f.y+f.h);if(f.dead){cx.rotate(.7);cx.globalAlpha=.7}

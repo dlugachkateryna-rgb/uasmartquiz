@@ -195,7 +195,7 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Top 10 <span>who's higher?</span></h3><ol id="top3"><li class="empty">Loading…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
 const ITEM = 'fish';
@@ -533,7 +533,7 @@ function update(dt){
   // pickups
   for(const m of mands){
     if(magT>0&&m.z<10&&m.z>-1){const k=Math.min(1,dt*9);m.x+=(P.x-m.x)*k;m.y+=(P.y+.3-m.y)*k;m.z+=(0-m.z)*Math.min(1,dt*5)}
-    if(!m.got&&Math.abs(m.x-P.x)<.42&&Math.abs(m.z)<.45&&Math.abs(m.y-(P.y+.3))<.5){m.got=true;nMand++;score+=10*mult();sparkle(m.x,m.y,m.z,'#9fe3ff')}}
+    if(!m.got&&Math.abs(m.x-P.x)<.42&&Math.abs(m.z)<.45&&Math.abs(m.y-(P.y+.3))<.5){m.got=true;nMand++;score+=10*mult();sparkle(m.x,m.y,m.z,'#9fe3ff');if(UASQ.pop){const q=proj(m.x,m.y,m.z);UASQ.pop('🐟',1,cv,q.x,q.y)}}}
   mands=mands.filter(m=>!m.got&&m.z>-CAM_D+.4);
   for(const p of pows){if(!p.got&&Math.abs(p.x-P.x)<.45&&Math.abs(p.z)<.5&&Math.abs(p.y-(P.y+.3))<.55){p.got=true;sparkle(p.x,p.y,p.z,'#fff');
     if(p.k==='magnet'){magT=9;say('🧲 Magnet!')}else if(p.k==='x2'){x2T=10;say('⭐ Double points!')}else{jetT=6.5;say('🚀 Jet ring!')}}}

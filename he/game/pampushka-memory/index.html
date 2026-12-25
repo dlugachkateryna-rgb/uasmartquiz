@@ -262,13 +262,13 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <div class="mlinks"><a href="/he/game/">תפריט המשחקים</a> · <a href="/he/">לאתר</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 const GAME_ID='pampushka-memory';
 const LEVELS=Array.from({length:50},(_,i)=>i);
 function pairs(i){return i<3?3:i<6?4:i<12?6:i<20?8:i<30?10:12}
 function cols4(n){return n===3?3:4}
-function secs(i){return Math.round(pairs(i)*(6.5-3*Math.min(1,i/49)))}
+function secs(i){const per=Math.max(2.4,6.5-3*Math.min(1,i/49)-(i>49?(i-49)*.012:0));return Math.round(pairs(i)*per)} // після 50-го — менше часу, мінімум 2.4 с на пару
 function label(i){return `${pairs(i)} זוגות · ${secs(i)} שנ׳`}
 const COLORS=['#ffd65c','#bba2ff','#ff9cc9','#73e2c4','#8ccfff','#ffb07a','#b2e58a','#efa3ff','#9da9ff','#ffd2ad'];
 const PAW='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 94 C44 86 30 62 13 30 Q11 25 16 27 Q31 37 39 33 L46 9 Q50 3 54 9 L61 33 Q69 37 84 27 Q89 25 87 30 C70 62 56 86 50 94Z" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/><path d="M50 84 L50 22 M50 84 L22 34 M50 84 L78 34" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity=".08"/></svg>');
@@ -306,8 +306,8 @@ $('toLevels').onclick=()=>openLevels();
 function screen(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function done(){return Math.max(me?me.best||0:0, (()=>{try{return +localStorage.getItem('pampushka_local_'+(me&&me.username))||0}catch(_){return 0}})())}
 function openLevels(){
-  const d=done();$('lvCount').textContent=`${d} מתוך ${LEVELS.length}`;$('lvProg').style.width=(d/LEVELS.length*100)+'%';
-  $('lvGrid').innerHTML=LEVELS.map((L,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
+  const d=done(),shown=Math.max(LEVELS.length,d+12);$('lvCount').textContent=`${d} הושלמו`;$('lvProg').style.width=Math.min(100,d/LEVELS.length*100)+'%';
+  $('lvGrid').innerHTML=Array.from({length:shown},(_,i)=>{const n=i+1,st=n<=d?'done':n===d+1?'next':'lock';
     return `<div class="lv ${st}" data-i="${i}"><img src="${DUCK}" alt=""><b>${n}</b><small>${label(i)}</small></div>`}).join('');
   screen('scrLevels');
   const nx=$('lvGrid').querySelector('.lv.next');if(nx)setTimeout(()=>nx.scrollIntoView({block:'center',behavior:'smooth'}),150);
@@ -349,11 +349,10 @@ async function win(){
   cur.over=true;confetti();
   const lvl=cur.i+1;$('winTitle').textContent=`שלב ${lvl} הושלם!`;
   const msgs=['פמפושקה גאה בכם!','איזה זיכרון!','קוואק־טסטי!','מבריק!','אתם המוח של החידון!'];
-  $('winText').textContent=msgs[lvl%msgs.length]+(lvl===LEVELS.length?' השלמתם את כל השלבים! 🏆':'');
-  $('winNext').style.display=lvl<LEVELS.length?'block':'none';
+  $('winText').textContent=msgs[lvl%msgs.length]+'';
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('pampushka_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;const RW=UASQ.levelReward?UASQ.levelReward(lvl):10;if(UASQ.collect)UASQ.collect(GAME_ID,'star',RW);setTimeout(()=>{UASQ.pop&&UASQ.pop('⭐',RW);$('winText').textContent+=' +'+RW+' ⭐'},750);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

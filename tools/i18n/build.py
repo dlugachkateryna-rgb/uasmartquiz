@@ -130,14 +130,14 @@ def make(f,s,lang):
     return s
 POST={'index.html':[('alt="Фото з квізу UA Smart Quiz"','alt="UA Smart Quiz photo"')],
  'game/index.html':[('data-href="${g.slug}/"','data-href="/en/game/${g.slug}/"'),('href="${g.slug}/"','href="/en/game/${g.slug}/"'),(': опис (двічі — відкрити гру)',': description (double-tap to open the game)'),("'<span class=\"newb\">нова!</span>'","'<span class=\"newb\">new!</span>'"),('твій рекорд: <b>','your best: <b>')],
-'game/pampushka-memory/index.html':[('`${d} з ${','`${d} of ${'),('${secs(i)} с`','${secs(i)} s`'),('aria-label="картка"','aria-label="card"')],
-'game/ponchyk-sudoku/index.html':[('`${d} з ${','`${d} of ${'),('alt="качка"','alt="duck"')],
-'game/varenyk-guessing/index.html':[('`${d} з ${','`${d} of ${'),("' · підказка'","' · hint'")]}
+'game/pampushka-memory/index.html':[('${secs(i)} с`','${secs(i)} s`'),('aria-label="картка"','aria-label="card"')],
+'game/ponchyk-sudoku/index.html':[('alt="качка"','alt="duck"')],
+'game/varenyk-guessing/index.html':[("' · підказка'","' · hint'")]}
 POST_HE={'index.html':[('alt="Фото з квізу UA Smart Quiz"','alt="תמונה מחידון UA Smart Quiz"'),("Let's quiz it up!",'יאללה, לחידון!'),('>Roma<','>רומה<'),('>Katya<','>קטיה<'),('>Kate<','>קייט<'),('>Email <','>אימייל <')],
  'game/index.html':[('data-href="${g.slug}/"','data-href="/he/game/${g.slug}/"'),('href="${g.slug}/"','href="/he/game/${g.slug}/"'),(': опис (двічі — відкрити гру)',': תיאור (הקשה כפולה לפתיחת המשחק)'),("'<span class=\"newb\">нова!</span>'","'<span class=\"newb\">חדש!</span>'"),('твій рекорд: <b>','השיא שלך: <b>')],
- 'game/pampushka-memory/index.html':[("(UASQ.SEASON.label||'')+' משחק'","'משחק של '+(UASQ.SEASON.label||'')"),('`${d} з ${','`${d} מתוך ${'),('${secs(i)} с`','${secs(i)} שנ׳`'),('aria-label="картка"','aria-label="קלף"')],
- 'game/ponchyk-sudoku/index.html':[("(UASQ.SEASON.label||'')+' סודוקו'","'סודוקו של '+(UASQ.SEASON.label||'')"),('`${d} з ${','`${d} מתוך ${'),('alt="качка"','alt="ברווז"')],
- 'game/varenyk-guessing/index.html':[("(UASQ.SEASON.label||'')+' משחק'","'משחק של '+(UASQ.SEASON.label||'')"),('`${d} з ${','`${d} מתוך ${'),("' · підказка'","' · רמז'")]}
+ 'game/pampushka-memory/index.html':[("(UASQ.SEASON.label||'')+' משחק'","'משחק של '+(UASQ.SEASON.label||'')"),('${secs(i)} с`','${secs(i)} שנ׳`'),('aria-label="картка"','aria-label="קלף"')],
+ 'game/ponchyk-sudoku/index.html':[("(UASQ.SEASON.label||'')+' סודוקו'","'סודוקו של '+(UASQ.SEASON.label||'')"),('alt="качка"','alt="ברווז"')],
+ 'game/varenyk-guessing/index.html':[("(UASQ.SEASON.label||'')+' משחק'","'משחק של '+(UASQ.SEASON.label||'')"),("' · підказка'","' · רמז'")]}
 VAR_EN=json.load(open(D+'/varenyk_words_en.json'))
 def varenyk_en(s):
     s=re.sub(r'const LEVELS=\[[^\]]*\];','const LEVELS='+json.dumps(VAR_EN)+';',s,count=1)

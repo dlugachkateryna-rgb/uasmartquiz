@@ -129,7 +129,7 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideL">
   <div class="promo" data-promo></div>
   <div data-idea style="text-align:center"></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>Пробіл</kbd><span>стрибок (або ↑ / W)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — тапни по екрану</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +25</span><span style="font-size:20px;text-align:center">🦝</span><span>перестрибуй єнотів-крадіїв, ялинки й подарунки</span><span style="font-size:20px;text-align:center">⚡</span><span>що далі — то швидше!</span></div></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>Пробіл</kbd><span>стрибок (або ↑ / W)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — тапни по екрану</span><span style="font-size:20px;text-align:center">🍊</span><span>зернятко +25</span><span style="font-size:20px;text-align:center">🦝</span><span>перестрибуй єнотів-крадіїв, ялинки й подарунки</span><span style="font-size:20px;text-align:center">⚡</span><span>що далі — то швидше!</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -158,7 +158,7 @@ body.touch.playing .ctl{display:flex}
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">Грати <img class="yd" src="../../photos/duck.png" alt=""></button></div>
     <div class="promo" data-promo></div>
     <div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top1"><li class="empty">Завантажуємо…</li></ol></div>
-    <div class="how"><span>Пробіл / ↑ — стрибок</span><span>📱 тапни по екрану</span><span>🍊 мандаринки +25</span><span>⚡ що далі — то швидше</span></div>
+    <div class="how"><span>Пробіл / ↑ — стрибок</span><span>📱 тапни по екрану</span><span>🌾 зернятка +25</span><span>⚡ що далі — то швидше</span></div>
   </div>
 
   <!-- GAME OVER -->
@@ -186,10 +186,10 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top3"><li class="empty">Завантажуємо…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225e"></script>
+<script src="../shared.js?v=20261225f"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
-const ITEM = 'mandarin'; let RUN_N = 0;
+const ITEM = 'grain'; let RUN_N = 0;
 const GAME_ID = 'kuzya-running';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -320,7 +320,7 @@ function update(dt){
   nextItem-=dt; if(nextItem<=0){items.push({x:W+20,y:GY-rnd(70,130),t:rnd(0,6),got:false});nextItem=rnd(90,200);}
   obs.forEach(o=>o.x-=speed*dt); items.forEach(i=>i.x-=speed*dt);
   obs=obs.filter(o=>o.x>-60); items=items.filter(i=>i.x>-30&&!i.got);
-  for(const it of items){if(Math.abs(P.x+P.w/2-it.x)<22&&Math.abs(P.y+P.h/2-it.y)<26){it.got=true;bonus+=25;RUN_N++;burst(it.x,it.y,'#ff9d2e',12)}}
+  for(const it of items){if(Math.abs(P.x+P.w/2-it.x)<22&&Math.abs(P.y+P.h/2-it.y)<26){it.got=true;bonus+=25;RUN_N++;burst(it.x,it.y,'#ff9d2e',12);UASQ.pop&&UASQ.pop('🌾',1,cv,it.x,it.y)}}
   for(const o of obs){if(hit(P,o)){state='over';shake=10;burst(P.x+P.w/2,P.y+P.h/2,'#ffd100',22);
     setTimeout(()=>{$('hud').style.display='none';show('ovOver');submitScore(score())},550);break;}}
   parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.15*dt;p.life-=dt});parts=parts.filter(p=>p.life>0);
@@ -526,11 +526,12 @@ function drawObs(o){
     path();cx.strokeStyle='#e5243f';cx.lineWidth=8;cx.setLineDash([5,5]);cx.stroke();cx.setLineDash([]);
     cx.beginPath();cx.moveTo(x+4.2,y+h-3);cx.lineTo(x+4.2,y+11);cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.6;cx.stroke();cx.lineCap='butt';return}
 }
-function drawItem(it){it.t+=.06;const y=it.y+Math.sin(it.t)*3;
-  cx.fillStyle=rg(cx,it.x,y,2,22,[[0,'rgba(255,170,60,.5)'],[1,'rgba(255,170,60,0)']]);cx.fillRect(it.x-22,y-22,44,44);
-  cx.fillStyle=rg(cx,it.x-3,y-3,1,11,[[0,'#ffd08a'],[.6,'#ff9a2e'],[1,'#e36a0c']]);cx.beginPath();cx.arc(it.x,y,9,0,7);cx.fill();
-  cx.fillStyle='rgba(255,255,255,.6)';cx.beginPath();cx.ellipse(it.x-3.5,y-3.5,2.6,1.6,-.7,0,7);cx.fill();
-  cx.fillStyle=lg(cx,it.x,y-12,it.x+8,y-6,[[0,'#56d38a'],[1,'#1f8a4c']]);cx.beginPath();cx.ellipse(it.x+4,y-9,5,2.5,-.6,0,7);cx.fill()}
+function drawItem(it){it.t+=.06;const y=it.y+Math.sin(it.t)*3; // колосок із зернятками
+  cx.fillStyle=rg(cx,it.x,y,2,22,[[0,'rgba(255,210,90,.45)'],[1,'rgba(255,210,90,0)']]);cx.fillRect(it.x-22,y-22,44,44);
+  cx.save();cx.translate(it.x,y);cx.rotate(.25);
+  cx.strokeStyle='#b5832a';cx.lineWidth=1.8;cx.beginPath();cx.moveTo(0,14);cx.lineTo(0,-12);cx.stroke();
+  for(let k=0;k<4;k++){const yy=-9+k*5;for(const sd of[-1,1]){cx.fillStyle=lg(cx,sd*2,yy-3,sd*6,yy+3,[[0,'#ffe9a0'],[1,'#e0a634']]);cx.beginPath();cx.ellipse(sd*3.4,yy,2.6,4.3,sd*.5,0,7);cx.fill();cx.strokeStyle='rgba(140,90,20,.6)';cx.lineWidth=.8;cx.stroke()}}
+  cx.fillStyle='#ffe28a';cx.beginPath();cx.ellipse(0,-13,2.2,3.6,0,0,7);cx.fill();cx.restore()}
 function drawPlayer(){
   const s=P.squash, sx=1+s*.15, sy=1-s*.15, run=P.onGnd?Math.sin(performance.now()/60)*2:0;
   // shadow first
