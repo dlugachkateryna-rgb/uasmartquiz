@@ -1378,6 +1378,7 @@ document.getElementById('orderFormEl').addEventListener('submit',async e=>{
   const data=Object.fromEntries(new FormData(f).entries());
   data._subject='Нова заявка на квіз - UA Smart Quiz';
   try{
+    try{fetch('https://script.google.com/macros/s/AKfycbyxvjZ2u5FEvzPCYRjn5u_5o72HMUj8G6-b-SV4Jp1aCQfnl2iz79FDGiApUeUugvkoxA/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'order',fields:JSON.stringify(data),lang:(location.pathname.match(/^\/(en|he)\//)||[0,'uk'])[1]})})}catch(_){}
     const r=await fetch('https://formsubmit.co/ajax/dlugachkateryna@gmail.com',{
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(data)

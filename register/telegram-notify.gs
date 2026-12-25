@@ -208,6 +208,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 function doPost(e) {
   const p = (e && e.parameter) || {};
   const out = ContentService.createTextOutput('ok');
+  if (p.kind === 'order' || p.kind === 'sponsor') return handleLead(p, out);
   if (p.kind !== 'idea') return out;
   const text = String(p.text || '').trim().slice(0, 700);
   if (text.length < 3) return out;
@@ -220,6 +221,29 @@ function doPost(e) {
   const lines = ['💡 <b>Ідея для нової гри!</b>', '', esc(text), ''];
   if (who) lines.push('👤 Нік: ' + esc(who));
   if (from) lines.push('📍 Звідки: ' + esc(from));
+  chats.forEach(chat => send(token, chat, lines.join('\n')));
+  return out;
+}
+
+/** Заявки з сайту: «Замовити квіз» і «Стати спонсором» → у Telegram (у таблицю нічого не пишемо) */
+function handleLead(p, out) {
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get('leads') || 0); if (n >= 30) return out; cache.put('leads', String(n + 1), 3600);
+  const token = PROPS.getProperty('TELEGRAM_TOKEN');
+  const chats = (PROPS.getProperty('TELEGRAM_CHAT_ID') || '').split(',').filter(Boolean);
+  if (!token || !chats.length) return out;
+  let f = {};
+  try { f = JSON.parse(p.fields || '{}'); } catch (_) {}
+  const lines = [p.kind === 'order'
+    ? '📩 <b>Нова заявка! Людина хоче поговорити з нами і замовити квіз</b>'
+    : '🤝 <b>Нова заявка від спонсора!</b>', ''];
+  Object.keys(f).slice(0, 15).forEach(k => {
+    if (k.charAt(0) === '_') return;
+    const v = String(f[k] == null ? '' : f[k]).trim().slice(0, 600);
+    if (v) lines.push('<b>' + esc(String(k).slice(0, 40)) + ':</b> ' + esc(v));
+  });
+  const lang = { uk: '🇺🇦 українська', en: '🇬🇧 англійська', he: '🇮🇱 іврит' }[p.lang] || '';
+  if (lang) lines.push('', '🌐 Сторінка: ' + lang);
   chats.forEach(chat => send(token, chat, lines.join('\n')));
   return out;
 }
