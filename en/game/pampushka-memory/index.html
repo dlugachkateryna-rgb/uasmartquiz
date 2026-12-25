@@ -250,7 +250,7 @@ a{color:inherit}
   <div class="mlinks"><a href="/en/game/">Games menu</a> · <a href="/en/">Website</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 const GAME_ID='pampushka-memory';
 const LEVELS=Array.from({length:50},(_,i)=>i);
@@ -341,7 +341,7 @@ async function win(){
   $('winNext').style.display=lvl<LEVELS.length?'block':'none';
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('pampushka_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

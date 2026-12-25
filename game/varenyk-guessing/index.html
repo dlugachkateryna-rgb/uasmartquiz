@@ -259,7 +259,7 @@ a{color:inherit}
   <div class="mlinks"><a href="../">Меню ігор</a> · <a href="../../">Сайт</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 const GAME_ID='varenyk-guessing';
 const LEVELS=["зірка", "свято", "сонце", "школа", "книга", "груша", "вишня", "весна", "пісня", "вікно", "двері", "ліжко", "кухня", "місто", "поїзд", "літак", "човен", "буква", "ручка", "зошит", "дошка", "сумка", "пенал", "екран", "мишка", "ранок", "вечір", "осінь", "річка", "вітер", "білка", "заєць", "гуска", "рибка", "олень", "салют", "дзвін", "друзі", "онука", "герой", "пірат", "кухар", "лікар", "лицар", "вафля", "цукор", "масло", "пиріг", "горіх", "слива", "кавун", "листя", "стіна", "шапка", "миска", "площа", "думка", "брови", "светр", "мороз", "сукня", "хокей", "гонка", "фішка", "балон", "казка", "бокал", "келих", "кобза", "гопак", "вінок", "маска", "хутір", "нитка", "голка", "сокіл", "павук", "лампа", "ложка", "санки", "карта", "слово", "парта", "фарба", "папір", "серце", "трава", "озеро", "берег", "хмара", "курка", "ворон", "шишка", "сусід", "бабця", "козак", "тісто", "фраза", "дідух", "бубон", "казан", "панда", "вовна", "паска", "качка", "чашка", "какао"];
@@ -373,7 +373,7 @@ async function win(){
   $('winNext').style.display=lvl<LEVELS.length?'block':'none';
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('varenyk_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

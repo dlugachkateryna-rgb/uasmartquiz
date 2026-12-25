@@ -186,9 +186,10 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Top 10 <span>who's higher?</span></h3><ol id="top3"><li class="empty">Loading…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const ITEM = 'mandarin'; let RUN_N = 0;
 const GAME_ID = 'marsel-jumping';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -244,6 +245,7 @@ async function submitScore(score){
   $('top2').innerHTML='<li class="empty">Saving…</li>';
   const r = await UASQ.submit(GAME_ID, score);
   if(r.ok){$('finalSub').textContent='your best: '+r.best;$('rankLine').textContent='you\'re #'+r.rank;}
+  if(window.UASQ&&UASQ.collect&&RUN_N>0){UASQ.collect(GAME_ID,ITEM,RUN_N);$('finalSub').textContent+=' · +'+RUN_N+' '+UASQ.ITEMS[ITEM].icon}
   syncMe();
   loadTop($('top2'));loadTop($('top3'));
 }
@@ -277,7 +279,7 @@ function reset(){
   resize();
   player={x:W/2-22,y:H-140,w:44,h:40,vx:0,vy:JUMP,face:1,squash:0,dead:false};
   plats=[{x:W/2-40,y:H-60,w:80,h:14,type:'norm',vx:0}];
-  items=[];foes=[];parts=[];camY=0;score=0;bonus=0;maxH=0;
+  items=[];foes=[];parts=[];camY=0;score=0;bonus=0;maxH=0;RUN_N=0;
   let y=H-60; while(y>-H){y-=rnd(52,78);plats.push(makePlat(y,0));} lastSolidY=Math.min(...plats.map(p=>p.y));
   if(!snow){snow=[];for(let i=0;i<70;i++)snow.push({x:rnd(0,W),y:rnd(0,1000),r:rnd(.6,2.4),s:rnd(.3,1)});}
 }
@@ -329,7 +331,7 @@ function update(dt){
     }
   }
   // items
-  for(const it of items){if(!it.got && Math.abs(player.x+player.w/2-it.x)<24 && Math.abs(player.y+player.h/2-it.y)<26){it.got=true;bonus+=50;burst(it.x,it.y,'#ff9d2e',12)}}
+  for(const it of items){if(!it.got && Math.abs(player.x+player.w/2-it.x)<24 && Math.abs(player.y+player.h/2-it.y)<26){it.got=true;bonus+=50;RUN_N++;burst(it.x,it.y,'#ff9d2e',12)}}
   // foes (snowmen)
   for(const f of foes){
     f.x+=f.vx*dt; if(f.x<4||f.x+f.w>W-4)f.vx*=-1;

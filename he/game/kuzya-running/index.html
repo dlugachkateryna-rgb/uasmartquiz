@@ -199,9 +199,10 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
 <aside class="side" id="sideR"><div class="top"><h3>טופ 10 <span>מי יותר גבוה?</span></h3><ol id="top3"><li class="empty">טוען…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const ITEM = 'mandarin'; let RUN_N = 0;
 const GAME_ID = 'kuzya-running';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -257,6 +258,7 @@ async function submitScore(score){
   $('top2').innerHTML='<li class="empty">שומרים…</li>';
   const r = await UASQ.submit(GAME_ID, score);
   if(r.ok){$('finalSub').textContent='השיא שלך: '+r.best;$('rankLine').textContent='אתם במקום #'+r.rank;}
+  if(window.UASQ&&UASQ.collect&&RUN_N>0){UASQ.collect(GAME_ID,ITEM,RUN_N);$('finalSub').textContent+=' · +'+RUN_N+' '+UASQ.ITEMS[ITEM].icon}
   syncMe();
   loadTop($('top2'));loadTop($('top3'));
 }
@@ -276,7 +278,7 @@ function rnd(a,b){return a+Math.random()*(b-a)}
 function reset(){
   resize();
   P={x:62,y:GY-44,w:46,h:44,vy:0,onGnd:true,squash:0,dead:false,tilt:0};
-  obs=[];items=[];parts=[];dist=0;bonus=0;speed=4.6;nextObs=70;nextItem=140;groundOff=0;
+  obs=[];items=[];parts=[];dist=0;bonus=0;RUN_N=0;speed=4.6;nextObs=70;nextItem=140;groundOff=0;
   if(!snow){snow=[];for(let i=0;i<70;i++)snow.push({x:rnd(0,W),y:rnd(0,900),r:rnd(.6,2.3),s:rnd(.4,1.1)});}
 }
 function start(){reset();state='play';show(null);$('hud').style.display='flex';$('hbest').textContent=me?me.best||0:0;last=performance.now();}
@@ -331,7 +333,7 @@ function update(dt){
   nextItem-=dt; if(nextItem<=0){items.push({x:W+20,y:GY-rnd(70,130),t:rnd(0,6),got:false});nextItem=rnd(90,200);}
   obs.forEach(o=>o.x-=speed*dt); items.forEach(i=>i.x-=speed*dt);
   obs=obs.filter(o=>o.x>-60); items=items.filter(i=>i.x>-30&&!i.got);
-  for(const it of items){if(Math.abs(P.x+P.w/2-it.x)<22&&Math.abs(P.y+P.h/2-it.y)<26){it.got=true;bonus+=25;burst(it.x,it.y,'#ff9d2e',12)}}
+  for(const it of items){if(Math.abs(P.x+P.w/2-it.x)<22&&Math.abs(P.y+P.h/2-it.y)<26){it.got=true;bonus+=25;RUN_N++;burst(it.x,it.y,'#ff9d2e',12)}}
   for(const o of obs){if(hit(P,o)){state='over';shake=10;burst(P.x+P.w/2,P.y+P.h/2,'#ffd100',22);
     setTimeout(()=>{$('hud').style.display='none';show('ovOver');submitScore(score())},550);break;}}
   parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.15*dt;p.life-=dt});parts=parts.filter(p=>p.life>0);

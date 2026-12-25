@@ -99,6 +99,13 @@ h1 em{font-style:normal;color:var(--yellow)}
 .iform button{border:0;border-radius:999px;background:var(--yellow);color:#141019;font:800 clamp(10px,2.7vw,12px) Unbounded;padding:6px 12px;cursor:pointer}
 .idone{display:none;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer}.idone img{width:34%}.idone b{font:800 13px Unbounded;color:var(--yellow)}.idone span{font-size:11.5px;color:#d9d0ee}
 .ideaf.sent .iform{display:none}.ideaf.sent .idone{display:flex}
+.wallet{margin:14px auto 0;max-width:620px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(255,94,168,.12));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 16px;text-align:center}
+.wallet .wt{font-weight:700;font-size:15px;margin-bottom:10px}.wallet .wt b{color:var(--yellow)}
+.wallet .wi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.wallet .wi span{display:flex;flex-direction:column;align-items:center;min-width:72px;background:rgba(12,10,16,.55);border-radius:14px;padding:8px 6px}
+.wallet .wi i{font-style:normal;font-size:22px;line-height:1}.wallet .wi b{font-size:17px;color:#fff;margin-top:4px}.wallet .wi small{font-size:11px;color:var(--muted)}
+.wallet .wi span.zero{opacity:.45}
+.wallet .ws{margin-top:10px;font-size:13px;color:var(--muted)}
 </style>
 
 <!--seo--><link rel="canonical" href="https://uasmartquiz.com/game/"><meta property="og:url" content="https://uasmartquiz.com/game/"><meta property="og:type" content="website"><meta property="og:site_name" content="UA Smart Quiz"><meta property="og:locale" content="uk_UA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="he_IL"><meta name="keywords" content="квіз Ізраїль, квіз Тель-Авів, квіз Нетанія, квіз Хайфа, український квіз, квіз українською, паб-квіз, пабквіз, інтелектуальна гра, вікторина, командна гра, квіз для компанії, корпоратив Ізраїль, корпоратив Тель-Авів, тімбілдинг Ізраїль, квіз на день народження, тематичний квіз, новорічний квіз, квіз Хелловін, онлайн квіз, квіз у Zoom, українці в Ізраїлі, українська громада Ізраїль, дозвілля Тель-Авів, куди піти в Тель-Авіві, розваги для дорослих, вечірка з квізом, UA Smart Quiz"><link rel="alternate" hreflang="x-default" href="https://uasmartquiz.com/game/"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json" id="ld-seo">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "EntertainmentBusiness"], "@id": "https://uasmartquiz.com/#org", "name": "UA Smart Quiz", "url": "https://uasmartquiz.com/", "logo": "https://uasmartquiz.com/photos/logo-yellow.png", "image": "https://uasmartquiz.com/photos/ny-7.jpg", "description": "UA Smart Quiz — команда з Ізраїлю, що проводить інтелектуальні квізи: відкриті паб-квізи українською в Тель-Авіві, тематичні квізи, корпоративи й тімбілдинги, квізи на приватні свята та онлайн-ігри.", "email": "uasmartquiz@gmail.com", "sameAs": ["https://www.instagram.com/uasmartquiz", "https://t.me/uasmartquiz"], "areaServed": [{"@type": "Country", "name": "Israel"}, {"@type": "City", "name": "Tel Aviv"}, {"@type": "City", "name": "Netanya"}, {"@type": "City", "name": "Haifa"}], "address": {"@type": "PostalAddress", "addressLocality": "Tel Aviv", "addressCountry": "IL"}, "knowsLanguage": ["uk", "en", "he"], "priceRange": "₪₪"}, {"@type": "WebPage", "@id": "https://uasmartquiz.com/game/", "url": "https://uasmartquiz.com/game/", "inLanguage": "uk", "isPartOf": {"@type": "WebSite", "@id": "https://uasmartquiz.com/#site", "name": "UA Smart Quiz", "url": "https://uasmartquiz.com/"}}]}</script><!--/seo-->
@@ -111,12 +118,13 @@ h1 em{font-style:normal;color:var(--yellow)}
   <h1>Ігри <em>UA Smart Quiz</em></h1>
   <p class="sub">Кожна гра — окрема качка з характером. Один нік на всі ігри, а рекорди зберігаються, навіть коли ми міняємо святковий дизайн.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
+  <div class="wallet" id="wallet"></div>
   <div class="hint">Торкнись кружечка — побачиш опис. <b>Двічі</b> або на назву — гра відкриється</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225d"></script>
+<script src="shared.js?v=20261225e"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -126,14 +134,21 @@ const GAMES=[
   {slug:'varenyk-guessing', duck:'Вареник',  title:'Вареник Вгадує',   desc:'Вгадай українське слово з 5 літер за 6 спроб!', unit:' рів.', isNew:true},
   {slug:'pampushka-memory', duck:'Пампушка', title:'Пампушка Памʼятає',desc:'Знайди всі пари святкових карток, поки не вийшов час!', unit:' рів.', isNew:true},
   {slug:'bublyk-stacking',  duck:'Бублик',   title:'Бублик Складає',   desc:'Склади найвищу вежу з подарунків. Тапай вчасно!', unit:'',      isNew:true},
-  {slug:'keksyk-sledding',  duck:'Кексик',   title:'Кексик Котиться',  desc:'Мчи на санчатах з гори, оминай ялинки й збирай зірки!', unit:'',      isNew:true},
-  {slug:'halushka-swimming',duck:'Галушка',  title:'Галушка Пливе',    desc:'Пливи річкою: пірнай, вистрибуй і катайся з водяних гірок!', unit:'',      isNew:true}
+  {slug:'keksyk-sledding',  duck:'Кексик',   title:'Кексик Котиться',  desc:'Мчи на санчатах з гори, оминай ялинки й збирай дзвіночки!', unit:'',      isNew:true},
+  {slug:'halushka-swimming',duck:'Галушка',  title:'Галушка Пливе',    desc:'Пливи річкою: пірнай, вистрибуй, лови рибок і тікай від крокодилів!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderWallet(acc){
+  const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
+  const total=keys.reduce((a,k)=>a+(w[k]||0),0);
+  const T1='🧺 Твій скарб',T2='разом',T3='🛍 Скоро відкриється крамничка — за скарб можна буде вбрати своїх качок',T4='Увійди в будь-якій грі під своїм ніком — і все зібране складатиметься сюди';
+  const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
+  el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
+}
 function render(){
-  const acc=UASQ.account();
+  const acc=UASQ.account();renderWallet(acc);
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
   document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `

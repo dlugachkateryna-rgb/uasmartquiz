@@ -73,7 +73,7 @@
       try {
         const r = await rpc("ua_me", { p_token: a.token });
         if (!r.ok) { LS.del(ACC_KEY); return null; }
-        a.scores = r.scores || {}; LS.set(ACC_KEY, a); return a;
+        a.scores = r.scores || {}; if (r.items) a.items = r.items; LS.set(ACC_KEY, a); return a;
       } catch (_) { return a; }
     },
     async top(game) { return rpc("ua_top", { p_game: game }); },
@@ -86,6 +86,25 @@
         else if (r.err === "bad_token") LS.del(ACC_KEY);
         return r;
       } catch (e) { return { ok: false, err: "network" }; }
+    },
+    ITEMS: {
+      mandarin: { icon: "🍊", uk: "мандаринки", en: "tangerines", he: "קלמנטינות", where: "Марсель, Кузя" },
+      bell:     { icon: "🔔", uk: "дзвіночки",  en: "bells",      he: "פעמונים",    where: "Кексик" },
+      fish:     { icon: "🐟", uk: "рибки",      en: "fish",       he: "דגים",       where: "Галушка" },
+      bow:      { icon: "🎀", uk: "бантики",    en: "bows",       he: "פפיונים",    where: "Бублик" },
+      star:     { icon: "⭐", uk: "зірки",      en: "stars",      he: "כוכבים",     where: "Пончик, Вареник, Пампушка" }
+    },
+    itemName(k) { const it = UASQ.ITEMS[k]; return it ? it[LANG] || it.uk : k; },
+    wallet() { const a = LS.get(ACC_KEY); return (a && a.items) || {}; },
+    async collect(game, item, n) {
+      n = Math.max(0, Math.min(500, Math.floor(n || 0)));
+      const a = LS.get(ACC_KEY); if (!a || !n) return null;
+      a.items = a.items || {}; a.items[item] = (a.items[item] || 0) + n; LS.set(ACC_KEY, a);
+      try {
+        const r = await rpc("ua_collect", { p_token: a.token, p_game: game, p_item: item, p_count: n });
+        if (r && r.ok && r.items) { const b = LS.get(ACC_KEY); if (b) { b.items = r.items; LS.set(ACC_KEY, b); } }
+        return r;
+      } catch (_) { return null; }
     },
     renderPromo() {
       const q = NEXT_QUIZ;

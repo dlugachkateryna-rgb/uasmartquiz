@@ -100,6 +100,13 @@ h1 em{font-style:normal;color:var(--yellow)}
 .iform button{border:0;border-radius:999px;background:var(--yellow);color:#141019;font:800 clamp(10px,2.7vw,12px) Unbounded;padding:6px 12px;cursor:pointer}
 .idone{display:none;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer}.idone img{width:34%}.idone b{font:800 13px Unbounded;color:var(--yellow)}.idone span{font-size:11.5px;color:#d9d0ee}
 .ideaf.sent .iform{display:none}.ideaf.sent .idone{display:flex}
+.wallet{margin:14px auto 0;max-width:620px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(255,94,168,.12));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 16px;text-align:center}
+.wallet .wt{font-weight:700;font-size:15px;margin-bottom:10px}.wallet .wt b{color:var(--yellow)}
+.wallet .wi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.wallet .wi span{display:flex;flex-direction:column;align-items:center;min-width:72px;background:rgba(12,10,16,.55);border-radius:14px;padding:8px 6px}
+.wallet .wi i{font-style:normal;font-size:22px;line-height:1}.wallet .wi b{font-size:17px;color:#fff;margin-top:4px}.wallet .wi small{font-size:11px;color:var(--muted)}
+.wallet .wi span.zero{opacity:.45}
+.wallet .ws{margin-top:10px;font-size:13px;color:var(--muted)}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
@@ -124,12 +131,13 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <h1>משחקים <em>UA Smart Quiz</em></h1>
   <p class="sub">כל משחק הוא ברווז אחר עם אופי משלו. כינוי אחד לכל המשחקים, והשיאים נשמרים גם כשאנחנו מחליפים את עיצוב החג.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
+  <div class="wallet" id="wallet"></div>
   <div class="hint">הקישו על עיגול כדי לראות את התיאור. <b>הקשה כפולה</b> או הקשה על השם – והמשחק נפתח</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225d"></script>
+<script src="shared.js?v=20261225e"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -139,14 +147,21 @@ const GAMES=[
   {slug:'varenyk-guessing', duck:'וארניק',  title:'וארניק מנחש',   desc:'נחשו את המילה בת 5 האותיות ב־6 ניסיונות!', unit:' שלב', isNew:true},
   {slug:'pampushka-memory', duck:'פמפושקה', title:'פמפושקה זוכרת',desc:'מצאו את כל זוגות הקלפים החגיגיים לפני שנגמר הזמן!', unit:' שלב', isNew:true},
   {slug:'bublyk-stacking',  duck:'בובליק',   title:'בובליק בונה',   desc:'בנו את מגדל המתנות הגבוה ביותר. הקישו בזמן!', unit:'',      isNew:true},
-  {slug:'keksyk-sledding',  duck:'קקסיק',   title:'קקסיק מחליק',  desc:'החליקו במזחלת במורד, התחמקו מעצים ואספו כוכבים!', unit:'',      isNew:true},
-  {slug:'halushka-swimming',duck:'חלושקה',  title:'חלושקה שוחה',    desc:'שחו במורד הנהר: צללו, קפצו מהמים ונסו את מגלשות המים!', unit:'',      isNew:true}
+  {slug:'keksyk-sledding',  duck:'קקסיק',   title:'קקסיק מחליק',  desc:'החליקו במזחלת במורד, התחמקו מעצים ואספו פעמונים!', unit:'',      isNew:true},
+  {slug:'halushka-swimming',duck:'חלושקה',  title:'חלושקה שוחה',    desc:'שחו במורד הנהר: צללו, קפצו, תפסו דגים וברחו מתנינים!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderWallet(acc){
+  const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
+  const total=keys.reduce((a,k)=>a+(w[k]||0),0);
+  const T1='🧺 האוצר שלך',T2='סה״כ',T3='🛍 החנות תיפתח בקרוב – בעזרת האוצר תוכלו להלביש את הברווזים שלכם',T4='היכנסו לאחד המשחקים עם הכינוי שלכם – וכל מה שתאספו יצטבר כאן';
+  const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
+  el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
+}
 function render(){
-  const acc=UASQ.account();
+  const acc=UASQ.account();renderWallet(acc);
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
   document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `

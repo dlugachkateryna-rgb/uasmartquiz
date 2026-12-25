@@ -7,9 +7,9 @@
 <link rel="alternate" hreflang="uk" href="https://uasmartquiz.com/game/halushka-swimming/">
 <link rel="alternate" hreflang="en" href="https://uasmartquiz.com/en/game/halushka-swimming/">
 <link rel="alternate" hreflang="he" href="https://uasmartquiz.com/he/game/halushka-swimming/">
-<meta name="description" content="Гра від UA Smart Quiz: Галушка пливе річкою — оминай каміння й човни, пірнай, вистрибуй, катайся з водяних гірок і збирай мандаринки!">
-<meta property="og:title" content="Галушка Пливе — новорічна гра UA Smart Quiz">
-<meta property="og:description" content="Пливи з Галушкою річкою: пірнай, вистрибуй, катайся з водяних гірок!">
+<meta name="description" content="Гра від UA Smart Quiz: Галушка пливе річкою — оминай каміння й крокодилів, пірнай під колоди, вистрибуй, вибирайся на острівці й лови рибок!">
+<meta property="og:title" content="Галушка Пливе — гра UA Smart Quiz">
+<meta property="og:description" content="Пливи з Галушкою річкою: пірнай, вистрибуй, вибирайся на острівці й лови рибок!">
 <meta property="og:image" content="https://uasmartquiz.com/photos/duck.png">
 <meta name="theme-color" content="#3fa9f5">
 <link rel="icon" href="../../photos/duck.png">
@@ -136,12 +136,12 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideL">
   <div class="promo" data-promo></div>
   <div data-idea style="text-align:center"></div>
-  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>перепливти в іншу смугу (A / D)</span><kbd>↑</kbd><span>вистрибнути з води (W / Пробіл)</span><kbd>↓</kbd><span>пірнути під воду (S)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — свайпи в усі боки, тап — стрибок</span><span style="font-size:20px;text-align:center">🍊</span><span>мандаринка +10</span><span style="font-size:20px;text-align:center">🦝</span><span>стрибни на єнота на плоту — +100</span><span style="font-size:20px;text-align:center">🛝</span><span>водяною гіркою — на палубу човна</span><span style="font-size:20px;text-align:center">🧲</span><span>магніт · 🚀 реактивний круг · ⭐ ×2 · пірни під колоди й містки, оминай каміння та зустрічні човни</span></div></div>
+  <div class="card"><h3>Як грати</h3><div class="keys"><kbd>← →</kbd><span>перепливти в іншу смугу (A / D)</span><kbd>↑</kbd><span>вистрибнути з води (W / Пробіл)</span><kbd>↓</kbd><span>пірнути під воду (S)</span><kbd>Esc</kbd><span>пауза</span><span style="font-size:20px;text-align:center">📱</span><span>на телефоні — свайпи в усі боки, тап — стрибок</span><span style="font-size:20px;text-align:center">🐟</span><span>рибка +10</span><span style="font-size:20px;text-align:center">🦝</span><span>стрибни на єнота на плоту — +100</span><span style="font-size:20px;text-align:center">🏝</span><span>пологим піщаним берегом — на острівець</span><span style="font-size:20px;text-align:center">🧲</span><span>магніт · 🚀 реактивний круг · ⭐ ×2 · пірни під колоди й містки, оминай каміння й крокодилів, що пливуть назустріч</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
   <div class="hud" id="hud" style="display:none">
-    <div><div class="sc"><span id="score">0</span><small>ОЧКИ</small></div><div class="mc">🍊 <span id="nm">0</span></div></div>
+    <div><div class="sc"><span id="score">0</span><small>ОЧКИ</small></div><div class="mc">🐟 <span id="nm">0</span></div></div>
     <div class="r"><div class="sc" style="font-size:18px"><span id="hbest">0</span><small>РЕКОРД</small></div><button class="pause" id="pauseBtn" aria-label="Пауза">❚❚</button></div>
   </div>
 
@@ -166,7 +166,7 @@ body.touch.playing .ctl{display:flex}
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">Грати <img class="yd" src="../../photos/duck.png" alt=""></button></div>
     <div class="promo" data-promo></div>
     <div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top1"><li class="empty">Завантажуємо…</li></ol></div>
-    <div class="how"><span>← → пливи між смугами</span><span>↑ вистрибни</span><span>↓ пірни</span><span>🛝 гірка на човен</span></div>
+    <div class="how"><span>← → пливи між смугами</span><span>↑ вистрибни</span><span>↓ пірни</span><span>🏝 вибирайся на острівець</span></div>
   </div>
 
   <!-- GAME OVER -->
@@ -194,9 +194,10 @@ body.touch.playing .ctl{display:flex}
 <aside class="side" id="sideR"><div class="top"><h3>Топ-10 <span>хто вище?</span></h3><ol id="top3"><li class="empty">Завантажуємо…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const ITEM = 'fish';
 const GAME_ID = 'halushka-swimming';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -252,6 +253,7 @@ async function submitScore(score){
   $('top2').innerHTML='<li class="empty">Зберігаємо…</li>';
   const r = await UASQ.submit(GAME_ID, score);
   if(r.ok){$('finalSub').textContent='твій рекорд: '+r.best;$('rankLine').textContent='ти #'+r.rank;}
+  if(window.UASQ&&UASQ.collect&&nMand>0){UASQ.collect(GAME_ID,ITEM,nMand);$('finalSub').textContent+=' · +'+nMand+' '+UASQ.ITEMS[ITEM].icon}
   syncMe();
   loadTop($('top2'));loadTop($('top3'));
 }
@@ -340,10 +342,25 @@ SP.racc=sprite(.62,.62,g=>{
   g.fillStyle='#e8364f';g.fillRect(.2,.38,.22,.16);g.fillStyle='#ffd100';g.fillRect(.29,.38,.04,.16);g.fillRect(.2,.44,.22,.04);
   g.fillStyle='#9d96aa';g.beginPath();g.ellipse(.19,.44,.04,.05,0,0,7);g.ellipse(.43,.44,.04,.05,0,0,7);g.fill();
 });
-SP.mand=sprite(.34,.36,g=>{
-  g.fillStyle=rg(g,.13,.14,.01,.17,[[0,'#ffd08a'],[.45,'#ff9a1f'],[1,'#d45a00']],.17,.2);g.beginPath();g.arc(.17,.2,.15,0,7);g.fill();
-  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(.12,.14,.04,.025,-.6,0,7);g.fill();
-  g.fillStyle='#2f9e54';g.beginPath();g.ellipse(.22,.05,.07,.03,-.5,0,7);g.fill();g.strokeStyle='#5a3a12';g.lineWidth=.018;g.beginPath();g.moveTo(.17,.06);g.lineTo(.17,.03);g.stroke();
+SP.mand=sprite(.42,.3,g=>{
+  // little orange fish jumping out of the water
+  g.fillStyle='#ff9a3c';g.beginPath();g.moveTo(.3,.15);g.lineTo(.41,.05);g.lineTo(.41,.25);g.closePath();g.fill();
+  g.fillStyle=rg(g,.14,.11,.01,.16,[[0,'#ffd27a'],[.55,'#ff8a1f'],[1,'#e2541a']],.17,.15);g.beginPath();g.ellipse(.17,.15,.15,.1,0,0,7);g.fill();
+  g.strokeStyle='rgba(120,40,0,.6)';g.lineWidth=.012;g.stroke();
+  g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(.17,.06);g.quadraticCurveTo(.2,.15,.17,.24);g.quadraticCurveTo(.22,.15,.17,.06);g.fill();
+  g.fillStyle='#ffb35a';g.beginPath();g.moveTo(.13,.06);g.quadraticCurveTo(.18,-.01,.24,.06);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(.08,.12,.03,0,7);g.fill();g.fillStyle='#1d1924';g.beginPath();g.arc(.075,.12,.016,0,7);g.fill();
+  g.strokeStyle='#8a2f00';g.lineWidth=.012;g.beginPath();g.arc(.05,.17,.02,0,Math.PI*.8);g.stroke();
+});
+SP.croc=sprite(.95,.5,g=>{
+  // crocodile swimming towards you: snout, eyes, teeth
+  g.fillStyle=lg(g,0,.15,0,.5,[[0,'#5fa63f'],[1,'#2f6a2a']]);g.beginPath();g.ellipse(.475,.36,.44,.13,0,0,7);g.fill();
+  g.fillStyle='#3f7d34';for(let i=0;i<6;i++){g.beginPath();g.moveTo(.13+i*.13,.25);g.lineTo(.19+i*.13,.19);g.lineTo(.25+i*.13,.25);g.fill()}
+  g.fillStyle=lg(g,0,.2,0,.45,[[0,'#7cc152'],[1,'#3f8a36']]);g.beginPath();g.ellipse(.475,.36,.24,.11,0,0,7);g.fill();
+  g.fillStyle='#fff';for(let i=0;i<7;i++){const x=.3+i*.058;g.beginPath();g.moveTo(x,.4);g.lineTo(x+.025,.46);g.lineTo(x+.05,.4);g.fill()}
+  g.strokeStyle='#244d22';g.lineWidth=.014;g.beginPath();g.moveTo(.27,.41);g.quadraticCurveTo(.475,.44,.68,.41);g.stroke();
+  for(const x of [.4,.55]){g.fillStyle='#4f9a3a';g.beginPath();g.ellipse(x,.2,.075,.07,0,0,7);g.fill();g.fillStyle='#ffd100';g.beginPath();g.ellipse(x,.19,.045,.04,0,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.ellipse(x,.19,.012,.035,0,0,7);g.fill()}
+  g.fillStyle='#244d22';g.beginPath();g.arc(.45,.31,.012,0,7);g.arc(.5,.31,.012,0,7);g.fill();
 });
 function bubble(fn,col){return sprite(.5,.5,g=>{g.fillStyle=rg(g,.25,.25,.05,.25,[[0,col],[1,'rgba(0,0,0,0)']]);g.fillRect(0,0,.5,.5);
   g.fillStyle=rg(g,.2,.18,.02,.19,[[0,'rgba(255,255,255,.55)'],[1,'rgba(255,255,255,.08)']],.25,.25);g.beginPath();g.arc(.25,.25,.19,0,7);g.fill();
@@ -413,8 +430,8 @@ function genRow(z){
     if(dist>220&&tramsNow<1&&l!==1||dist>500&&tramsNow<1)wts.push(['tram',1.6+d]);
     if(dist>380)wts.push(['racc',1.1]);
     let tot=wts.reduce((a,b)=>a+b[1],0),r=Math.random()*tot,t='low';for(const [k,w] of wts){if((r-=w)<0){t=k;break}}
-    if(t==='tram'){const len=rnd(5.5,8.5);add({t:'tram',l,z,len,h:.8,col:pick(['#2f6fe0','#e8364f','#f08a24'])});laneEnd[l]=z+len;
-      if(Math.random()<.6){add({t:'ramp',l,z:z-2.5,len:2.5,h:.8});line(l,z+.6,z+len-.6,1.18,1.2)}}
+    if(t==='tram'){const len=rnd(5.5,8.5);add({t:'tram',l,z,len,h:.8,col:'#6dbb5c'});laneEnd[l]=z+len;
+      if(Math.random()<.6){add({t:'ramp',l,z:z-2.5,len:2.5,h:.8})}}
     else if(t==='low')add({t:'low',l,z,len:.55,h:.42});
     else if(t==='high')add({t:'high',l,z,len:.25,h:1});
     else if(t==='tree')add({t:'tree',l,z,len:.6,h:1.5});
@@ -424,7 +441,6 @@ function genRow(z){
   // інколи навіть безпечна смуга вимагає дії
   if(!early&&Math.random()<.28*d){add(Math.random()<.5?{t:'low',l:s,z,len:.55,h:.42}:{t:'high',l:s,z,len:.25,h:1})}
   else if(Math.random()<.72)line(s,z+2.6,z+gap()-3.2,.36);
-  if(jetT>2.2)line(pick([0,1,2]),z,z+gap()-1,2.05,1.1);
   if(dist>nextPow&&jetT<=0){pows.push({k:pick(['magnet','jet','x2']),x:s-1,y:.42,z:z+gap()*.5,bob:0});nextPow=dist+rnd(320,520)}
   // зустрічний трамвай: резервуємо бокову смугу
   if(!reserve&&dist>650&&Math.random()<.07+.08*d){const side=[0,2].filter(l=>l!==s&&l!==prevSafe);if(side.length)reserve={lane:pick(side),from:z,tram:null}}
@@ -435,7 +451,7 @@ function genRow(z){
 function act(dir){
   if(state!=='play')return;
   if(dir==='L'||dir==='R'){const t=P.lane+(dir==='L'?-1:1);if(t<0||t>2){P.bump=.25;return}
-    const tram=objs.find(o=>o.t==='tram'&&o.l===t&&o.z<.35&&o.z+o.len>-.35);
+    const tram=objs.find(o=>o.t==='tram'&&!o.moving&&o.l===t&&o.z<.35&&o.z+o.len>-.35);
     if(tram&&P.y<tram.h-.12&&jetT<=0){P.bump=.3;shake=3;return}
     P.lane=t;P.tilt=dir==='L'?-.22:.22;
   }else if(dir==='U'){if(P.ground&&jetT<=0){P.vy=JV;P.ground=false;P.slide=0;P.sq=-.5;puff(P.x,P.y,6)}}
@@ -463,7 +479,7 @@ function puff(x,y,n,col='#ffffff'){for(let i=0;i<n;i++)parts.push({x:x+rnd(-.2,.
 function splash(x,y,n){for(let i=0;i<n;i++)parts.push({x:x+rnd(-.25,.25),y:y+.02,z:rnd(-.25,.3),vx:rnd(-1.4,1.4),vy:rnd(1,3.2),vz:rnd(-1,1),life:rnd(.35,.6),col:pick(['#ffffff','#bfe6ff','#8fd0ff']),r:rnd(.025,.055)})}
 function sparkle(x,y,z,col){for(let i=0;i<8;i++)parts.push({x,y,z,vx:rnd(-2,2),vy:rnd(-1,2.5),vz:rnd(-1,1),life:rnd(.3,.55),col,r:rnd(.02,.04)})}
 function groundAt(x){let g=0;for(const o of objs){if(Math.abs(o.x-x)>.42)continue;
-  if(o.t==='tram'&&o.z<=.3&&o.z+o.len>=-.3)g=Math.max(g,o.h);
+  if(o.t==='tram'&&!o.moving&&o.z<=.3&&o.z+o.len>=-.3)g=Math.max(g,o.h);
   else if(o.t==='ramp'&&o.z<=0&&o.z+o.len>=0)g=Math.max(g,o.h*cl(-o.z/o.len,0,1))}return g}
 function mult(){return x2T>0?2:1}
 function say(t){toast={t,life:1.1}}
@@ -474,7 +490,7 @@ function update(dt){
   spawnZ-=dz;prevRowZ-=dz;for(let i=0;i<3;i++)laneEnd[i]-=dz;if(reserve)reserve.from-=dz;
   while(spawnZ<FAR){genRow(spawnZ);spawnZ+=gap()}
   // reservation → oncoming tram
-  if(reserve){if(!reserve.tram&&reserve.from<-2&&laneEnd[reserve.lane]<-2){const t={t:'tram',l:reserve.lane,x:reserve.lane-1,z:FAR,len:7,h:.8,vz:8+v*.15,col:'#f2f2f7',moving:true};objs.push(t);reserve.tram=t}
+  if(reserve){if(!reserve.tram&&reserve.from<-2&&laneEnd[reserve.lane]<-2){const t={t:'tram',l:reserve.lane,x:reserve.lane-1,z:FAR,len:1.6,h:.45,vz:5+v*.12,col:'#3f7d34',moving:true};objs.push(t);reserve.tram=t}
     else if(reserve.tram&&(reserve.tram.z+reserve.tram.len<-3||!objs.includes(reserve.tram)))reserve=null}
   for(const o of objs){let mv=dz;if(o.vz)mv+=o.vz*dt;if(o.t==='racc'&&o.z<17&&!o.dead)mv+=2.4*dt;o.z-=mv;if(o.dead)o.dead+=dt}
   objs=objs.filter(o=>o.z+o.len>-CAM_D+.3&&!(o.dead>.5));
@@ -510,13 +526,13 @@ function update(dt){
     if(o.t==='low'||o.t==='racc')hit=!diving&&P.y<o.h-.06;
     else if(o.t==='high')hit=!diving&&top>.5&&P.y<1;
     else if(o.t==='tree')hit=P.y<1.45;
-    else if(o.t==='tram')hit=P.y<o.h-.2;
+    else if(o.t==='tram')hit=o.moving?P.y<.5:P.y<o.h-.2;
     if(hit){die();return}
   }
   // pickups
   for(const m of mands){
     if(magT>0&&m.z<10&&m.z>-1){const k=Math.min(1,dt*9);m.x+=(P.x-m.x)*k;m.y+=(P.y+.3-m.y)*k;m.z+=(0-m.z)*Math.min(1,dt*5)}
-    if(!m.got&&Math.abs(m.x-P.x)<.42&&Math.abs(m.z)<.45&&Math.abs(m.y-(P.y+.3))<.5){m.got=true;nMand++;score+=10*mult();sparkle(m.x,m.y,m.z,'#ffb040')}}
+    if(!m.got&&Math.abs(m.x-P.x)<.42&&Math.abs(m.z)<.45&&Math.abs(m.y-(P.y+.3))<.5){m.got=true;nMand++;score+=10*mult();sparkle(m.x,m.y,m.z,'#9fe3ff')}}
   mands=mands.filter(m=>!m.got&&m.z>-CAM_D+.4);
   for(const p of pows){if(!p.got&&Math.abs(p.x-P.x)<.45&&Math.abs(p.z)<.5&&Math.abs(p.y-(P.y+.3))<.55){p.got=true;sparkle(p.x,p.y,p.z,'#fff');
     if(p.k==='magnet'){magT=9;say('🧲 Магніт!')}else if(p.k==='x2'){x2T=10;say('⭐ Подвійні очки!')}else{jetT=6.5;say('🚀 Реактивний круг!')}}}
@@ -583,36 +599,27 @@ function boxFaces(x0,x1,y0,y1,z0,z1,cFront,cSide,cTop){
   if(z0>NEAR)poly([P_(x0,y0,z0),P_(x1,y0,z0),P_(x1,y1,z0),P_(x0,y1,z0)],cFront);
 }
 function tramDraw(o){
-  if(o.z+o.len<-.9)return;const x0=o.x-.44,x1=o.x+.44,z0=Math.max(o.z,-.9),z1=o.z+o.len,h=o.h;cx.globalAlpha=fade(z0);
-  // hull
-  boxFaces(x0,x1,-.1,h,z0,z1,shadeC(o.col,1),shadeC(o.col,.7),'#d9b48a');
-  // deck planks + snow rim
-  for(let z=Math.max(z0,NEAR)+.4;z<z1;z+=.55){const a=proj(x0,h,z),b=proj(x1,h,z);cx.strokeStyle='rgba(110,70,35,.45)';cx.lineWidth=Math.max(.5,a.s*.012);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+  if(o.moving)return crocDraw(o);
+  if(o.z+o.len<-.9)return;const x0=o.x-.46,x1=o.x+.46,z0=Math.max(o.z,-.9),z1=o.z+o.len,h=o.h;cx.globalAlpha=fade(z0);
+  boxFaces(x0,x1,-.1,h,z0,z1,'#9a7048','#7a5534','#86cf6f');
+  // grass fringe and earth layers
   const sx=x1<camX?x1:(x0>camX?x0:null);
-  if(sx!==null){poly([proj(sx,h-.07,Math.max(z0,NEAR)),proj(sx,h,Math.max(z0,NEAR)),proj(sx,h,z1),proj(sx,h-.07,z1)],'#ffffff');
-    for(let z=Math.max(z0,NEAR)+.45;z<z1-.3;z+=.9){const c=proj(sx,.38,z+.2);const r=Math.max(1,c.s*.09);cx.fillStyle='#fff1c4';cx.beginPath();cx.arc(c.x,c.y,r,0,7);cx.fill();cx.strokeStyle='#2a2340';cx.lineWidth=Math.max(.6,r*.35);cx.stroke()}}
-  // garland rails
-  for(const ex of [x0+.04,x1-.04])for(let z=Math.max(z0,NEAR)+.1,i=0;z<z1-.3;z+=.4,i++){const a=proj(ex,h+.16,z),b=proj(ex,h+.16,z+.4),c=proj(ex,h+.04,z+.2);cx.fillStyle=BULBS[i%5];cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.fill()}
-  if(z0>NEAR){const tl=proj(x0,h,z0),br=proj(x1,-.1,z0);const ww=br.x-tl.x,s=tl.s;
-    cx.fillStyle='rgba(255,255,255,.9)';cx.fillRect(tl.x,tl.y,ww,s*.06);
-    cx.fillStyle='#141019';cx.beginPath();cx.roundRect(tl.x+ww*.3,tl.y+s*.15,ww*.4,s*.16,s*.03);cx.fill();cx.fillStyle='#ffd100';cx.font=`900 ${Math.max(5,s*.1)}px Unbounded,system-ui`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('UA',tl.x+ww/2,tl.y+s*.235);
-    for(const hx of [x0+.13,x1-.13]){const hp=proj(hx,.5,z0);const r=Math.max(1.5,hp.s*.06);
-      if(o.moving)cx.drawImage(glowDot('rgba(255,244,200,.8)',40),hp.x-r*8,hp.y-r*8,r*16,r*16);cx.fillStyle=o.moving?'#fffbe6':'#f6d98a';cx.beginPath();cx.arc(hp.x,hp.y,r,0,7);cx.fill()}
-    // bow wave
-    ripple(o.x,z0-.05,1.05,.8);
-    if(o.moving){const a=proj(x0,0,z0),b=proj(x1,0,z0),c=proj(o.x+.6,0,z0-5),d=proj(o.x-.6,0,z0-5);cx.globalAlpha=.16*fade(z0);poly([a,b,c,d],'#fff3c4')}}
+  if(sx!==null){poly([proj(sx,h-.1,Math.max(z0,NEAR)),proj(sx,h,Math.max(z0,NEAR)),proj(sx,h,z1),proj(sx,h-.1,z1)],'#5aa64a');
+    poly([proj(sx,-.1,Math.max(z0,NEAR)),proj(sx,.15,Math.max(z0,NEAR)),proj(sx,.15,z1),proj(sx,-.1,z1)],'#c9a56e')}
+  // reeds and bushes on top
+  for(let z=Math.max(z0,NEAR)+.8,i=0;z<z1-.5;z+=1.7,i++){const side=i%2?x1-.12:x0+.12;const p=proj(side,h,z);const w=SP.bush.w*p.s*.45,hh=SP.bush.h*p.s*.45;cx.drawImage(SP.bush.c,p.x-w/2,p.y-hh,w,hh)}
+  if(z0>NEAR){const tl=proj(x0,h,z0),br=proj(x1,h,z0);cx.fillStyle='#5aa64a';cx.fillRect(tl.x,tl.y,br.x-tl.x,Math.max(1,tl.s*.1));
+    const s1=proj(x0,.15,z0),s2=proj(x1,-.1,z0);cx.fillStyle='#c9a56e';cx.fillRect(s1.x,s1.y,s2.x-s1.x,s2.y-s1.y);
+    cx.strokeStyle='rgba(60,35,15,.35)';cx.lineWidth=Math.max(.5,tl.s*.012);for(let y=.3;y<h-.1;y+=.18){const a=proj(x0,y,z0),b=proj(x1,y,z0);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    ripple(o.x,z0-.05,1.05,.7)}
   cx.globalAlpha=1;
 }
-function rampDraw(o){const x0=o.x-.42,x1=o.x+.42,z0=o.z,z1=o.z+o.len,h=o.h;cx.globalAlpha=fade(z0);
+function crocDraw(o){if(o.z<-.4)return;ripple(o.x,o.z,1,.8);const p=proj(o.x,0,o.z);const w=SP.croc.w*p.s,h=SP.croc.h*p.s,bob=Math.sin(tw*3+o.z)*p.s*.015;cx.globalAlpha=fade(o.z);cx.drawImage(SP.croc.c,p.x-w/2,p.y-h*.82+bob,w,h);cx.globalAlpha=1}
+function rampDraw(o){const x0=o.x-.46,x1=o.x+.46,z0=o.z,z1=o.z+o.len,h=o.h;cx.globalAlpha=fade(z0);
   const zz=Math.max(z0,NEAR),hz=h*cl((zz-z0)/o.len,0,1);
-  // supports
-  for(const fz of [.45,.8]){const z=z0+o.len*fz;if(z<NEAR)continue;for(const px of [x0+.05,x1-.05]){const a=proj(px,0,z),b=proj(px,h*fz,z);cx.strokeStyle='#c9c3e0';cx.lineWidth=Math.max(1,a.s*.04);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-  poly([proj(x0,hz,zz),proj(x1,hz,zz),proj(x1,h,z1),proj(x0,h,z1)],lg(cx,0,proj(0,h,z1).y,0,proj(0,hz,zz).y,[[0,'#7fd0ff'],[1,'#2f8fe0']]));
-  // flowing water stripes
-  const fo=(tw*2.2)%1;for(let i=0;i<5;i++){const u=(i+fo)/5,z=z0+o.len*u;if(z<NEAR)continue;const y=h*u,a=proj(x0+.12,y,z),b=proj(x1-.12,y,z);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=Math.max(.6,a.s*.02);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-  // side rails
-  for(const rx of [x0,x1]){const a=proj(rx,hz+.1,zz),b=proj(rx,h+.1,z1),c=proj(rx,h,z1),d=proj(rx,hz,zz);poly([a,b,c,d],'#ff5ea8')}
-  for(let i=1;i<4;i++){const z=z0+o.len*i/4;if(z<NEAR)continue;const y=h*i/4,a=proj(o.x-.13,y,z),b=proj(o.x,y+.04,z+.22),c=proj(o.x+.13,y,z);cx.strokeStyle='#ffd100';cx.lineWidth=Math.max(1,a.s*.045);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.stroke()}
+  poly([proj(x0,hz,zz),proj(x1,hz,zz),proj(x1,h,z1),proj(x0,h,z1)],lg(cx,0,proj(0,h,z1).y,0,proj(0,hz,zz).y,[[0,'#e8d29a'],[1,'#c9a56e']]));
+  const sx=x1<camX?x1:(x0>camX?x0:null);if(sx!==null)poly([proj(sx,0,zz),proj(sx,hz,zz),proj(sx,h,z1),proj(sx,0,z1)],'#b8935d');
+  for(let i=0;i<9;i++){const u=(i*.37)%1,v2=(i*.61)%1,z=z0+o.len*u;if(z<NEAR)continue;const p=proj(x0+.1+.72*v2,h*u+.01,z),r=Math.max(.6,p.s*.025);cx.fillStyle=i%2?'#9a8a78':'#f4ead2';cx.beginPath();cx.ellipse(p.x,p.y,r*1.3,r*.7,0,0,7);cx.fill()}
   ripple(o.x,z0,.9,.5);
   cx.globalAlpha=1}
 function objDraw(o){

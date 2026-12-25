@@ -273,7 +273,7 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
   <div class="mlinks"><a href="/he/game/">תפריט המשחקים</a> · <a href="/he/">לאתר</a></div>
 </div></div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 const GAME_ID='varenyk-guessing';
 const LEVELS=["house", "water", "light", "music", "smile", "dream", "plant", "beach", "chair", "heart", "table", "party", "bread", "night", "story", "fruit", "games", "magic", "ocean", "cloud", "train", "lemon", "horse", "mouse", "space", "world", "juice", "candy", "brain", "phone", "movie", "dance", "snowy", "month", "earth", "quiet", "pilot", "round", "stage", "tiger", "zebra", "crown", "flame", "grape", "sport", "money", "shirt", "broke", "bring", "cream", "eight", "black", "field", "globe", "honey", "laugh", "north", "piano", "quick", "sugar", "tower", "voice", "watch", "young", "blink", "chalk", "drink", "frost", "glory", "jumbo", "knife", "lucky", "noble", "swirl", "flute", "crisp", "brave", "whale", "storm", "blaze", "charm", "happy", "river", "clock", "salad", "apple", "green", "sweet", "sleep", "hello", "pizza", "puppy", "dizzy", "jelly", "berry", "teeth", "geese", "glass", "shell", "skill", "funny", "kitty", "mummy", "daddy", "queen", "toast", "bloom"];
@@ -387,7 +387,7 @@ async function win(){
   $('winNext').style.display=lvl<LEVELS.length?'block':'none';
   setTimeout(()=>$('mWin').classList.add('on'),700);
   if(lvl>done()){try{localStorage.setItem('varenyk_local_'+me.username,lvl)}catch(_){}
-    me.best=lvl;const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
+    me.best=lvl;if(UASQ.collect)UASQ.collect(GAME_ID,'star',1);const r=await UASQ.submit(GAME_ID,lvl);syncMe();if(r&&r.ok)me.best=Math.max(me.best,r.best);renderMe();}
 }
 $('winNext').onclick=()=>{$('mWin').classList.remove('on');startLevel(cur.i+1)};
 $('winLevels').onclick=()=>{$('mWin').classList.remove('on');openLevels()};

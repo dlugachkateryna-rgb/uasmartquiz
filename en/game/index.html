@@ -100,6 +100,13 @@ h1 em{font-style:normal;color:var(--yellow)}
 .iform button{border:0;border-radius:999px;background:var(--yellow);color:#141019;font:800 clamp(10px,2.7vw,12px) Unbounded;padding:6px 12px;cursor:pointer}
 .idone{display:none;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer}.idone img{width:34%}.idone b{font:800 13px Unbounded;color:var(--yellow)}.idone span{font-size:11.5px;color:#d9d0ee}
 .ideaf.sent .iform{display:none}.ideaf.sent .idone{display:flex}
+.wallet{margin:14px auto 0;max-width:620px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(255,94,168,.12));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 16px;text-align:center}
+.wallet .wt{font-weight:700;font-size:15px;margin-bottom:10px}.wallet .wt b{color:var(--yellow)}
+.wallet .wi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.wallet .wi span{display:flex;flex-direction:column;align-items:center;min-width:72px;background:rgba(12,10,16,.55);border-radius:14px;padding:8px 6px}
+.wallet .wi i{font-style:normal;font-size:22px;line-height:1}.wallet .wi b{font-size:17px;color:#fff;margin-top:4px}.wallet .wi small{font-size:11px;color:var(--muted)}
+.wallet .wi span.zero{opacity:.45}
+.wallet .ws{margin-top:10px;font-size:13px;color:var(--muted)}
 </style>
 
 <!--seo--><link rel="canonical" href="https://uasmartquiz.com/en/game/"><meta property="og:url" content="https://uasmartquiz.com/en/game/"><meta property="og:type" content="website"><meta property="og:site_name" content="UA Smart Quiz"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="uk_UA"><meta property="og:locale:alternate" content="he_IL"><meta name="keywords" content="pub quiz Tel Aviv, quiz night Israel, trivia night Tel Aviv, quiz night Tel Aviv, trivia Israel, pub quiz Israel, team building Israel, team building Tel Aviv, corporate quiz, corporate event Israel, company party ideas Israel, birthday quiz party, themed quiz, New Year quiz, Halloween quiz, online quiz, Zoom quiz, virtual team building, Ukrainian quiz, Ukrainians in Israel, things to do in Tel Aviv at night, Netanya events, Haifa events, quiz host Israel, UA Smart Quiz"><link rel="alternate" hreflang="x-default" href="https://uasmartquiz.com/game/"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json" id="ld-seo">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "EntertainmentBusiness"], "@id": "https://uasmartquiz.com/#org", "name": "UA Smart Quiz", "url": "https://uasmartquiz.com/en/", "logo": "https://uasmartquiz.com/photos/logo-yellow.png", "image": "https://uasmartquiz.com/photos/ny-7.jpg", "description": "UA Smart Quiz is an Israel-based team running pub quizzes and trivia nights: open quizzes in Tel Aviv (in Ukrainian), themed quizzes, corporate team building, private party quizzes and online games, in Ukrainian, English and Hebrew.", "email": "uasmartquiz@gmail.com", "sameAs": ["https://www.instagram.com/uasmartquiz", "https://t.me/uasmartquiz"], "areaServed": [{"@type": "Country", "name": "Israel"}, {"@type": "City", "name": "Tel Aviv"}, {"@type": "City", "name": "Netanya"}, {"@type": "City", "name": "Haifa"}], "address": {"@type": "PostalAddress", "addressLocality": "Tel Aviv", "addressCountry": "IL"}, "knowsLanguage": ["uk", "en", "he"], "priceRange": "₪₪"}, {"@type": "WebPage", "@id": "https://uasmartquiz.com/en/game/", "url": "https://uasmartquiz.com/en/game/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://uasmartquiz.com/#site", "name": "UA Smart Quiz", "url": "https://uasmartquiz.com/"}}]}</script><!--/seo-->
@@ -112,12 +119,13 @@ h1 em{font-style:normal;color:var(--yellow)}
   <h1>Games <em>UA Smart Quiz</em></h1>
   <p class="sub">Each game is a different duck with its own character. One nickname for all games, and records are kept even when we change the holiday design.</p>
   <div class="me" id="me">👤 <b id="meName"></b></div>
+  <div class="wallet" id="wallet"></div>
   <div class="hint">Tap a circle to see the description. <b>Double-tap</b> or tap the name — the game opens</div>
   <nav class="menu" id="menu"></nav>
   <div class="promo" data-promo></div>
     
 </div>
-<script src="shared.js?v=20261225d"></script>
+<script src="shared.js?v=20261225e"></script>
 <script>
 /* Нова гра = новий рядок тут (папка game/<slug>/ + cover.jpg) */
 const GAMES=[
@@ -127,14 +135,21 @@ const GAMES=[
   {slug:'varenyk-guessing', duck:'Varenyk',  title:'Varenyk Guesses',   desc:'Guess the 5-letter word in 6 tries!', unit:' lvl', isNew:true},
   {slug:'pampushka-memory', duck:'Pampushka', title:'Pampushka Remembers',desc:'Find all pairs of holiday cards before time runs out!', unit:' lvl', isNew:true},
   {slug:'bublyk-stacking',  duck:'Bublyk',   title:'Bublyk Stacks',   desc:'Build the tallest tower of gifts. Tap on time!', unit:'',      isNew:true},
-  {slug:'keksyk-sledding',  duck:'Keksyk',   title:'Keksyk Sleds',  desc:'Race downhill on a sled, dodge trees and collect stars!', unit:'',      isNew:true},
-  {slug:'halushka-swimming',duck:'Halushka',  title:'Halushka Swims',    desc:'Swim down the river: dive, jump out and ride the water slides!', unit:'',      isNew:true}
+  {slug:'keksyk-sledding',  duck:'Keksyk',   title:'Keksyk Sleds',  desc:'Race downhill on a sled, dodge trees and collect bells!', unit:'',      isNew:true},
+  {slug:'halushka-swimming',duck:'Halushka',  title:'Halushka Swims',    desc:'Swim down the river: dive, jump out, catch fish and escape crocodiles!', unit:'',      isNew:true}
 ];
 (()=>{const s=document.getElementById('snow');for(let i=0;i<36;i++){const d=document.createElement('i');const z=Math.random()*3+2;
   d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${Math.random()*.4+.15};animation-duration:${Math.random()*10+10}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*60-30}px`;s.appendChild(d)}})();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderWallet(acc){
+  const el=document.getElementById('wallet');const w=acc?UASQ.wallet():{};const keys=Object.keys(UASQ.ITEMS);
+  const total=keys.reduce((a,k)=>a+(w[k]||0),0);
+  const T1='🧺 Your treasure',T2='total',T3='🛍 The shop opens soon — spend your treasure to dress up your ducks',T4='Log in to any game with your nickname — and everything you collect will add up here';
+  const items=keys.map(k=>'<span class="'+((w[k]||0)?'':'zero')+'"><i>'+UASQ.ITEMS[k].icon+'</i><b>'+(w[k]||0)+'</b><small>'+UASQ.itemName(k)+'</small></span>').join('');
+  el.innerHTML='<div class="wt">'+T1+(acc?' · '+T2+' <b>'+total+'</b>':'')+'</div><div class="wi">'+items+'</div><div class="ws">'+(acc?T3:T4)+'</div>';
+}
 function render(){
-  const acc=UASQ.account();
+  const acc=UASQ.account();renderWallet(acc);
   document.getElementById('me').style.display=acc?'inline-block':'none';
   if(acc)document.getElementById('meName').textContent=acc.username;
   document.getElementById('menu').innerHTML=GAMES.map((g,i)=>{const b=acc?UASQ.best(g.slug):0;return `

@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="he" href="https://uasmartquiz.com/he/game/keksyk-sledding/">
 <meta name="description" content="משחק שנה חדשה של UA Smart Quiz: החליקו במזחלת במורד עם הברווז קקסיק, התחמקו מעצים והיכנסו לטופ 10!">
 <meta property="og:title" content="קקסיק מחליק – משחק שנה חדשה של UA Smart Quiz">
-<meta property="og:description" content="החליקו במזחלת, אספו כוכבים והיכנסו לטופ 10!">
+<meta property="og:description" content="החליקו במזחלת, אספו פעמונים והיכנסו לטופ 10!">
 <meta property="og:image" content="https://uasmartquiz.com/photos/duck.png">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="../../photos/duck.png">
@@ -143,7 +143,7 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
 <aside class="side" id="sideL">
   <div class="promo" data-promo></div>
   <div data-idea style="text-align:center"></div>
-  <div class="card"><h3>איך משחקים</h3><div class="keys"><kbd>← →</kbd><span>לנווט את המזחלת (או A / D)</span><kbd>Esc</kbd><span>השהיה</span><span style="font-size:20px;text-align:center">📱</span><span>בטלפון – גררו את האצבע ימינה ושמאלה</span><span style="font-size:20px;text-align:center">⭐</span><span>כוכב +15, שערי דגלים +20</span><span style="font-size:20px;text-align:center">🛷</span><span>קפיצות מעיפות אתכם מעל העצים</span><span style="font-size:20px;text-align:center">⚡</span><span>ככל שמתקדמים – מהר יותר!</span></div></div>
+  <div class="card"><h3>איך משחקים</h3><div class="keys"><kbd>← →</kbd><span>לנווט את המזחלת (או A / D)</span><kbd>Esc</kbd><span>השהיה</span><span style="font-size:20px;text-align:center">📱</span><span>בטלפון – גררו את האצבע ימינה ושמאלה</span><span style="font-size:20px;text-align:center">🔔</span><span>פעמון +15, שערי דגלים +20</span><span style="font-size:20px;text-align:center">🛷</span><span>קפיצות מעיפות אתכם מעל העצים</span><span style="font-size:20px;text-align:center">⚡</span><span>ככל שמתקדמים – מהר יותר!</span></div></div>
 </aside>
 <div id="stage">
   <canvas id="c"></canvas>
@@ -172,7 +172,7 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
     <div id="playBox" style="display:none;width:100%;max-width:330px;margin-top:12px"><button class="btn" id="playBtn">לשחק <img class="yd" src="../../photos/duck.png" alt=""></button></div>
     <div class="promo" data-promo></div>
     <div class="top"><h3>טופ 10 <span>מי יותר גבוה?</span></h3><ol id="top1"><li class="empty">טוען…</li></ol></div>
-    <div class="how"><span>← → – ניווט</span><span>📱 גררו את האצבע</span><span>⭐ כוכבים ושערים</span><span>🛷 קפיצות</span></div>
+    <div class="how"><span>← → – ניווט</span><span>📱 גררו את האצבע</span><span>🔔 פעמונים ושערים</span><span>🛷 קפיצות</span></div>
   </div>
 
   <!-- GAME OVER -->
@@ -200,9 +200,10 @@ html[dir=rtl] select{background-position:left 16px center!important;padding-left
 <aside class="side" id="sideR"><div class="top"><h3>טופ 10 <span>מי יותר גבוה?</span></h3><ol id="top3"><li class="empty">טוען…</li></ol></div></aside>
 </div>
 
-<script src="../shared.js?v=20261225d"></script>
+<script src="../shared.js?v=20261225e"></script>
 <script>
 /* ===== Акаунт і рейтинг: спільні для всіх ігор (../shared.js) ===== */
+const ITEM = 'bell'; let RUN_N = 0;
 const GAME_ID = 'keksyk-sledding';
 const online = true;
 const $ = id => document.getElementById(id);
@@ -258,6 +259,7 @@ async function submitScore(score){
   $('top2').innerHTML='<li class="empty">שומרים…</li>';
   const r = await UASQ.submit(GAME_ID, score);
   if(r.ok){$('finalSub').textContent='השיא שלך: '+r.best;$('rankLine').textContent='אתם במקום #'+r.rank;}
+  if(window.UASQ&&UASQ.collect&&RUN_N>0){UASQ.collect(GAME_ID,ITEM,RUN_N);$('finalSub').textContent+=' · +'+RUN_N+' '+UASQ.ITEMS[ITEM].icon}
   syncMe();
   loadTop($('top2'));loadTop($('top3'));
 }
@@ -287,9 +289,12 @@ const TREE=[0,1].map(v=>mkC(56,80,g=>{const c=28;
 const ROCK=mkC(50,34,g=>{const sh=g.createRadialGradient(25,28,1,25,28,22);sh.addColorStop(0,'rgba(40,40,110,.35)');sh.addColorStop(1,'rgba(40,40,110,0)');g.fillStyle=sh;g.beginPath();g.ellipse(25,28,22,5,0,0,7);g.fill();
   const gr=g.createLinearGradient(8,6,40,30);gr.addColorStop(0,'#a39cbd');gr.addColorStop(1,'#4d4766');g.fillStyle=gr;g.beginPath();g.moveTo(6,28);g.quadraticCurveTo(4,12,18,8);g.quadraticCurveTo(32,2,42,14);g.quadraticCurveTo(48,26,42,28);g.closePath();g.fill();
   g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.moveTo(12,12);g.quadraticCurveTo(24,2,40,13);g.quadraticCurveTo(28,10,12,14);g.closePath();g.fill();});
-const STAR=mkC(40,40,g=>{const gl=g.createRadialGradient(20,20,0,20,20,20);gl.addColorStop(0,'rgba(255,225,120,.6)');gl.addColorStop(1,'rgba(255,225,120,0)');g.fillStyle=gl;g.fillRect(0,0,40,40);
-  g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?4.5:10;g.lineTo(20+Math.cos(a)*r,20+Math.sin(a)*r)}g.closePath();const gr=g.createLinearGradient(10,10,30,30);gr.addColorStop(0,'#fff3a8');gr.addColorStop(1,'#ffb800');g.fillStyle=gr;g.fill();
-  g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(17,16,2,0,7);g.fill();});
+const STAR=mkC(40,40,g=>{const gl=g.createRadialGradient(20,20,0,20,20,20);gl.addColorStop(0,'rgba(255,225,120,.55)');gl.addColorStop(1,'rgba(255,225,120,0)');g.fillStyle=gl;g.fillRect(0,0,40,40);
+  g.strokeStyle='#c0392b';g.lineWidth=2.2;g.beginPath();g.moveTo(20,6);g.quadraticCurveTo(26,2,28,8);g.stroke();
+  const gr=g.createLinearGradient(12,10,28,30);gr.addColorStop(0,'#fff3a8');gr.addColorStop(.5,'#ffc61a');gr.addColorStop(1,'#d48a00');g.fillStyle=gr;
+  g.beginPath();g.moveTo(20,8);g.bezierCurveTo(13,8,13,15,12.5,21);g.lineTo(10,27);g.lineTo(30,27);g.lineTo(27.5,21);g.bezierCurveTo(27,15,27,8,20,8);g.closePath();g.fill();g.strokeStyle='#a86a00';g.lineWidth=1;g.stroke();
+  g.fillStyle='#a86a00';g.beginPath();g.arc(20,29,2.6,0,7);g.fill();g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(16.5,15,1.6,4,-.2,0,7);g.fill();
+  g.fillStyle='#e8364f';g.beginPath();g.ellipse(17,7,3.5,2.2,-.5,0,7);g.ellipse(23,7,3.5,2.2,.5,0,7);g.fill();});
 const RAMP=mkC(70,40,g=>{const gr=g.createLinearGradient(0,0,0,40);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#a9c4f2');g.fillStyle=gr;g.beginPath();g.moveTo(6,36);g.quadraticCurveTo(35,-4,64,36);g.closePath();g.fill();
   g.strokeStyle='#ff5ea8';g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.moveTo(12,33);g.quadraticCurveTo(35,2,58,33);g.stroke();});
 
@@ -298,7 +303,7 @@ let state='menu', P, objs, parts, trail, snow, dist, bonus, speed, nextRow, last
 function reset(){
   resize();
   P={x:W/2,y:H*.3,vx:0,air:0,dead:false,dying:0,tilt:0};
-  prevGap=W/2;lastRowSpacing=90;objs=[];parts=[];trail=[];dist=0;bonus=0;speed=3.6;nextRow=40;scroll=0;targetX=null;
+  prevGap=W/2;lastRowSpacing=90;objs=[];parts=[];trail=[];dist=0;bonus=0;RUN_N=0;speed=3.6;nextRow=40;scroll=0;targetX=null;
   if(!snow){snow=[];for(let i=0;i<60;i++)snow.push({x:rnd(0,W),y:rnd(0,900),r:rnd(.6,2.4),s:rnd(.3,1)})}
   // initial scattered trees below
   for(let y=H*.55;y<H+60;y+=70)spawnRow(y);
@@ -343,7 +348,7 @@ function update(dt){
   trail.push({x:P.x,y:P.y+10,a:P.air>0?0:1});trail.forEach(t=>t.y-=dy);trail=trail.filter(t=>t.y>-10);if(trail.length>120)trail.shift();
   // collisions
   for(const o of objs){const dx=o.x-P.x,dy2=o.y-(P.y+8);
-    if(o.t==='star'&&!o.got&&Math.abs(dx)<20&&Math.abs(dy2)<22){o.got=true;bonus+=15;burst(o.x,o.y,'#ffe066',14)}
+    if(o.t==='star'&&!o.got&&Math.abs(dx)<20&&Math.abs(dy2)<22){o.got=true;bonus+=15;RUN_N++;burst(o.x,o.y,'#ffe066',14)}
     else if(o.t==='ramp'&&!o.used&&Math.abs(dx)<26&&Math.abs(dy2)<14){o.used=true;P.air=55;bonus+=10;burst(P.x,P.y+10,'#fff',10)}
     else if(o.t==='flags'&&!o.done&&dy2<0){o.done=true;if(Math.abs(dx)<o.w/2){bonus+=20;burst(P.x,P.y,'#ff5ea8',14)}}
     else if((o.t==='tree'||o.t==='rock')&&P.air<=0){const hx=o.t==='tree'?13:15,hy=o.t==='tree'?12:9;if(Math.abs(dx)<hx&&Math.abs(dy2+(o.t==='tree'?-6:0))<hy){crash();break}}
