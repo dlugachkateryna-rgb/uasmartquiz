@@ -88,12 +88,12 @@ section{padding:40px 5vw 100px;position:relative;max-width:1300px;margin:0 auto}
 h1.ttl{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.1;margin-bottom:14px}
 h1.ttl em{font-style:normal;color:var(--yellow)}
 .lead{color:var(--muted);font-size:clamp(15px,1.6vw,18px);line-height:1.6;max-width:720px}
-.bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 22px;margin-top:44px}
-.bubbles .bub{flex:0 1 200px}
+.bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 40px;margin:44px auto 0;max-width:860px}
+.bubbles .bub{flex:0 1 240px}
 @media(max-width:520px){.bubbles .bub{flex-basis:100%}}
 .bub{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;cursor:pointer}
-.bub .ring{position:relative;width:min(200px,62vw);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,var(--yellow),var(--pink),var(--purple),var(--yellow));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 18px 50px rgba(139,92,246,.25)}
-.bub .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--bg)}
+.bub .ring{display:block;flex:none;position:relative;width:min(210px,62vw);height:auto;aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,var(--yellow),var(--pink),var(--purple),var(--yellow));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 18px 50px rgba(139,92,246,.25)}
+.bub .ring img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--bg)}
 .bub .tag{position:absolute;top:6%;right:-4%;background:rgba(12,10,16,.8);backdrop-filter:blur(6px);border-radius:12px;padding:4px 12px;font-family:'Caveat';font-size:21px;color:var(--yellow);transform:rotate(6deg);transition:transform .4s}
 .bub:nth-child(even) .ring{transform:rotate(3deg)}.bub:nth-child(odd) .ring{transform:rotate(-3deg)}
 .bub:hover .ring,.bub:focus-visible .ring{transform:scale(1.07) rotate(0);box-shadow:0 26px 70px rgba(255,209,0,.3)}
