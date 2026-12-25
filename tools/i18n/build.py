@@ -1,6 +1,7 @@
 import sys,json,re,os,posixpath
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D)
 from seg import *
+import seo
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'
 segs=json.load(open(D+'/segments.json'))
 MAP={'index.html':'index','round.html':'round','sponsors.html':'sponsors','register/index.html':'register','game/index.html':'hub','game/shared.js':'shared',
@@ -20,6 +21,9 @@ for f_,k_ in MAP.items():
     OWN[f_]=dict(zip(segs[f_],json.load(open(f'{D}/tr_{k_}.json'))))
 HE=json.load(open(D+'/tr_he.json'))
 missing_he={}
+for _f,_d in seo.PAGE.items():
+    for _i in (0,1):
+        TR[_d['uk'][_i]]=_d['en'][_i];HE[_d['uk'][_i]]=_d['he'][_i]
 def tr(t,f,lang='en'):
     if lang=='he':
         if len(t)<=1:return HE.get(t,t) if t in OWN.get(f,{}) else t
@@ -144,9 +148,10 @@ def varenyk_en(s):
 if __name__=='__main__':
     for f in PAGES:
         p=R+f;s=open(p).read()
-        s=insert_switch(s,f,'uk');open(p,'w').write(s)
+        s=insert_switch(s,f,'uk');s=seo.apply(s,f,'uk');open(p,'w').write(s)
+        src=seo.strip(s)
         for lang in ('en','he'):
-            e=make(f,s,lang);e=insert_switch(e,f,lang)
+            e=make(f,src,lang);e=insert_switch(e,f,lang)
             if f=='game/varenyk-guessing/index.html':
                 e=varenyk_en(e)
                 if lang=='he':e=e.replace('</style>','.wgrid,.kb,.krow{direction:ltr}\n</style>',1)
@@ -154,8 +159,10 @@ if __name__=='__main__':
                 assert a_ in e,(f,a_);e=e.replace(a_,b_)
             if lang=='he':
                 e=e.replace('</head>',RTL_CSS+'</head>',1)
+            e=seo.apply(e,f,lang)
             out=R+lang+'/'+f
             os.makedirs(os.path.dirname(out),exist_ok=True);open(out,'w').write(e)
+    seo.sitemap(PAGES,R)
     json.dump(missing,open(D+'/missing.json','w'),ensure_ascii=False,indent=0)
     json.dump(missing_he,open(D+'/missing_he.json','w'),ensure_ascii=False,indent=0)
     print('pages',len(PAGES),'missing en',len(missing),'missing he',len(missing_he))
