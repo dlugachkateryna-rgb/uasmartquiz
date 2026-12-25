@@ -1187,6 +1187,7 @@ document.getElementById('bigQuack').addEventListener('click',e=>{quackAt(e.clien
 
 // ---------- duck rain easter egg (key К / K) ----------
 addEventListener('keydown',e=>{
+  if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
   if(['к','К','k','K'].includes(e.key)){
     for(let i=0;i<26;i++){
       const d=document.createElement('img');d.className='rainduck';
