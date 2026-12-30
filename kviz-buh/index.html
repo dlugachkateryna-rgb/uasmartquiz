@@ -104,7 +104,7 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
       <div id="bitWho" class="chips hide"></div>
       <input id="amt" class="in big" type="number" inputmode="decimal" placeholder="Сума ₪">
       <div class="chips" id="quick"></div>
-      <div class="step"><button id="pMinus">−</button><b id="pVal">авто</b><button id="pPlus">+</button></div>
+      <div class="step"><button id="pMinus">−</button><b id="pVal">1 ос.</b><button id="pPlus">+</button></div>
       <div class="hint" id="split"></div>
       <button class="btn g lg full" id="addPay">＋ Записати</button>
     </div>
@@ -190,7 +190,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fmtD=d=>d?new Date(d+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'short',year:'numeric'}):'';
 function toast(t,err){const e=$('toast');e.textContent=t;e.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='toast',1800)}
-let ME=null,isOwner=false,members=[],games=[],gid=null,D={pay:[],exp:[],loan:[],out:[]},method='cash',bitOwner=OWNER_NAME,people=null,showTotals=false,payoutTo=null,editGame=null;
+let ME=null,isOwner=false,members=[],games=[],gid=null,D={pay:[],exp:[],loan:[],out:[]},method='cash',bitOwner=OWNER_NAME,people=1,showTotals=false,payoutTo=null,editGame=null;
 const people_list=()=>{const n=members.map(m=>m.name);DEF_PEOPLE.forEach(p=>{if(!n.includes(p))n.push(p)});return n};
 const G=()=>games.find(g=>g.id===gid);
 const err=e=>{if(e){console.error(e);toast(e.message||'Помилка',1);return true}};
@@ -283,20 +283,20 @@ function renderCash(c){
 }
 const nameOf=e=>{const m=members.find(m=>m.email.toLowerCase()===(e||'').toLowerCase());return m?m.name:(e||'')};
 const canDel=r=>isOwner||(r.created_by||'').toLowerCase()===(ME||'').toLowerCase();
-function splitOf(a){const g=G(),price=g?+g.ticket_price:80;let n=people===null?Math.floor(a/price):people;if(n*price>a)n=Math.floor(a/price);const t=n*price;return {n,t,d:Math.max(0,a-t)}}
-function updSplit(){const a=+$('amt').value||0;$('pVal').textContent=people===null?'авто':people+' ос.';if(!a){$('split').textContent='Введи суму — решта після квитків піде в донат';return}
-  const s=splitOf(a);$('split').innerHTML=`${s.n} × квиток = <b>${money(s.t)}</b>${s.d?` · донат <b>${money(s.d)}</b>`:''}`}
+function splitOf(a){const g=G(),price=g?+g.ticket_price:80;const n=people,t=n*price;return {n,t,d:Math.max(0,a-t),short:t>a}}
+function updSplit(){const a=+$('amt').value||0;$('pVal').textContent=people+' ос.';if(!a){$('split').textContent='Введи суму — решта після квитків піде в донат';return}
+  const s=splitOf(a);$('split').innerHTML=s.short?`<span class="neg">Сума менша, ніж квитки на ${s.n} ос. (${money(s.t)})</span>`:`${s.n} × квиток = <b>${money(s.t)}</b>${s.d?` · донат <b>${money(s.d)}</b>`:''}`}
 $('amt').oninput=updSplit;
 $('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('amt').value=b.dataset.q;updSplit()}};
-$('pPlus').onclick=()=>{const a=+$('amt').value||0;const s=splitOf(a);people=(people===null?s.n:people)+1;updSplit()};
-$('pMinus').onclick=()=>{const a=+$('amt').value||0;const s=splitOf(a);people=Math.max(0,(people===null?s.n:people)-1);updSplit()};
+$('pPlus').onclick=()=>{people++;updSplit()};
+$('pMinus').onclick=()=>{people=Math.max(0,people-1);updSplit()};
 $('method').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;method=b.dataset.m;[...$('method').children].forEach(x=>x.classList.toggle('on',x===b));$('bitWho').classList.toggle('hide',method!=='bit')};
 $('bitWho').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bitOwner=b.dataset.b;renderCash(calc())}};
 $('showTot').onclick=()=>{showTotals=!showTotals;renderCash(calc())};
 $('addPay').onclick=async()=>{const a=+$('amt').value;if(!gid)return toast('Спершу створіть гру',1);if(!(a>0))return toast('Введи суму',1);
-  const s=splitOf(a);if(people!==null&&people*(+G().ticket_price)>a)return toast('Сума менша за квитки на '+people+' ос.',1);
+  const s=splitOf(a);if(s.short)return toast('Сума менша за квитки на '+people+' ос.',1);
   $('addPay').disabled=true;const r=await call('kb_add',{p_kind:'pay',p:{game_id:gid,method,bit_owner:method==='bit'?bitOwner:null,amount:a,people:s.n,tickets:s.t,donation:s.d}});$('addPay').disabled=false;
-  if(!r.ok)return;$('amt').value='';people=null;updSplit();toast('✓ Записано');if(navigator.vibrate)navigator.vibrate(30);loadData()};
+  if(!r.ok)return;$('amt').value='';people=1;updSplit();toast('✓ Записано');if(navigator.vibrate)navigator.vibrate(30);loadData()};
 $('ppl').onclick=async()=>{const g=G();if(!g)return;const v=prompt('Скільки людей прийшло на квіз (рахуємо вручну)?',g.attendees||'');if(v===null)return;
   const r=await call('kb_attendees',{p_game:gid,p_n:parseInt(v)||0});if(r.ok){toast('✓');loadAll(true)}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const [t,id]=b.dataset.del.split(':');if(!confirm('Видалити запис?'))return;
