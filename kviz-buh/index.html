@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120c20">
+<title>Квіз-бух</title>
+<link rel="icon" href="../photos/duck.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c20;--card:#1d1532;--card2:#261c42;--line:rgba(255,255,255,.1);--y:#ffd100;--p:#8b5cf6;--pink:#ff5ea8;--g:#3fd17a;--r:#ff6b6b;--t:#f6f2ff;--m:#a99fc4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font-family:inherit;font-size:16px;color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:12px 14px}
+header{position:sticky;top:0;z-index:5;background:rgba(18,12,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-top:calc(10px + env(safe-area-inset-top))}
+.logo{font-weight:800;font-size:18px;white-space:nowrap}.logo b{color:var(--y)}
+select.game{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.ppl{white-space:nowrap;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:14px;font-weight:700;cursor:pointer}
+.ppl.ok{border-color:var(--g)}
+h2{font-size:17px;margin:18px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}
+.col{display:grid;gap:10px}
+label.f{display:grid;gap:5px;font-size:13px;color:var(--m)}
+input.in,select.in{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--t)}
+input.big{font-size:34px;font-weight:800;text-align:center;padding:14px}
+.btn{border:none;border-radius:14px;padding:13px 16px;font-weight:700;cursor:pointer;background:var(--card2);border:1px solid var(--line)}
+.btn.y{background:var(--y);color:#18101f;border:none}
+.btn.g{background:var(--g);color:#06210f;border:none}
+.btn.r{background:transparent;color:var(--r);border-color:rgba(255,107,107,.4)}
+.btn.full{width:100%}.btn.lg{font-size:20px;padding:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--y);color:#18101f;border-color:var(--y)}
+.step{display:flex;align-items:center;justify-content:center;gap:10px}
+.step button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card2);font-size:24px;font-weight:700;cursor:pointer}
+.step b{font-size:26px;min-width:84px;text-align:center}
+.hint{font-size:13px;color:var(--m);text-align:center;min-height:18px}
+.hint b{color:var(--y)}
+.list{display:grid;gap:6px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:10px 12px;font-size:14px}
+.it .a{font-weight:800;font-size:16px;margin-left:auto;white-space:nowrap}
+.it small{color:var(--m);display:block;font-size:12px}
+.it .x{background:none;border:none;color:var(--m);font-size:18px;cursor:pointer;padding:0 4px}
+.tot{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tot div{background:var(--card2);border-radius:14px;padding:10px;text-align:center}
+.tot b{display:block;font-size:22px;color:var(--y)}.tot span{font-size:12px;color:var(--m)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv:last-child{border:none}.kv b{white-space:nowrap}.kv.t{font-weight:800;font-size:16px}.kv.t b{color:var(--y)}
+.neg{color:var(--r)}.pos{color:var(--g)}
+.who{display:grid;gap:8px}
+.who .p{background:var(--card2);border-radius:16px;padding:12px}
+.who .p .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.who .p .top b{font-size:22px;color:var(--y)}
+.who .p small{display:block;color:var(--m);font-size:12.5px;margin-top:3px;line-height:1.4}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.rec{font-size:14px;line-height:1.5}.rec li{margin:4px 0 4px 18px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(18,12,32,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px}
+nav button{background:none;border:none;color:var(--m);font-size:11.5px;display:grid;gap:2px;justify-items:center;padding:6px 0;border-radius:12px;cursor:pointer}
+nav button i{font-style:normal;font-size:21px}
+nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
+.hide{display:none!important}
+.login{max-width:420px;margin:12vh auto 0;padding:0 18px;text-align:center}
+.login h1{font-size:30px;margin:10px 0 6px}.login p{color:var(--m);margin-bottom:18px;line-height:1.45}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--g);color:#06210f;font-weight:700;padding:10px 16px;border-radius:999px;z-index:20;transition:opacity .3s;opacity:0;pointer-events:none}
+.toast.on{opacity:1}.toast.err{background:var(--r);color:#fff}
+.muted{color:var(--m);font-size:13px}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px}.seg button{flex:1;border:none;background:none;padding:8px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}.seg button.on{background:var(--y);color:#18101f}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- вхід -->
+<div id="vLogin" class="login hide">
+  <img src="../photos/duck.png" alt="" width="72">
+  <h1>Квіз-<b style="color:var(--y)">бух</b></h1>
+  <p>Закрита бухгалтерія UA Smart Quiz. Введи свою пошту — надішлемо посилання для входу.</p>
+  <div class="col"><input id="email" class="in" type="email" placeholder="пошта" autocomplete="email">
+  <button class="btn y full" id="sendLink">Надіслати посилання</button>
+  <div id="loginMsg" class="muted"></div></div>
+</div>
+<div id="vNo" class="login hide"><h1>Немає доступу</h1><p id="noTxt"></p><button class="btn full" id="out2">Вийти</button></div>
+
+<div id="vApp" class="hide">
+<header><div class="wrap">
+  <div class="logo">Квіз-<b>бух</b></div>
+  <select class="game" id="gameSel"></select>
+  <div class="ppl" id="ppl" title="Скільки прийшло — натисни, щоб змінити">👥 0</div>
+</div></header>
+
+<main class="wrap">
+  <!-- ГОТІВКА / БІТ -->
+  <section id="tCash" class="tab">
+    <div class="card col">
+      <div class="seg" id="method"><button data-m="cash" class="on">💵 Готівка</button><button data-m="bit">📱 Біт</button></div>
+      <div id="bitWho" class="chips hide"></div>
+      <input id="amt" class="in big" type="number" inputmode="decimal" placeholder="Сума ₪">
+      <div class="chips" id="quick"></div>
+      <div class="step"><button id="pMinus">−</button><b id="pVal">авто</b><button id="pPlus">+</button></div>
+      <div class="hint" id="split"></div>
+      <button class="btn g lg full" id="addPay">＋ Записати</button>
+    </div>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:6px 0">Останні записи</h2><button class="btn" id="showTot">👁 Показати підсумок</button></div>
+    <div id="totBox" class="card hide"></div>
+    <div class="list" id="payList"></div>
+  </section>
+
+  <!-- ВИТРАТИ -->
+  <section id="tExp" class="tab hide">
+    <div class="card col">
+      <label class="f">Що купили<input id="eDesc" class="in" placeholder="напр. пакети для шампанського"></label>
+      <div class="row"><label class="f" style="flex:1">Сума ₪<input id="eAmt" class="in" type="number" inputmode="decimal"></label>
+      <label class="f" style="flex:1">Дата<input id="eDate" class="in" type="date"></label></div>
+      <label class="f">Хто заплатив<div class="chips" id="ePaid"></div></label>
+      <label class="f">До якої гри<select id="eGame" class="in"></select></label>
+      <button class="btn y full" id="addExp">Додати витрату</button>
+    </div>
+    <div class="list" id="expList"></div>
+  </section>
+
+  <!-- ПІДСУМОК -->
+  <section id="tSum" class="tab hide"><div id="sumBox"></div></section>
+
+  <!-- ПОЗИКИ -->
+  <section id="tLoan" class="tab hide">
+    <div class="card col">
+      <div class="muted">Хтось узяв гроші з каси під час гри — віднімемо з його частки.</div>
+      <label class="f">Хто взяв<div class="chips" id="lWho"></div></label>
+      <div class="row"><label class="f" style="flex:1">Сума ₪<input id="lAmt" class="in" type="number" inputmode="decimal"></label>
+      <label class="f" style="flex:2">Нотатка<input id="lNote" class="in" placeholder="напр. квиток для дівчини"></label></div>
+      <button class="btn y full" id="addLoan">Записати позику</button>
+    </div>
+    <div class="list" id="loanList"></div>
+  </section>
+
+  <!-- ЩЕ -->
+  <section id="tMore" class="tab hide">
+    <div id="ownerGame" class="card col hide">
+      <b id="gFormTitle">Нова гра</b>
+      <div class="row"><label class="f" style="flex:1">Дата квізу<input id="gDate" class="in" type="date"></label>
+      <label class="f" style="flex:1">Назва<input id="gTitle" class="in" placeholder="напр. Новорічний"></label></div>
+      <div class="row"><label class="f" style="flex:1">У коробці на старті ₪<input id="gStart" class="in" type="number" inputmode="decimal"></label>
+      <label class="f" style="flex:1">Квиток ₪<input id="gPrice" class="in" type="number" inputmode="decimal" value="80"></label></div>
+      <div class="row"><label class="f" style="flex:1">Ведуча<select id="gHost" class="in"></select></label>
+      <label class="f" style="flex:1">За ведення ₪<input id="gHostFee" class="in" type="number" value="500"></label>
+      <label class="f" style="flex:1">Діджей ₪<input id="gDj" class="in" type="number" value="200"></label></div>
+      <div class="muted">Подушка 1000 ₪ у конверті — окремо, у розрахунках не бере участі.</div>
+      <div class="row"><button class="btn y" style="flex:1" id="saveGame">Створити гру</button><button class="btn" id="newGameBtn">＋ Нова</button></div>
+    </div>
+    <div class="card"><b>Ігри</b><div class="list" id="gameList" style="margin-top:10px"></div></div>
+    <div id="ownerMembers" class="card col hide">
+      <b>Хто має доступ</b><div class="list" id="memList"></div>
+      <div class="row"><input id="mEmail" class="in" type="email" placeholder="пошта"><input id="mName" class="in" placeholder="імʼя (напр. Рома)" style="max-width:150px"></div>
+      <button class="btn" id="addMem">Додати доступ</button>
+    </div>
+    <button class="btn r full" id="logout">Вийти</button>
+    <p class="muted" style="text-align:center;margin-top:12px" id="meInfo"></p>
+  </section>
+</main>
+
+<nav><div class="wrap">
+  <button data-t="tCash" class="on"><i>💵</i>Каса</button>
+  <button data-t="tExp"><i>🧾</i>Витрати</button>
+  <button data-t="tSum"><i>📊</i>Підсумок</button>
+  <button data-t="tLoan"><i>🤝</i>Позики</button>
+  <button data-t="tMore"><i>⚙️</i>Ще</button>
+</div></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB=supabase.createClient('https://wfpiihtcifwghdkulmpo.supabase.co','sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+const $=id=>document.getElementById(id);
+const OWNER_NAME='Катя Д.',DEF_PEOPLE=['Катя Д.','Катя Р.','Рома'];
+const SRC={cash:'💵 Готівка'};const srcName=s=>s==='cash'?'💵 готівка':'📱 біт '+s.replace(/^bit:/,'');
+const money=n=>(Math.round((+n||0)*100)/100).toLocaleString('uk-UA')+' ₪';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmtD=d=>d?new Date(d+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'short',year:'numeric'}):'';
+function toast(t,err){const e=$('toast');e.textContent=t;e.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='toast',1800)}
+let ME=null,isOwner=false,members=[],games=[],gid=null,D={pay:[],exp:[],loan:[],out:[]},method='cash',bitOwner=OWNER_NAME,people=null,showTotals=false,payoutTo=null,editGame=null;
+const people_list=()=>{const n=members.map(m=>m.name);DEF_PEOPLE.forEach(p=>{if(!n.includes(p))n.push(p)});return n};
+const G=()=>games.find(g=>g.id===gid);
+const err=e=>{if(e){console.error(e);toast(e.message||'Помилка',1);return true}};
+
+/* ---------- вхід ---------- */
+async function boot(){
+  const {data:{session}}=await SB.auth.getSession();
+  if(!session){show('vLogin');return}
+  ME=session.user.email;
+  const {data:mem,error}=await SB.from('kb_members').select('*').order('created_at');
+  if(error||!mem||!mem.length){$('noTxt').textContent='Пошта '+ME+' не має доступу до Квіз-буху. Попроси Катю Д. додати тебе.';show('vNo');return}
+  members=mem;const me=mem.find(m=>m.email.toLowerCase()===ME.toLowerCase());isOwner=me&&me.role==='owner';
+  $('meInfo').textContent='Ти увійшла/увійшов як '+(me?me.name:'')+' · '+ME;
+  show('vApp');await loadGames();live();
+  const t=localStorage.getItem('kb_tab');if(t)tab(t);
+}
+function show(v){['vLogin','vNo','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
+$('sendLink').onclick=async()=>{const email=$('email').value.trim();if(!email)return;
+  $('sendLink').disabled=true;const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+  $('sendLink').disabled=false;$('loginMsg').textContent=error?('Помилка: '+error.message):'Готово! Відкрий лист на '+email+' і натисни посилання (перевір і «Спам»).'};
+$('logout').onclick=$('out2').onclick=async()=>{await SB.auth.signOut();location.reload()};
+SB.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!ME)boot()});
+
+/* ---------- дані ---------- */
+async function loadGames(keep){
+  const {data,error}=await SB.from('kb_games').select('*').order('game_date',{ascending:false}).order('id',{ascending:false});if(err(error))return;
+  games=data||[];
+  if(!keep||!games.find(g=>g.id===gid)){const open=games.find(g=>g.status==='open');gid=(open||games[0]||{}).id||null}
+  $('gameSel').innerHTML=games.length?games.map(g=>`<option value="${g.id}" ${g.id===gid?'selected':''}>${g.status==='open'?'🟢 ':''}${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}</option>`).join(''):'<option>Ще немає ігор</option>';
+  await loadData();
+}
+async function loadData(){
+  const q=t=>gid?SB.from(t).select('*').eq('game_id',gid).order('created_at',{ascending:false}):Promise.resolve({data:[]});
+  const [p,l,o,e]=await Promise.all([q('kb_payments'),q('kb_loans'),q('kb_payouts'),SB.from('kb_expenses').select('*').order('spent_on',{ascending:false}).order('id',{ascending:false})]);
+  D={pay:p.data||[],loan:l.data||[],out:o.data||[],exp:e.data||[]};render();
+}
+function live(){
+  SB.channel('kb').on('postgres_changes',{event:'*',schema:'public'},payload=>{
+    if(!payload.table||!payload.table.startsWith('kb_'))return;clearTimeout(live.t);live.t=setTimeout(()=>payload.table==='kb_games'?loadGames(true):loadData(),250)}).subscribe();
+}
+$('gameSel').onchange=e=>{gid=+e.target.value;loadData()};
+
+/* ---------- розрахунки ---------- */
+function calc(){
+  const g=G();if(!g)return null;const price=+g.ticket_price||80;
+  const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+  const pay=D.pay,exp=D.exp.filter(e=>e.game_id===gid),loans=D.loan,out=D.out;
+  const paidPeople=sum(pay,x=>x.people),tickets=sum(pay,x=>x.tickets),don=sum(pay,x=>x.donation);
+  const cashIn=sum(pay.filter(x=>x.method==='cash'),x=>x.amount);
+  const bitIn={};pay.filter(x=>x.method==='bit').forEach(x=>bitIn[x.bit_owner]=(bitIn[x.bit_owner]||0)+(+x.amount));
+  const expBy={};exp.forEach(e=>expBy[e.paid_by]=(expBy[e.paid_by]||0)+(+e.amount));const expTot=sum(exp,x=>x.amount);
+  const loanBy={};loans.forEach(l=>loanBy[l.person]=(loanBy[l.person]||0)+(+l.amount));const loanTot=sum(loans,x=>x.amount);
+  const profit=tickets-(+g.host_fee)-(+g.dj_fee)-expTot;
+  const share=profit>0?Math.floor(profit/3/5)*5:0, toBox=profit>0?profit-3*share:profit;
+  const P=people_list().slice(0,3).length===3?people_list():DEF_PEOPLE;const trio=DEF_PEOPLE;
+  const due={};trio.forEach(p=>{due[p]=share+(expBy[p]||0)+(p===g.host_person?+g.host_fee:0)-(loanBy[p]||0)});
+  Object.keys(expBy).forEach(p=>{if(!(p in due))due[p]=expBy[p]});
+  due['Діджей']=+g.dj_fee; due['Донати']=don;
+  // фактичні виплати
+  const paidTo={},outFrom={};out.forEach(o=>{paidTo[o.to_person]=(paidTo[o.to_person]||0)+(+o.amount);outFrom[o.source]=(outFrom[o.source]||0)+(+o.amount)});
+  const cashNow=(+g.start_cash)+cashIn-loanTot-(outFrom.cash||0);
+  const bitNow={};Object.keys(bitIn).concat(Object.keys(outFrom).filter(s=>s.startsWith('bit:')).map(s=>s.slice(4))).forEach(o=>bitNow[o]=(bitIn[o]||0)-(outFrom['bit:'+o]||0));
+  return {g,price,paidPeople,tickets,don,cashIn,bitIn,expBy,expTot,loanBy,loanTot,profit,share,toBox,due,paidTo,outFrom,cashNow,bitNow,trio};
+}
+// рекомендація: хто кому скільки і звідки
+function recommend(c){
+  const g=c.g,rec=[],left={...c.due};let cash=(+g.start_cash)+c.cashIn-c.loanTot;const bit={...c.bitIn};
+  const give=(to,src,amt,why)=>{amt=Math.round(amt);if(amt<=0)return;rec.push({to,src,amt,why});left[to]-=amt;if(src==='cash')cash-=amt;else bit[src.slice(4)]=(bit[src.slice(4)]||0)-amt};
+  give('Діджей','cash',c.due['Діджей'],'діджею завжди готівкою');
+  if(c.don>0){if(g.donation_source==='cash')give('Донати','cash',c.don,'переказати на донати');else give('Донати','bit:'+OWNER_NAME,c.don,'переказати на донати зі свого біта')}
+  // кожен спершу «залишає собі» те, що прийшло на його біт
+  c.trio.forEach(p=>{const b=bit[p]||0;if(b>0&&p!=='Рома'){const k=Math.min(b,Math.max(0,left[p]));give(p,'bit:'+p,k,'залишає собі зі свого біта')}});
+  // надлишок на біті Каті Д. → Каті Р.
+  const ex=bit[OWNER_NAME]||0;if(ex>0&&left['Катя Р.']>0)give('Катя Р.','bit:'+OWNER_NAME,Math.min(ex,left['Катя Р.']),'переказ з біта Каті Д.');
+  // решту — готівкою
+  c.trio.forEach(p=>{if(left[p]>0)give(p,'cash',left[p],p==='Рома'?'Ромі тільки готівкою':'решта готівкою')});
+  const extraBit=Object.entries(bit).filter(([o,v])=>v>0.5);
+  return {rec,cashLeft:cash,extraBit};
+}
+
+/* ---------- рендер ---------- */
+function render(){
+  const c=calc(),g=G();
+  $('ppl').textContent='👥 '+(c?c.paidPeople:0)+(g&&g.attendees?' з '+g.attendees:'');$('ppl').classList.toggle('ok',!!(c&&g&&g.attendees&&c.paidPeople>=g.attendees));
+  renderCash(c);renderExp();renderLoans();renderSum(c);renderMore();
+}
+function renderCash(c){
+  $('bitWho').innerHTML=people_list().map(p=>`<button class="chip ${p===bitOwner?'on':''}" data-b="${esc(p)}">біт ${esc(p)}</button>`).join('');
+  const price=c?c.price:80;$('quick').innerHTML=[price,price*2,100,price*3,200].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<button class="chip" data-q="${v}">${v}</button>`).join('');
+  updSplit();
+  $('payList').innerHTML=D.pay.slice(0,40).map(p=>`<div class="it"><div>${p.method==='cash'?'💵':'📱'} ${p.people} ${p.people===1?'людина':'людей'}${+p.donation?` · донат <b>${money(p.donation)}</b>`:''}<small>${p.method==='bit'?'біт '+esc(p.bit_owner)+' · ':''}${new Date(p.created_at).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})} · ${esc(nameOf(p.created_by))}</small></div><span class="a">${money(p.amount)}</span>${canDel(p)?`<button class="x" data-del="kb_payments:${p.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще нікого не записано.</div>';
+  if(showTotals&&c){$('totBox').innerHTML=`<div class="tot"><div><b>${c.paidPeople}</b><span>заплатили${c.g.attendees?' з '+c.g.attendees:''}</span></div><div><b>${money(c.cashIn)}</b><span>готівкою</span></div>${Object.entries(c.bitIn).map(([o,v])=>`<div><b>${money(v)}</b><span>біт ${esc(o)}</span></div>`).join('')||'<div><b>0 ₪</b><span>на біт</span></div>'}<div><b>${money(c.don)}</b><span>з них донати</span></div></div>`}
+  $('totBox').classList.toggle('hide',!showTotals);$('showTot').textContent=showTotals?'🙈 Сховати':'👁 Показати підсумок';
+}
+const nameOf=e=>{const m=members.find(m=>m.email.toLowerCase()===(e||'').toLowerCase());return m?m.name:(e||'')};
+const canDel=r=>isOwner||(r.created_by||'').toLowerCase()===(ME||'').toLowerCase();
+function splitOf(a){const g=G(),price=g?+g.ticket_price:80;let n=people===null?Math.floor(a/price):people;if(n*price>a)n=Math.floor(a/price);const t=n*price;return {n,t,d:Math.max(0,a-t)}}
+function updSplit(){const a=+$('amt').value||0;$('pVal').textContent=people===null?'авто':people+' ос.';if(!a){$('split').textContent='Введи суму — решта після квитків піде в донат';return}
+  const s=splitOf(a);$('split').innerHTML=`${s.n} × квиток = <b>${money(s.t)}</b>${s.d?` · донат <b>${money(s.d)}</b>`:''}`}
+$('amt').oninput=updSplit;
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('amt').value=b.dataset.q;updSplit()}};
+$('pPlus').onclick=()=>{const a=+$('amt').value||0;const s=splitOf(a);people=(people===null?s.n:people)+1;updSplit()};
+$('pMinus').onclick=()=>{const a=+$('amt').value||0;const s=splitOf(a);people=Math.max(0,(people===null?s.n:people)-1);updSplit()};
+$('method').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;method=b.dataset.m;[...$('method').children].forEach(x=>x.classList.toggle('on',x===b));$('bitWho').classList.toggle('hide',method!=='bit')};
+$('bitWho').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bitOwner=b.dataset.b;renderCash(calc())}};
+$('showTot').onclick=()=>{showTotals=!showTotals;renderCash(calc())};
+$('addPay').onclick=async()=>{const a=+$('amt').value;if(!gid)return toast('Спершу створіть гру',1);if(!(a>0))return toast('Введи суму',1);
+  const s=splitOf(a);if(people!==null&&people*(+G().ticket_price)>a)return toast('Сума менша за квитки на '+people+' ос.',1);
+  $('addPay').disabled=true;const {error}=await SB.from('kb_payments').insert({game_id:gid,method,bit_owner:method==='bit'?bitOwner:null,amount:a,people:s.n,tickets:s.t,donation:s.d});$('addPay').disabled=false;
+  if(err(error))return;$('amt').value='';people=null;updSplit();toast('✓ Записано');if(navigator.vibrate)navigator.vibrate(30);loadData()};
+$('ppl').onclick=async()=>{const g=G();if(!g)return;const v=prompt('Скільки людей прийшло на квіз (рахуємо вручну)?',g.attendees||'');if(v===null)return;
+  const {error}=await SB.rpc('kb_set_attendees',{p_game:gid,p_n:parseInt(v)||0});if(!err(error)){toast('✓');loadGames(true)}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const [t,id]=b.dataset.del.split(':');if(!confirm('Видалити запис?'))return;
+  const {error}=await SB.from(t).delete().eq('id',+id);if(!err(error)){toast('Видалено');t==='kb_games'?loadGames():loadData()}});
+
+/* витрати */
+function renderExp(){
+  $('ePaid').innerHTML=people_list().map(p=>`<button class="chip ${p===($('ePaid').dataset.v||OWNER_NAME)?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+  if(!$('eDate').value)$('eDate').value=today();
+  const opts=games.map(g=>`<option value="${g.id}">${g.status==='open'?'🟢 ':''}${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}</option>`).join('');
+  const cur=$('eGame').value;$('eGame').innerHTML='<option value="">До наступної гри (ще не створена)</option>'+opts;$('eGame').value=cur||(games.find(g=>g.status==='open')||{}).id||'';
+  const byG={};D.exp.forEach(e=>{(byG[e.game_id||0]=byG[e.game_id||0]||[]).push(e)});
+  $('expList').innerHTML=Object.keys(byG).sort((a,b)=>(+a===0?-1:+b===0?1:0)).map(k=>{const g=games.find(x=>x.id===+k);const list=byG[k];
+    return `<h2>${g?fmtD(g.game_date)+(g.title?' · '+esc(g.title):''):'До наступної гри'} · ${money(list.reduce((s,x)=>s+(+x.amount),0))}</h2>`+list.map(e=>`<div class="it"><div>${esc(e.description)}<small>${fmtD(e.spent_on)} · заплатив(ла) ${esc(e.paid_by)}</small></div><span class="a">${money(e.amount)}</span>${canDel(e)?`<button class="x" data-del="kb_expenses:${e.id}">✕</button>`:''}</div>`).join('')}).join('')||'<div class="muted">Витрат ще немає.</div>';
+}
+$('ePaid').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('ePaid').dataset.v=b.dataset.p;renderExp()}};
+$('addExp').onclick=async()=>{const d=$('eDesc').value.trim(),a=+$('eAmt').value;if(!d||!(a>0))return toast('Опиши витрату і суму',1);
+  const {error}=await SB.from('kb_expenses').insert({description:d,amount:a,spent_on:$('eDate').value||today(),paid_by:$('ePaid').dataset.v||OWNER_NAME,game_id:$('eGame').value?+$('eGame').value:null});
+  if(err(error))return;$('eDesc').value='';$('eAmt').value='';toast('✓ Витрату додано');loadData()};
+
+/* позики */
+function renderLoans(){
+  $('lWho').innerHTML=people_list().map(p=>`<button class="chip ${p===($('lWho').dataset.v||'Рома')?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+  $('loanList').innerHTML=D.loan.map(l=>`<div class="it"><div>${esc(l.person)} узяв(ла) з каси<small>${esc(l.note)} · ${new Date(l.created_at).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><span class="a">${money(l.amount)}</span>${canDel(l)?`<button class="x" data-del="kb_loans:${l.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Позик немає.</div>';
+}
+$('lWho').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('lWho').dataset.v=b.dataset.p;renderLoans()}};
+$('addLoan').onclick=async()=>{const a=+$('lAmt').value;if(!gid)return toast('Спершу створіть гру',1);if(!(a>0))return toast('Введи суму',1);
+  const {error}=await SB.from('kb_loans').insert({game_id:gid,person:$('lWho').dataset.v||'Рома',amount:a,note:$('lNote').value.trim()});
+  if(err(error))return;$('lAmt').value='';$('lNote').value='';toast('✓ Записано');loadData()};
+
+/* підсумок */
+function renderSum(c){
+  if(!c){$('sumBox').innerHTML='<div class="card muted">Створіть гру у вкладці «Ще».</div>';return}
+  const g=c.g,R=recommend(c);
+  const kv=(k,v,cls='')=>`<div class="kv ${cls}"><span>${k}</span><b>${v}</b></div>`;
+  const persons=[...c.trio,'Діджей','Донати'];
+  let h=`<div class="card"><b>Надходження</b>
+    ${kv('Заплатили',c.paidPeople+(g.attendees?' з '+g.attendees:'')+' ос.')}
+    ${kv('Готівкою',money(c.cashIn))}${Object.entries(c.bitIn).map(([o,v])=>kv('Біт '+esc(o),money(v))).join('')}
+    ${kv('Квитки',money(c.tickets))}${kv('Донати',money(c.don))}</div>
+  <div class="card"><b>Заробіток</b>
+    ${kv('Квитки',money(c.tickets))}${kv('− ведуча ('+esc(g.host_person)+')',money(g.host_fee))}${kv('− діджей',money(g.dj_fee))}${kv('− витрати',money(c.expTot))}
+    ${kv('= Заробіток',`<span class="${c.profit<0?'neg':''}">${money(c.profit)}</span>`,'t')}
+    ${kv('Частка кожного (÷3, кратно 5)',money(c.share))}${kv('Залишок від ділення → у коробку',money(c.toBox>0?c.toBox:0))}
+    ${c.profit<0?'<div class="muted neg">Гра в мінусі — частки не діляться.</div>':''}</div>
+  <div class="card"><b>Кому скільки</b><div class="who" style="margin-top:10px">${persons.map(p=>{const due=Math.round(c.due[p]||0),paid=Math.round(c.paidTo[p]||0),left=due-paid;
+      const parts=[];if(c.trio.includes(p)){parts.push('частка '+money(c.share));if(c.expBy[p])parts.push('+ витрати '+money(c.expBy[p]));if(p===g.host_person)parts.push('+ ведення '+money(g.host_fee));if(c.loanBy[p])parts.push('− позика '+money(c.loanBy[p]))}
+      if(p==='Донати')parts.push(g.donation_source==='cash'?'з готівки':'з біта '+OWNER_NAME);if(p==='Діджей')parts.push('готівкою');
+      return `<div class="p"><div class="top"><span>${esc(p)}</span><b>${money(due)}</b></div><small>${parts.join(' ')}</small><small>Видано: ${money(paid)} · ${left>0?'лишилось <b class="neg">'+money(left)+'</b>':left<0?'<b class="neg">переплата '+money(-left)+'</b>':'<b class="pos">✓ все</b>'}</small><div class="bar"><i style="width:${due>0?Math.min(100,paid/due*100):100}%"></i></div></div>`}).join('')}</div></div>
+  <div class="card"><b>Як розрахуватися (рекомендація)</b><ol class="rec">${R.rec.map(r=>`<li><b>${esc(r.to)}</b>: ${money(r.amt)} — ${srcName(r.src)} <span class="muted">(${r.why})</span></li>`).join('')||'<li>Поки нічого</li>'}</ol>
+    ${R.extraBit.map(([o,v])=>`<div class="muted">На біті ${esc(o)} лишається ${money(v)} понад частки — їх треба покласти в коробку готівкою.</div>`).join('')}
+    <div class="kv t" style="margin-top:6px"><span>Після цього в коробці ≈</span><b>${money(R.cashLeft+R.extraBit.reduce((s,[,v])=>s+v,0))}</b></div></div>
+  <div class="card"><b>Зараз фактично</b>
+    ${kv('Готівки в коробці',money(c.cashNow))}${Object.entries(c.bitNow).map(([o,v])=>kv('На біті '+esc(o),money(v))).join('')}
+    ${kv('Подушка в конверті (окремо)','1 000 ₪')}
+    <div class="muted" style="margin-top:6px">Старт: ${money(g.start_cash)} + готівка ${money(c.cashIn)} − позики ${money(c.loanTot)} − видано готівкою ${money(c.outFrom.cash||0)}</div></div>`;
+  // виплати
+  h+=`<div class="card"><b>Виплати${isOwner?'':' (вносить Катя Д.)'}</b><div class="list" style="margin-top:10px">${D.out.map(o=>`<div class="it"><div>${esc(o.to_person)}<small>${srcName(o.source)}${o.note?' · '+esc(o.note):''} · ${new Date(o.created_at).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><span class="a">${money(o.amount)}</span>${isOwner?`<button class="x" data-del="kb_payouts:${o.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще нічого не видано.</div>'}</div>`;
+  if(isOwner&&g.status==='open'){h+=`<div class="col" style="margin-top:12px">
+      <label class="f">Кому<div class="chips" id="poTo">${persons.map(p=>`<button class="chip ${p===payoutTo?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></label>
+      <label class="f">Звідки<select id="poSrc" class="in"><option value="cash">💵 Готівка з коробки</option>${people_list().map(p=>`<option value="bit:${esc(p)}">📱 Біт ${esc(p)}</option>`).join('')}</select></label>
+      <div class="row"><input id="poAmt" class="in" type="number" inputmode="decimal" placeholder="Сума ₪"><button class="btn" id="poFill">Решта</button></div>
+      <input id="poNote" class="in" placeholder="нотатка (необовʼязково)">
+      <button class="btn y full" id="addPo">Записати виплату</button>
+      <div class="seg" id="donSrc"><button data-s="bit" class="${g.donation_source==='bit'?'on':''}">Донати з біта</button><button data-s="cash" class="${g.donation_source==='cash'?'on':''}">Донати з готівки</button></div>
+      <button class="btn g full" id="closeGame">✅ Закрити гру (в коробці ${money(c.cashNow)})</button></div>`}
+  if(g.status==='closed')h+=`<div class="muted" style="margin-top:10px">Гру закрито ${g.closed_at?new Date(g.closed_at).toLocaleDateString('uk-UA'):''}. У коробці лишилось ${money(g.end_cash)} — це старт наступної гри.${isOwner?' <button class="btn" id="reopen">Відкрити знову</button>':''}</div>`;
+  h+='</div>';$('sumBox').innerHTML=h;
+  if(isOwner){
+    const to=$('poTo');if(to)to.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;payoutTo=b.dataset.p;[...to.children].forEach(x=>x.classList.toggle('on',x===b));
+      const def={'Рома':'cash','Діджей':'cash','Донати':g.donation_source==='cash'?'cash':'bit:'+OWNER_NAME};const r=R.rec.find(r=>r.to===payoutTo);$('poSrc').value=def[payoutTo]||(r?r.src:'cash')};
+    const f=$('poFill');if(f)f.onclick=()=>{if(!payoutTo)return toast('Обери кому',1);$('poAmt').value=Math.max(0,Math.round((c.due[payoutTo]||0)-(c.paidTo[payoutTo]||0)))};
+    const a=$('addPo');if(a)a.onclick=async()=>{const amt=+$('poAmt').value;if(!payoutTo)return toast('Обери кому',1);if(!(amt>0))return toast('Введи суму',1);
+      const {error}=await SB.from('kb_payouts').insert({game_id:gid,to_person:payoutTo,source:$('poSrc').value,amount:amt,note:$('poNote').value.trim()});if(!err(error)){toast('✓ Виплату записано');loadData()}};
+    const ds=$('donSrc');if(ds)ds.onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const {error}=await SB.from('kb_games').update({donation_source:b.dataset.s}).eq('id',gid);if(!err(error))loadGames(true)};
+    const cg=$('closeGame');if(cg)cg.onclick=async()=>{const v=prompt('Скільки готівки реально лишилось у коробці (без подушки)?',Math.round(c.cashNow));if(v===null)return;
+      const {error}=await SB.from('kb_games').update({status:'closed',end_cash:+v||0,closed_at:new Date().toISOString()}).eq('id',gid);if(!err(error)){toast('Гру закрито');loadGames(true)}};
+  }
+  const ro=$('reopen');if(ro)ro.onclick=async()=>{const {error}=await SB.from('kb_games').update({status:'open'}).eq('id',gid);if(!err(error))loadGames(true)};
+}
+
+/* ще: ігри та доступ */
+function renderMore(){
+  $('ownerGame').classList.toggle('hide',!isOwner);$('ownerMembers').classList.toggle('hide',!isOwner);
+  $('gHost').innerHTML=people_list().map(p=>`<option ${p==='Катя Р.'?'selected':''}>${esc(p)}</option>`).join('');
+  if(!editGame){if(!$('gDate').value)$('gDate').value=today();const last=games.find(g=>g.status==='closed');if($('gStart').value==='')$('gStart').value=last?Math.round(last.end_cash||0):0}
+  $('gameList').innerHTML=games.map(g=>`<div class="it"><div>${g.status==='open'?'🟢':'✅'} ${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}<small>квиток ${money(g.ticket_price)} · старт ${money(g.start_cash)}${g.status==='closed'?' · лишилось '+money(g.end_cash):''}</small></div>${isOwner?`<button class="btn" data-edit="${g.id}" style="padding:7px 10px;margin-left:auto">✏️</button><button class="x" data-del="kb_games:${g.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще немає ігор.</div>';
+  $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}</small></div>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
+}
+$('newGameBtn').onclick=()=>{editGame=null;$('gFormTitle').textContent='Нова гра';$('saveGame').textContent='Створити гру';$('gDate').value=today();$('gTitle').value='';const last=games.find(g=>g.status==='closed');$('gStart').value=last?Math.round(last.end_cash||0):0;$('gPrice').value=80;$('gHostFee').value=500;$('gDj').value=200};
+$('gameList').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;const g=games.find(x=>x.id===+b.dataset.edit);editGame=g.id;$('gFormTitle').textContent='Редагувати гру';$('saveGame').textContent='Зберегти';
+  $('gDate').value=g.game_date;$('gTitle').value=g.title||'';$('gStart').value=g.start_cash;$('gPrice').value=g.ticket_price;$('gHost').value=g.host_person;$('gHostFee').value=g.host_fee;$('gDj').value=g.dj_fee;window.scrollTo({top:0,behavior:'smooth'})};
+$('saveGame').onclick=async()=>{const row={game_date:$('gDate').value||today(),title:$('gTitle').value.trim(),start_cash:+$('gStart').value||0,ticket_price:+$('gPrice').value||80,host_person:$('gHost').value,host_fee:+$('gHostFee').value||0,dj_fee:+$('gDj').value||0};
+  let r;if(editGame)r=await SB.from('kb_games').update(row).eq('id',editGame).select().single();else r=await SB.from('kb_games').insert(row).select().single();if(err(r.error))return;
+  if(!editGame){await SB.from('kb_expenses').update({game_id:r.data.id}).is('game_id',null);gid=r.data.id}
+  editGame=null;$('newGameBtn').click();toast('✓ Збережено');await loadGames(true)};
+$('addMem').onclick=async()=>{const email=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!email||!name)return toast('Пошта й імʼя',1);
+  const {error}=await SB.from('kb_members').insert({email,name,role:'member'});if(err(error))return;$('mEmail').value='';$('mName').value='';const {data}=await SB.from('kb_members').select('*').order('created_at');members=data||members;render();toast('✓ Доступ додано')};
+$('memList').onclick=async e=>{const b=e.target.closest('[data-mem]');if(!b||!confirm('Забрати доступ?'))return;const {error}=await SB.from('kb_members').delete().eq('email',b.dataset.mem);if(!err(error)){members=members.filter(m=>m.email!==b.dataset.mem);render()}};
+
+/* вкладки */
+function tab(t){document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hide',s.id!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{localStorage.setItem('kb_tab',t)}catch(_){};window.scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)};
+boot();
+</script>
+</body>
+</html>
