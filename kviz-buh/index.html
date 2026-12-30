@@ -80,16 +80,12 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
 <div id="vLogin" class="login hide">
   <img src="../photos/duck.png" alt="" width="72">
   <h1>Квіз-<b style="color:var(--y)">бух</b></h1>
-  <p>Закрита бухгалтерія UA Smart Quiz.<br>Введи свою пошту і PIN з 4 цифр.</p>
+  <p>Закрита бухгалтерія UA Smart Quiz.<br>Введи свою пошту і код входу.</p>
   <div class="col"><input id="email" class="in" type="email" placeholder="твоя пошта" autocomplete="email">
-  <input id="pin" class="in big" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="current-password" style="letter-spacing:12px">
+  <input id="pin" class="in big" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="код" autocomplete="current-password" style="letter-spacing:8px">
   <button class="btn y full lg" id="loginBtn">Увійти</button>
   <div id="loginMsg" class="muted" style="min-height:20px"></div>
-  <div class="card" style="text-align:left;font-size:14px;line-height:1.5;color:var(--m)"><b style="color:var(--t)">Як це працює</b><br>
-   1. <b style="color:var(--t)">Перший раз:</b> введи свою пошту і <b style="color:var(--t)">придумай</b> будь-який PIN з 4 цифр — він стане твоїм. Ми надішлемо його тобі на пошту, щоб не загубився.<br>
-   2. <b style="color:var(--t)">Далі:</b> телефон памʼятає вхід — нічого вводити не треба.<br>
-   3. На новому телефоні — пошта + той самий PIN.</div>
-  <button class="btn full" id="forgot">Забула / забув PIN — надіслати на пошту</button></div>
+  <div class="muted">Увійти треба один раз — телефон чи ноутбук запамʼятає тебе.</div></div>
 </div>
 <div id="vNo" class="login hide"><h1>Немає доступу</h1><p id="noTxt"></p><button class="btn full" id="out2">Вийти</button></div>
 
@@ -181,7 +177,6 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
 
 <script>
 const SB_URL='https://wfpiihtcifwghdkulmpo.supabase.co',SB_KEY='sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp';
-const MAIL_URL='https://script.google.com/macros/s/AKfycbyxvjZ2u5FEvzPCYRjn5u_5o72HMUj8G6-b-SV4Jp1aCQfnl2iz79FDGiApUeUugvkoxA/exec';
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
 let TOKEN=LS.get('kb_token');
 async function rpc(fn,args){try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
@@ -209,18 +204,14 @@ async function boot(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll()});
 }
 function show(v){['vLogin','vNo','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
-$('pin').oninput=()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,4)};
+$('pin').oninput=()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,8)};
 $('pin').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
 $('loginBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase(),pin=$('pin').value;
-  if(!email)return $('loginMsg').textContent='Введи пошту';if(!/^\d{4}$/.test(pin))return $('loginMsg').textContent='PIN — це 4 цифри';
+  if(!email)return $('loginMsg').textContent='Введи пошту';if(!pin)return $('loginMsg').textContent='Введи код';
   $('loginBtn').disabled=true;const d=await rpc('kb_login',{p_email:email,p_pin:pin});$('loginBtn').disabled=false;
   if(!d.ok){$('loginMsg').textContent=d.err||'Не вийшло';return}
   TOKEN=d.token;LS.set('kb_token',TOKEN);LS.set('kb_email',email);
-  if(d.first){mailPin(email);alert('Вітаємо, '+d.name+'! Твій PIN '+pin+' збережено. Ми надіслали його тобі на пошту.')}
   location.reload()};
-function mailPin(email){try{const f=new FormData();f.append('kind','kbpin');f.append('email',email);fetch(MAIL_URL,{method:'POST',mode:'no-cors',body:f})}catch(_){}}
-$('forgot').onclick=()=>{const email=$('email').value.trim().toLowerCase();if(!email)return $('loginMsg').textContent='Спершу введи свою пошту';
-  mailPin(email);$('loginMsg').textContent='Якщо ця пошта є в списку доступу — PIN прийде на неї за хвилину (перевір і «Спам»).'};
 $('logout').onclick=$('out2').onclick=async()=>{await rpc('kb_logout',{p_token:TOKEN});LS.set('kb_token',null);location.reload()};
 
 /* ---------- дані ---------- */
@@ -393,7 +384,7 @@ function renderMore(){
   $('gHost').innerHTML=people_list().map(p=>`<option ${p==='Катя Р.'?'selected':''}>${esc(p)}</option>`).join('');
   if(!editGame){if(!$('gDate').value)$('gDate').value=today();const last=games.find(g=>g.status==='closed');if($('gStart').value==='')$('gStart').value=last?Math.round(last.end_cash||0):0}
   $('gameList').innerHTML=games.map(g=>`<div class="it"><div>${g.status==='open'?'🟢':'✅'} ${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}<small>квиток ${money(g.ticket_price)} · старт ${money(g.start_cash)}${g.status==='closed'?' · лишилось '+money(g.end_cash):''}</small></div>${isOwner?`<button class="btn" data-edit="${g.id}" style="padding:7px 10px;margin-left:auto">✏️</button><button class="x" data-del="kb_games:${g.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще немає ігор.</div>';
-  $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}${m.has_pin?'':' · ще не входив(ла)'}</small></div><button class="btn" style="padding:6px 10px;margin-left:auto;font-size:13px" data-reset="${esc(m.email)}">Скинути PIN</button>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
+  $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}</small></div>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
 }
 $('newGameBtn').onclick=()=>{editGame=null;$('gFormTitle').textContent='Нова гра';$('saveGame').textContent='Створити гру';$('gDate').value=today();$('gTitle').value='';const last=games.find(g=>g.status==='closed');$('gStart').value=last?Math.round(last.end_cash||0):0;$('gPrice').value=80;$('gHostFee').value=500;$('gDj').value=200};
 $('gameList').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;const g=games.find(x=>x.id===+b.dataset.edit);editGame=g.id;$('gFormTitle').textContent='Редагувати гру';$('saveGame').textContent='Зберегти';
@@ -403,8 +394,7 @@ $('saveGame').onclick=async()=>{const row={game_date:$('gDate').value||today(),t
   editGame=null;$('newGameBtn').click();toast('✓ Збережено');await loadGames(true)};
 $('addMem').onclick=async()=>{const email=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!email||!name)return toast('Пошта й імʼя',1);
   const r=await call('kb_member',{p_action:'add',p_email:email,p_name:name});if(!r.ok)return;$('mEmail').value='';$('mName').value='';toast('✓ Доступ додано');loadAll(true)};
-$('memList').onclick=async e=>{const b=e.target.closest('[data-mem]'),rs=e.target.closest('[data-reset]');
-  if(rs){if(!confirm('Скинути PIN? Людина придумає новий при наступному вході.'))return;const r=await call('kb_member',{p_action:'reset',p_email:rs.dataset.reset,p_name:''});if(r.ok){toast('PIN скинуто');loadAll(true)}return}
+$('memList').onclick=async e=>{const b=e.target.closest('[data-mem]');
   if(!b||!confirm('Забрати доступ?'))return;const r=await call('kb_member',{p_action:'del',p_email:b.dataset.mem,p_name:''});if(r.ok)loadAll(true)};
 
 /* вкладки */

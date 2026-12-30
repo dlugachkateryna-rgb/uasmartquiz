@@ -209,7 +209,6 @@ function doPost(e) {
   const p = (e && e.parameter) || {};
   const out = ContentService.createTextOutput('ok');
   if (p.kind === 'order' || p.kind === 'sponsor') return handleLead(p, out);
-  if (p.kind === 'kbpin') return handleKbPin(p, out);
   if (p.kind !== 'idea') return out;
   const text = String(p.text || '').trim().slice(0, 700);
   if (text.length < 3) return out;
@@ -249,25 +248,3 @@ function handleLead(p, out) {
   return out;
 }
 
-/** Квіз-бух: надіслати людині її PIN на її ж пошту. PIN беремо з бази за секретом (KB_SECRET у властивостях скрипта),
- *  тож лист може піти лише на пошту зі списку доступу і лише з її PIN. Не частіше ніж раз на 2 хвилини на пошту. */
-function handleKbPin(p, out) {
-  const email = String(p.email || '').trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return out;
-  const cache = CacheService.getScriptCache(), key = 'kbpin_' + email;
-  if (cache.get(key)) return out; cache.put(key, '1', 120);
-  const secret = PROPS.getProperty('KB_SECRET'); if (!secret) return out;
-  const r = UrlFetchApp.fetch('https://wfpiihtcifwghdkulmpo.supabase.co/rest/v1/rpc/kb_pin_mail', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { apikey: 'sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp', Authorization: 'Bearer sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp' },
-    payload: JSON.stringify({ p_secret: secret, p_email: email })
-  });
-  let d; try { d = JSON.parse(r.getContentText()); } catch (_) { return out; }
-  if (!d || !d.ok) return out;
-  MailApp.sendEmail({
-    to: d.email, name: 'Квіз-бух UA Smart Quiz', subject: 'Твій PIN для Квіз-буху',
-    htmlBody: '<p>Привіт, ' + esc(d.name) + '!</p><p>Твій PIN для входу в Квіз-бух: <b style="font-size:22px;letter-spacing:4px">' + esc(d.pin) +
-      '</b></p><p>Вхід: <a href="https://uasmartquiz.com/kviz-buh/">uasmartquiz.com/kviz-buh</a> — пошта + цей PIN.</p><p style="color:#888">Якщо ти не просив(ла) цей лист — просто ігноруй його.</p>'
-  });
-  return out;
-}
