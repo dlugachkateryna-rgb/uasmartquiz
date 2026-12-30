@@ -80,10 +80,16 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
 <div id="vLogin" class="login hide">
   <img src="../photos/duck.png" alt="" width="72">
   <h1>Квіз-<b style="color:var(--y)">бух</b></h1>
-  <p>Закрита бухгалтерія UA Smart Quiz. Введи свою пошту — надішлемо посилання для входу.</p>
-  <div class="col"><input id="email" class="in" type="email" placeholder="пошта" autocomplete="email">
-  <button class="btn y full" id="sendLink">Надіслати посилання</button>
-  <div id="loginMsg" class="muted"></div></div>
+  <p>Закрита бухгалтерія UA Smart Quiz.<br>Введи свою пошту і PIN з 4 цифр.</p>
+  <div class="col"><input id="email" class="in" type="email" placeholder="твоя пошта" autocomplete="email">
+  <input id="pin" class="in big" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="current-password" style="letter-spacing:12px">
+  <button class="btn y full lg" id="loginBtn">Увійти</button>
+  <div id="loginMsg" class="muted" style="min-height:20px"></div>
+  <div class="card" style="text-align:left;font-size:14px;line-height:1.5;color:var(--m)"><b style="color:var(--t)">Як це працює</b><br>
+   1. <b style="color:var(--t)">Перший раз:</b> введи свою пошту і <b style="color:var(--t)">придумай</b> будь-який PIN з 4 цифр — він стане твоїм. Ми надішлемо його тобі на пошту, щоб не загубився.<br>
+   2. <b style="color:var(--t)">Далі:</b> телефон памʼятає вхід — нічого вводити не треба.<br>
+   3. На новому телефоні — пошта + той самий PIN.</div>
+  <button class="btn full" id="forgot">Забула / забув PIN — надіслати на пошту</button></div>
 </div>
 <div id="vNo" class="login hide"><h1>Немає доступу</h1><p id="noTxt"></p><button class="btn full" id="out2">Вийти</button></div>
 
@@ -173,9 +179,14 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
 </div></nav>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SB=supabase.createClient('https://wfpiihtcifwghdkulmpo.supabase.co','sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+const SB_URL='https://wfpiihtcifwghdkulmpo.supabase.co',SB_KEY='sb_publishable_InkUmBbdgnffZvsZylqG5A_QInzRHrp';
+const MAIL_URL='https://script.google.com/macros/s/AKfycbyxvjZ2u5FEvzPCYRjn5u_5o72HMUj8G6-b-SV4Jp1aCQfnl2iz79FDGiApUeUugvkoxA/exec';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+let TOKEN=LS.get('kb_token');
+async function rpc(fn,args){try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  const d=await r.json();if(!r.ok)return {ok:false,err:d.message||'Помилка мережі'};return d||{ok:true}}catch(e){return {ok:false,err:'Немає інтернету?'}}}
+const call=async(fn,args)=>{const d=await rpc(fn,Object.assign({p_token:TOKEN},args));if(d&&d.err==='auth'){LS.set('kb_token',null);location.reload();return d}if(d&&d.ok===false){toast(d.err||'Помилка',1)}return d};
 const $=id=>document.getElementById(id);
 const OWNER_NAME='Катя Д.',DEF_PEOPLE=['Катя Д.','Катя Р.','Рома'];
 const SRC={cash:'💵 Готівка'};const srcName=s=>s==='cash'?'💵 готівка':'📱 біт '+s.replace(/^bit:/,'');
@@ -191,41 +202,41 @@ const err=e=>{if(e){console.error(e);toast(e.message||'Помилка',1);return
 
 /* ---------- вхід ---------- */
 async function boot(){
-  const {data:{session}}=await SB.auth.getSession();
-  if(!session){show('vLogin');return}
-  ME=session.user.email;
-  const {data:mem,error}=await SB.from('kb_members').select('*').order('created_at');
-  if(error||!mem||!mem.length){$('noTxt').textContent='Пошта '+ME+' не має доступу до Квіз-буху. Попроси Катю Д. додати тебе.';show('vNo');return}
-  members=mem;const me=mem.find(m=>m.email.toLowerCase()===ME.toLowerCase());isOwner=me&&me.role==='owner';
-  $('meInfo').textContent='Ти увійшла/увійшов як '+(me?me.name:'')+' · '+ME;
-  show('vApp');await loadGames();live();
-  const t=localStorage.getItem('kb_tab');if(t)tab(t);
+  if(!TOKEN){$('email').value=LS.get('kb_email')||'';show('vLogin');return}
+  show('vApp');await loadAll(true);
+  const t=LS.get('kb_tab');if(t)tab(t);
+  setInterval(()=>{if(!document.hidden)loadAll()},6000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll()});
 }
 function show(v){['vLogin','vNo','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
-$('sendLink').onclick=async()=>{const email=$('email').value.trim();if(!email)return;
-  $('sendLink').disabled=true;const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-  $('sendLink').disabled=false;$('loginMsg').textContent=error?('Помилка: '+error.message):'Готово! Відкрий лист на '+email+' і натисни посилання (перевір і «Спам»).'};
-$('logout').onclick=$('out2').onclick=async()=>{await SB.auth.signOut();location.reload()};
-SB.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!ME)boot()});
+$('pin').oninput=()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,4)};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
+$('loginBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase(),pin=$('pin').value;
+  if(!email)return $('loginMsg').textContent='Введи пошту';if(!/^\d{4}$/.test(pin))return $('loginMsg').textContent='PIN — це 4 цифри';
+  $('loginBtn').disabled=true;const d=await rpc('kb_login',{p_email:email,p_pin:pin});$('loginBtn').disabled=false;
+  if(!d.ok){$('loginMsg').textContent=d.err||'Не вийшло';return}
+  TOKEN=d.token;LS.set('kb_token',TOKEN);LS.set('kb_email',email);
+  if(d.first){mailPin(email);alert('Вітаємо, '+d.name+'! Твій PIN '+pin+' збережено. Ми надіслали його тобі на пошту.')}
+  location.reload()};
+function mailPin(email){try{const f=new FormData();f.append('kind','kbpin');f.append('email',email);fetch(MAIL_URL,{method:'POST',mode:'no-cors',body:f})}catch(_){}}
+$('forgot').onclick=()=>{const email=$('email').value.trim().toLowerCase();if(!email)return $('loginMsg').textContent='Спершу введи свою пошту';
+  mailPin(email);$('loginMsg').textContent='Якщо ця пошта є в списку доступу — PIN прийде на неї за хвилину (перевір і «Спам»).'};
+$('logout').onclick=$('out2').onclick=async()=>{await rpc('kb_logout',{p_token:TOKEN});LS.set('kb_token',null);location.reload()};
 
 /* ---------- дані ---------- */
-async function loadGames(keep){
-  const {data,error}=await SB.from('kb_games').select('*').order('game_date',{ascending:false}).order('id',{ascending:false});if(err(error))return;
-  games=data||[];
-  if(!keep||!games.find(g=>g.id===gid)){const open=games.find(g=>g.status==='open');gid=(open||games[0]||{}).id||null}
+let lastSig='';
+async function loadAll(first){
+  const d=await call('kb_data',{p_game:gid});if(!d||!d.ok)return;
+  members=d.members;ME=d.me.email;isOwner=d.me.role==='owner';games=d.games||[];
+  $('meInfo').textContent='Ти увійшла/увійшов як '+d.me.name+' · '+d.me.email;
+  if(!games.find(g=>g.id===gid)){const open=games.find(g=>g.status==='open');const ng=(open||games[0]||{}).id||null;if(ng!==gid){gid=ng;return loadAll(first)}}
+  const sig=JSON.stringify([d.games,d.pay,d.loan,d.out,d.exp,d.members]);if(!first&&sig===lastSig)return;lastSig=sig;
+  D={pay:d.pay||[],loan:d.loan||[],out:d.out||[],exp:d.exp||[]};
   $('gameSel').innerHTML=games.length?games.map(g=>`<option value="${g.id}" ${g.id===gid?'selected':''}>${g.status==='open'?'🟢 ':''}${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}</option>`).join(''):'<option>Ще немає ігор</option>';
-  await loadData();
+  render();
 }
-async function loadData(){
-  const q=t=>gid?SB.from(t).select('*').eq('game_id',gid).order('created_at',{ascending:false}):Promise.resolve({data:[]});
-  const [p,l,o,e]=await Promise.all([q('kb_payments'),q('kb_loans'),q('kb_payouts'),SB.from('kb_expenses').select('*').order('spent_on',{ascending:false}).order('id',{ascending:false})]);
-  D={pay:p.data||[],loan:l.data||[],out:o.data||[],exp:e.data||[]};render();
-}
-function live(){
-  SB.channel('kb').on('postgres_changes',{event:'*',schema:'public'},payload=>{
-    if(!payload.table||!payload.table.startsWith('kb_'))return;clearTimeout(live.t);live.t=setTimeout(()=>payload.table==='kb_games'?loadGames(true):loadData(),250)}).subscribe();
-}
-$('gameSel').onchange=e=>{gid=+e.target.value;loadData()};
+const loadGames=()=>loadAll(true),loadData=()=>loadAll(true);
+$('gameSel').onchange=e=>{gid=+e.target.value;loadAll(true)};
 
 /* ---------- розрахунки ---------- */
 function calc(){
@@ -293,12 +304,12 @@ $('bitWho').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bitOwner=b.da
 $('showTot').onclick=()=>{showTotals=!showTotals;renderCash(calc())};
 $('addPay').onclick=async()=>{const a=+$('amt').value;if(!gid)return toast('Спершу створіть гру',1);if(!(a>0))return toast('Введи суму',1);
   const s=splitOf(a);if(people!==null&&people*(+G().ticket_price)>a)return toast('Сума менша за квитки на '+people+' ос.',1);
-  $('addPay').disabled=true;const {error}=await SB.from('kb_payments').insert({game_id:gid,method,bit_owner:method==='bit'?bitOwner:null,amount:a,people:s.n,tickets:s.t,donation:s.d});$('addPay').disabled=false;
-  if(err(error))return;$('amt').value='';people=null;updSplit();toast('✓ Записано');if(navigator.vibrate)navigator.vibrate(30);loadData()};
+  $('addPay').disabled=true;const r=await call('kb_add',{p_kind:'pay',p:{game_id:gid,method,bit_owner:method==='bit'?bitOwner:null,amount:a,people:s.n,tickets:s.t,donation:s.d}});$('addPay').disabled=false;
+  if(!r.ok)return;$('amt').value='';people=null;updSplit();toast('✓ Записано');if(navigator.vibrate)navigator.vibrate(30);loadData()};
 $('ppl').onclick=async()=>{const g=G();if(!g)return;const v=prompt('Скільки людей прийшло на квіз (рахуємо вручну)?',g.attendees||'');if(v===null)return;
-  const {error}=await SB.rpc('kb_set_attendees',{p_game:gid,p_n:parseInt(v)||0});if(!err(error)){toast('✓');loadGames(true)}};
+  const r=await call('kb_attendees',{p_game:gid,p_n:parseInt(v)||0});if(r.ok){toast('✓');loadAll(true)}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const [t,id]=b.dataset.del.split(':');if(!confirm('Видалити запис?'))return;
-  const {error}=await SB.from(t).delete().eq('id',+id);if(!err(error)){toast('Видалено');t==='kb_games'?loadGames():loadData()}});
+  const K={kb_payments:'pay',kb_expenses:'exp',kb_loans:'loan',kb_payouts:'out',kb_games:'game'}[t];const r=await call('kb_del',{p_kind:K,p_id:+id});if(r.ok){toast('Видалено');loadAll(true)}});
 
 /* витрати */
 function renderExp(){
@@ -312,8 +323,8 @@ function renderExp(){
 }
 $('ePaid').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('ePaid').dataset.v=b.dataset.p;renderExp()}};
 $('addExp').onclick=async()=>{const d=$('eDesc').value.trim(),a=+$('eAmt').value;if(!d||!(a>0))return toast('Опиши витрату і суму',1);
-  const {error}=await SB.from('kb_expenses').insert({description:d,amount:a,spent_on:$('eDate').value||today(),paid_by:$('ePaid').dataset.v||OWNER_NAME,game_id:$('eGame').value?+$('eGame').value:null});
-  if(err(error))return;$('eDesc').value='';$('eAmt').value='';toast('✓ Витрату додано');loadData()};
+  const r=await call('kb_add',{p_kind:'exp',p:{description:d,amount:a,spent_on:$('eDate').value||today(),paid_by:$('ePaid').dataset.v||OWNER_NAME,game_id:$('eGame').value?+$('eGame').value:null}});
+  if(!r.ok)return;$('eDesc').value='';$('eAmt').value='';toast('✓ Витрату додано');loadData()};
 
 /* позики */
 function renderLoans(){
@@ -322,8 +333,8 @@ function renderLoans(){
 }
 $('lWho').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('lWho').dataset.v=b.dataset.p;renderLoans()}};
 $('addLoan').onclick=async()=>{const a=+$('lAmt').value;if(!gid)return toast('Спершу створіть гру',1);if(!(a>0))return toast('Введи суму',1);
-  const {error}=await SB.from('kb_loans').insert({game_id:gid,person:$('lWho').dataset.v||'Рома',amount:a,note:$('lNote').value.trim()});
-  if(err(error))return;$('lAmt').value='';$('lNote').value='';toast('✓ Записано');loadData()};
+  const r=await call('kb_add',{p_kind:'loan',p:{game_id:gid,person:$('lWho').dataset.v||'Рома',amount:a,note:$('lNote').value.trim()}});
+  if(!r.ok)return;$('lAmt').value='';$('lNote').value='';toast('✓ Записано');loadData()};
 
 /* підсумок */
 function renderSum(c){
@@ -368,12 +379,12 @@ function renderSum(c){
       const def={'Рома':'cash','Діджей':'cash','Донати':g.donation_source==='cash'?'cash':'bit:'+OWNER_NAME};const r=R.rec.find(r=>r.to===payoutTo);$('poSrc').value=def[payoutTo]||(r?r.src:'cash')};
     const f=$('poFill');if(f)f.onclick=()=>{if(!payoutTo)return toast('Обери кому',1);$('poAmt').value=Math.max(0,Math.round((c.due[payoutTo]||0)-(c.paidTo[payoutTo]||0)))};
     const a=$('addPo');if(a)a.onclick=async()=>{const amt=+$('poAmt').value;if(!payoutTo)return toast('Обери кому',1);if(!(amt>0))return toast('Введи суму',1);
-      const {error}=await SB.from('kb_payouts').insert({game_id:gid,to_person:payoutTo,source:$('poSrc').value,amount:amt,note:$('poNote').value.trim()});if(!err(error)){toast('✓ Виплату записано');loadData()}};
-    const ds=$('donSrc');if(ds)ds.onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const {error}=await SB.from('kb_games').update({donation_source:b.dataset.s}).eq('id',gid);if(!err(error))loadGames(true)};
+      const r=await call('kb_add',{p_kind:'out',p:{game_id:gid,to_person:payoutTo,source:$('poSrc').value,amount:amt,note:$('poNote').value.trim()}});if(r.ok){toast('✓ Виплату записано');loadAll(true)}};
+    const ds=$('donSrc');if(ds)ds.onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const r=await call('kb_game_save',{p_id:gid,p:{donation_source:b.dataset.s}});if(r.ok)loadAll(true)};
     const cg=$('closeGame');if(cg)cg.onclick=async()=>{const v=prompt('Скільки готівки реально лишилось у коробці (без подушки)?',Math.round(c.cashNow));if(v===null)return;
-      const {error}=await SB.from('kb_games').update({status:'closed',end_cash:+v||0,closed_at:new Date().toISOString()}).eq('id',gid);if(!err(error)){toast('Гру закрито');loadGames(true)}};
+      const r=await call('kb_game_save',{p_id:gid,p:{status:'closed',end_cash:+v||0}});if(r.ok){toast('Гру закрито');loadAll(true)}};
   }
-  const ro=$('reopen');if(ro)ro.onclick=async()=>{const {error}=await SB.from('kb_games').update({status:'open'}).eq('id',gid);if(!err(error))loadGames(true)};
+  const ro=$('reopen');if(ro)ro.onclick=async()=>{const r=await call('kb_game_save',{p_id:gid,p:{status:'open'}});if(r.ok)loadAll(true)};
 }
 
 /* ще: ігри та доступ */
@@ -382,21 +393,22 @@ function renderMore(){
   $('gHost').innerHTML=people_list().map(p=>`<option ${p==='Катя Р.'?'selected':''}>${esc(p)}</option>`).join('');
   if(!editGame){if(!$('gDate').value)$('gDate').value=today();const last=games.find(g=>g.status==='closed');if($('gStart').value==='')$('gStart').value=last?Math.round(last.end_cash||0):0}
   $('gameList').innerHTML=games.map(g=>`<div class="it"><div>${g.status==='open'?'🟢':'✅'} ${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}<small>квиток ${money(g.ticket_price)} · старт ${money(g.start_cash)}${g.status==='closed'?' · лишилось '+money(g.end_cash):''}</small></div>${isOwner?`<button class="btn" data-edit="${g.id}" style="padding:7px 10px;margin-left:auto">✏️</button><button class="x" data-del="kb_games:${g.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще немає ігор.</div>';
-  $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}</small></div>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
+  $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}${m.has_pin?'':' · ще не входив(ла)'}</small></div><button class="btn" style="padding:6px 10px;margin-left:auto;font-size:13px" data-reset="${esc(m.email)}">Скинути PIN</button>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
 }
 $('newGameBtn').onclick=()=>{editGame=null;$('gFormTitle').textContent='Нова гра';$('saveGame').textContent='Створити гру';$('gDate').value=today();$('gTitle').value='';const last=games.find(g=>g.status==='closed');$('gStart').value=last?Math.round(last.end_cash||0):0;$('gPrice').value=80;$('gHostFee').value=500;$('gDj').value=200};
 $('gameList').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;const g=games.find(x=>x.id===+b.dataset.edit);editGame=g.id;$('gFormTitle').textContent='Редагувати гру';$('saveGame').textContent='Зберегти';
   $('gDate').value=g.game_date;$('gTitle').value=g.title||'';$('gStart').value=g.start_cash;$('gPrice').value=g.ticket_price;$('gHost').value=g.host_person;$('gHostFee').value=g.host_fee;$('gDj').value=g.dj_fee;window.scrollTo({top:0,behavior:'smooth'})};
 $('saveGame').onclick=async()=>{const row={game_date:$('gDate').value||today(),title:$('gTitle').value.trim(),start_cash:+$('gStart').value||0,ticket_price:+$('gPrice').value||80,host_person:$('gHost').value,host_fee:+$('gHostFee').value||0,dj_fee:+$('gDj').value||0};
-  let r;if(editGame)r=await SB.from('kb_games').update(row).eq('id',editGame).select().single();else r=await SB.from('kb_games').insert(row).select().single();if(err(r.error))return;
-  if(!editGame){await SB.from('kb_expenses').update({game_id:r.data.id}).is('game_id',null);gid=r.data.id}
+  const r=await call('kb_game_save',{p_id:editGame||null,p:row});if(!r.ok)return;if(!editGame)gid=r.id;
   editGame=null;$('newGameBtn').click();toast('✓ Збережено');await loadGames(true)};
 $('addMem').onclick=async()=>{const email=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!email||!name)return toast('Пошта й імʼя',1);
-  const {error}=await SB.from('kb_members').insert({email,name,role:'member'});if(err(error))return;$('mEmail').value='';$('mName').value='';const {data}=await SB.from('kb_members').select('*').order('created_at');members=data||members;render();toast('✓ Доступ додано')};
-$('memList').onclick=async e=>{const b=e.target.closest('[data-mem]');if(!b||!confirm('Забрати доступ?'))return;const {error}=await SB.from('kb_members').delete().eq('email',b.dataset.mem);if(!err(error)){members=members.filter(m=>m.email!==b.dataset.mem);render()}};
+  const r=await call('kb_member',{p_action:'add',p_email:email,p_name:name});if(!r.ok)return;$('mEmail').value='';$('mName').value='';toast('✓ Доступ додано');loadAll(true)};
+$('memList').onclick=async e=>{const b=e.target.closest('[data-mem]'),rs=e.target.closest('[data-reset]');
+  if(rs){if(!confirm('Скинути PIN? Людина придумає новий при наступному вході.'))return;const r=await call('kb_member',{p_action:'reset',p_email:rs.dataset.reset,p_name:''});if(r.ok){toast('PIN скинуто');loadAll(true)}return}
+  if(!b||!confirm('Забрати доступ?'))return;const r=await call('kb_member',{p_action:'del',p_email:b.dataset.mem,p_name:''});if(r.ok)loadAll(true)};
 
 /* вкладки */
-function tab(t){document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hide',s.id!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{localStorage.setItem('kb_tab',t)}catch(_){};window.scrollTo(0,0)}
+function tab(t){document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hide',s.id!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));LS.set('kb_tab',t);window.scrollTo(0,0)}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)};
 boot();
 </script>
