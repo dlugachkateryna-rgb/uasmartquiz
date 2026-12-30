@@ -89,7 +89,7 @@ begin
   if m.role <> 'owner' then return json_build_object('ok',false,'err','Ігри керує лише Катя Д.'); end if;
   if p_id is null then
     insert into public.kb_games(game_date,title,ticket_price,host_person,host_fee,dj_fee,start_cash)
-    values (coalesce(nullif(p->>'game_date','')::date,current_date), coalesce(p->>'title',''), coalesce((p->>'ticket_price')::numeric,80), coalesce(p->>'host_person','Катя Р.'), coalesce((p->>'host_fee')::numeric,500), coalesce((p->>'dj_fee')::numeric,200), coalesce((p->>'start_cash')::numeric,0))
+    values (coalesce(nullif(p->>'game_date','')::date,current_date), coalesce(p->>'title',''), coalesce((p->>'ticket_price')::numeric,80), coalesce(p->>'host_person','Катя С.'), coalesce((p->>'host_fee')::numeric,500), coalesce((p->>'dj_fee')::numeric,200), coalesce((p->>'start_cash')::numeric,0))
     returning id into nid;
     update public.kb_expenses set game_id = nid where game_id is null;
   else

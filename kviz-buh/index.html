@@ -149,7 +149,7 @@ nav button.on{color:var(--y);background:rgba(255,209,0,.08)}
       <label class="f" style="flex:1">Назва<input id="gTitle" class="in" placeholder="напр. Новорічний"></label></div>
       <div class="row"><label class="f" style="flex:1">У коробці на старті ₪<input id="gStart" class="in" type="number" inputmode="decimal"></label>
       <label class="f" style="flex:1">Квиток ₪<input id="gPrice" class="in" type="number" inputmode="decimal" value="80"></label></div>
-      <div class="row"><label class="f" style="flex:1">Ведуча<select id="gHost" class="in"></select></label>
+      <div class="row"><label class="f" style="flex:1">Ведуча<div class="in" style="padding:12px;opacity:.85">Катя С.</div></label>
       <label class="f" style="flex:1">За ведення ₪<input id="gHostFee" class="in" type="number" value="500"></label>
       <label class="f" style="flex:1">Діджей ₪<input id="gDj" class="in" type="number" value="200"></label></div>
       <div class="muted">Подушка 1000 ₪ у конверті — окремо, у розрахунках не бере участі.</div>
@@ -183,7 +183,7 @@ async function rpc(fn,args){try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{m
   const d=await r.json();if(!r.ok)return {ok:false,err:d.message||'Помилка мережі'};return d||{ok:true}}catch(e){return {ok:false,err:'Немає інтернету?'}}}
 const call=async(fn,args)=>{const d=await rpc(fn,Object.assign({p_token:TOKEN},args));if(d&&d.err==='auth'){LS.set('kb_token',null);location.reload();return d}if(d&&d.ok===false){toast(d.err||'Помилка',1)}return d};
 const $=id=>document.getElementById(id);
-const OWNER_NAME='Катя Д.',DEF_PEOPLE=['Катя Д.','Катя Р.','Рома'];
+const OWNER_NAME='Катя Д.',DEF_PEOPLE=['Катя Д.','Катя С.','Рома'];
 const SRC={cash:'💵 Готівка'};const srcName=s=>s==='cash'?'💵 готівка':'📱 біт '+s.replace(/^bit:/,'');
 const money=n=>(Math.round((+n||0)*100)/100).toLocaleString('uk-UA')+' ₪';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -260,7 +260,7 @@ function recommend(c){
   // кожен спершу «залишає собі» те, що прийшло на його біт
   c.trio.forEach(p=>{const b=bit[p]||0;if(b>0&&p!=='Рома'){const k=Math.min(b,Math.max(0,left[p]));give(p,'bit:'+p,k,'залишає собі зі свого біта')}});
   // надлишок на біті Каті Д. → Каті Р.
-  const ex=bit[OWNER_NAME]||0;if(ex>0&&left['Катя Р.']>0)give('Катя Р.','bit:'+OWNER_NAME,Math.min(ex,left['Катя Р.']),'переказ з біта Каті Д.');
+  const ex=bit[OWNER_NAME]||0;if(ex>0&&left['Катя С.']>0)give('Катя С.','bit:'+OWNER_NAME,Math.min(ex,left['Катя С.']),'переказ з біта Каті Д.');
   // решту — готівкою
   c.trio.forEach(p=>{if(left[p]>0)give(p,'cash',left[p],p==='Рома'?'Ромі тільки готівкою':'решта готівкою')});
   const extraBit=Object.entries(bit).filter(([o,v])=>v>0.5);
@@ -381,15 +381,14 @@ function renderSum(c){
 /* ще: ігри та доступ */
 function renderMore(){
   $('ownerGame').classList.toggle('hide',!isOwner);$('ownerMembers').classList.toggle('hide',!isOwner);
-  $('gHost').innerHTML=people_list().map(p=>`<option ${p==='Катя Р.'?'selected':''}>${esc(p)}</option>`).join('');
   if(!editGame){if(!$('gDate').value)$('gDate').value=today();const last=games.find(g=>g.status==='closed');if($('gStart').value==='')$('gStart').value=last?Math.round(last.end_cash||0):0}
   $('gameList').innerHTML=games.map(g=>`<div class="it"><div>${g.status==='open'?'🟢':'✅'} ${fmtD(g.game_date)}${g.title?' · '+esc(g.title):''}<small>квиток ${money(g.ticket_price)} · старт ${money(g.start_cash)}${g.status==='closed'?' · лишилось '+money(g.end_cash):''}</small></div>${isOwner?`<button class="btn" data-edit="${g.id}" style="padding:7px 10px;margin-left:auto">✏️</button><button class="x" data-del="kb_games:${g.id}">✕</button>`:''}</div>`).join('')||'<div class="muted">Ще немає ігор.</div>';
   $('memList').innerHTML=members.map(m=>`<div class="it"><div>${esc(m.name)}<small>${esc(m.email)} · ${m.role==='owner'?'рахує і видає гроші':'вносить і бачить'}</small></div>${m.role!=='owner'?`<button class="x" data-mem="${esc(m.email)}">✕</button>`:''}</div>`).join('');
 }
 $('newGameBtn').onclick=()=>{editGame=null;$('gFormTitle').textContent='Нова гра';$('saveGame').textContent='Створити гру';$('gDate').value=today();$('gTitle').value='';const last=games.find(g=>g.status==='closed');$('gStart').value=last?Math.round(last.end_cash||0):0;$('gPrice').value=80;$('gHostFee').value=500;$('gDj').value=200};
 $('gameList').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;const g=games.find(x=>x.id===+b.dataset.edit);editGame=g.id;$('gFormTitle').textContent='Редагувати гру';$('saveGame').textContent='Зберегти';
-  $('gDate').value=g.game_date;$('gTitle').value=g.title||'';$('gStart').value=g.start_cash;$('gPrice').value=g.ticket_price;$('gHost').value=g.host_person;$('gHostFee').value=g.host_fee;$('gDj').value=g.dj_fee;window.scrollTo({top:0,behavior:'smooth'})};
-$('saveGame').onclick=async()=>{const row={game_date:$('gDate').value||today(),title:$('gTitle').value.trim(),start_cash:+$('gStart').value||0,ticket_price:+$('gPrice').value||80,host_person:$('gHost').value,host_fee:+$('gHostFee').value||0,dj_fee:+$('gDj').value||0};
+  $('gDate').value=g.game_date;$('gTitle').value=g.title||'';$('gStart').value=g.start_cash;$('gPrice').value=g.ticket_price;$('gHostFee').value=g.host_fee;$('gDj').value=g.dj_fee;window.scrollTo({top:0,behavior:'smooth'})};
+$('saveGame').onclick=async()=>{const row={game_date:$('gDate').value||today(),title:$('gTitle').value.trim(),start_cash:+$('gStart').value||0,ticket_price:+$('gPrice').value||80,host_person:'Катя С.',host_fee:+$('gHostFee').value||0,dj_fee:+$('gDj').value||0};
   const r=await call('kb_game_save',{p_id:editGame||null,p:row});if(!r.ok)return;if(!editGame)gid=r.id;
   editGame=null;$('newGameBtn').click();toast('✓ Збережено');await loadGames(true)};
 $('addMem').onclick=async()=>{const email=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!email||!name)return toast('Пошта й імʼя',1);

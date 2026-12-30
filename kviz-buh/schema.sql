@@ -12,7 +12,7 @@ create table if not exists public.kb_games (
   game_date date not null default current_date,
   title text default '',
   ticket_price numeric not null default 80,
-  host_person text not null default 'Катя Р.',
+  host_person text not null default 'Катя С.',
   host_fee numeric not null default 500,
   dj_fee numeric not null default 200,
   start_cash numeric not null default 0,
